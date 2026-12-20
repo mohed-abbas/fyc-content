@@ -1,0 +1,73 @@
+// Chapitre 4 · TypeScript · 10 questions pour la banque (import : Banque de questions → Importer → GIFT)
+// Choix unique, une seule bonne réponse, retour sur chaque réponse.
+$CATEGORY: $course$/top/Chapitre 4 - TypeScript
+
+::4.01 Les types à l'exécution::[html]Que deviennent les types TypeScript quand le code s'exécute dans le navigateur ? {
+	=Ils ont été effacés \: le navigateur exécute du JavaScript sans types#Le compilateur vérifie les types, puis les retire.
+	~Le navigateur les vérifie à chaque appel de fonction#Les navigateurs exécutent du JavaScript ; ils ne connaissent pas les types TypeScript.
+	~Ils sont convertis en tests automatiques#Aucun test n'est produit \: les types disparaissent.
+	~Ils sont gardés dans des commentaires lus par React#React ne voit que le JavaScript produit.
+}
+
+::4.02 Le mode strict::[html]En mode strict, <code>const t \= taches.find(x \=&gt; x.id \=\=\= 2);</code> puis <code>t.titre</code>. Que répond le compilateur ? {
+	=Une erreur \: <code>t</code> est peut-être <code>undefined</code>#TS18048 \: <code>find</code> renvoie <code>Tache | undefined</code>, il faut traiter l'absence.
+	~Rien \: <code>find</code> renvoie toujours une tâche#<code>find</code> renvoie <code>undefined</code> quand aucun élément ne correspond.
+	~Une erreur \: <code>find</code> est interdit en mode strict#<code>find</code> est permis ; c'est l'usage de son résultat qui est vérifié.
+	~Un avertissement, sans bloquer la compilation#C'est une erreur de compilation.
+}
+
+::4.03 Union de littéraux::[html]Avec <code>type Statut \= "active" | "faite" | "archivee"</code>, que se passe-t-il pour <code>const s\: Statut \= "fait";</code> ? {
+	=Le compilateur refuse et propose <code>"faite"</code>#TS2820 \: la valeur doit être l'une des trois chaînes du type.
+	~Le code compile \: <code>"fait"</code> est une chaîne#Le type n'est pas <code>string</code> \: seules trois chaînes précises sont permises.
+	~Le compilateur corrige la faute tout seul#Il propose la bonne valeur, mais n'écrit pas le code.
+	~Le code compile, et l'erreur apparaît à l'exécution#L'erreur est détectée à la compilation.
+}
+
+::4.04 Union discriminée::[html]Dans <code>switch (action.type)</code>, la branche <code>case "basculer"</code> lit <code>action.titre</code>, un champ qui n'existe que dans l'action <code>"ajouter"</code>. Que se passe-t-il ? {
+	=Erreur \: dans cette branche, <code>action</code> est de type <code>\{ type\: "basculer"; id\: number \}</code>#TypeScript affine le type dans chaque branche du <code>switch</code>.
+	~<code>action.titre</code> vaut <code>undefined</code>, sans erreur#Le compilateur connaît le type exact de l'action dans cette branche.
+	~Le code compile \: toutes les actions sont des objets#L'union discriminée distingue chaque forme d'objet.
+	~Erreur \: il manque un <code>default</code>#Le <code>default</code> n'est pas obligatoire ; l'erreur porte sur le champ.
+}
+
+::4.05 readonly::[html]Une <code>Tache</code> a ses champs en <code>readonly</code>. Comment passer une tâche à l'état <code>"faite"</code> ? {
+	=Créer une nouvelle tâche \: <code>\{ ...tache, statut\: "faite" \}</code>#On copie la tâche en changeant un champ ; l'originale ne change pas.
+	~<code>tache.statut \= "faite"</code>#TS2540 \: on ne peut pas affecter un champ en lecture seule.
+	~<code>Object.freeze(tache).statut \= "faite"</code>#<code>Object.freeze</code> empêche aussi la modification, à l'exécution cette fois.
+	~C'est impossible \: une tâche <code>readonly</code> ne change jamais de statut#La tâche ne change pas, mais on peut en créer une nouvelle.
+}
+
+::4.06 ReadonlyArray::[html]Quelle opération est refusée sur une liste de type <code>ReadonlyArray&lt;Tache&gt;</code> ? {
+	=<code>taches.push(nouvelle)</code>#<code>push</code> modifie la liste \: il n'existe pas sur une <code>ReadonlyArray</code> (TS2339).
+	~<code>taches.map(f)</code>#<code>map</code> renvoie une nouvelle liste \: il est permis.
+	~<code>taches.filter(f)</code>#<code>filter</code> renvoie une nouvelle liste \: il est permis.
+	~<code>[...taches, nouvelle]</code>#La décomposition crée une nouvelle liste \: c'est la bonne façon d'ajouter.
+}
+
+::4.07 never::[html]Dans le <code>default</code> d'un <code>switch</code> sur un statut, on écrit <code>const reste\: never \= statut;</code>. À quoi sert cette ligne ? {
+	=À refuser la compilation si un statut n'a pas sa branche#S'il reste un cas non traité, <code>statut</code> n'est pas de type <code>never</code> et l'affectation est refusée.
+	~À lever une exception quand un statut est inconnu#Cette ligne agit à la compilation ; elle ne lève rien.
+	~À traiter tous les statuts restants de la même façon#C'est l'inverse \: elle oblige à traiter chaque statut.
+	~À rien \: <code>never</code> est ignoré par le compilateur#<code>never</code> est le type qui n'a aucune valeur ; le compilateur s'en sert pour vérifier l'exhaustivité.
+}
+
+::4.08 Sans le mode strict::[html]Une fonction <code>libelle(statut\: Statut)\: string</code> fait un <code>switch</code> sans <code>default</code> et oublie <code>"archivee"</code>. Le projet passe à <code>"strict"\: false</code>. Que se passe-t-il ? {
+	=Le code compile ; pour une tâche archivée, <code>libelle</code> renvoie <code>undefined</code>#Sans <code>strictNullChecks</code>, l'erreur TS2366 disparaît \: le bug devient silencieux.
+	~Erreur TS2366, comme en mode strict#TS2366 dépend du mode strict.
+	~Une exception à l'exécution, à la première tâche archivée#Aucune exception \: la fonction renvoie <code>undefined</code>.
+	~Le compilateur ajoute la branche manquante#Aucun compilateur n'écrit de branche à votre place.
+}
+
+::4.09 any et as::[html]Que vérifie le compilateur dans <code>const t \= JSON.parse(texte) as Tache;</code> ? {
+	=Rien \: <code>JSON.parse</code> renvoie <code>any</code>, et <code>as</code> affirme le type sans le vérifier#Si les données n'ont pas la forme d'une tâche, l'erreur arrive à l'exécution. On préfère <code>unknown</code> et une vérification.
+	~Que le texte contient bien une tâche#Le compilateur ne voit pas le contenu du texte, qui n'existe qu'à l'exécution.
+	~Que chaque champ a le bon type, en mode strict seulement#Même en mode strict, <code>as</code> ne vérifie rien.
+	~Que <code>texte</code> est un JSON valide#C'est <code>JSON.parse</code> qui échoue à l'exécution si le JSON est invalide.
+}
+
+::4.10 Vite et tsc::[html]Dans un projet Vite + React + TypeScript, le code contient une erreur de type. Que se passe-t-il au rechargement de la page avec <code>npm run dev</code> ? {
+	=La page se recharge quand même ; c'est <code>tsc</code> qui signale l'erreur#Vite efface les types sans les vérifier \: on garde <code>tsc</code> dans la chaîne de build.
+	~Vite affiche l'erreur de type et bloque la page#Vite ne fait pas la vérification des types.
+	~Le navigateur affiche l'erreur de type dans la console#Le navigateur ne voit que du JavaScript, sans types.
+	~React refuse d'afficher le composant concerné#React ne connaît pas les types TypeScript.
+}

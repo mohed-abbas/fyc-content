@@ -1,0 +1,148 @@
+<!-- Chapitre 2 · Elm et son architecture : à coller dans l'éditeur Moodle, vue « code source » (bouton </>). -->
+<div style="background:#809AEF;border-radius:14px;padding:22px 26px;margin-bottom:18px;color:#292521">
+<p style="margin:0 0 6px;font-weight:bold;letter-spacing:.08em;font-size:0.85em">CHAPITRE 2</p>
+<p style="margin:0 0 8px;font-size:1.7em;font-weight:bold;line-height:1.2">Elm et son architecture</p>
+<p style="margin:0">Elm applique toutes les idées du chapitre 1, sans exception : fonctions pures, données immuables, types somme, exhaustivité. Ce chapitre présente son architecture, The Elm Architecture, puis construit la Todo List du cours, message par message, en laissant le compilateur signaler chaque cas oublié.</p>
+</div>
+
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>À la fin de ce chapitre, vous savez :</b>
+<ul style="margin:6px 0 6px">
+<li>nommer les quatre pièces d'une application Elm et dire ce que fait chacune ;</li>
+<li>ajouter une fonctionnalité en suivant l'ordre type <code>Msg</code> → branche de <code>update</code> → événement dans <code>view</code> ;</li>
+<li>lire les messages du compilateur Elm et corriger un cas oublié ;</li>
+<li>expliquer où passent les effets de bord (commandes, ports) et ce que Redux a repris d'Elm.</li>
+</ul>
+<b>Durée :</b> environ 1 h 15, dont 17 minutes de vidéo. <b>Prérequis :</b> le chapitre 1, en particulier les types somme et le pattern matching.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">1 · Elm en une phrase</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49655">Vidéo 2.1 · L'architecture Elm : Model, Update, View</a></b> <span style="color:#6B645B">(vidéo à venir · environ 7 min 40)</span><br><span style="color:#6B645B;font-size:0.9em">Les parties 1 à 6 de cette fiche couvrent le même contenu.</span></div>
+<p><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span> est un langage <b>purement fonctionnel</b>, conçu uniquement pour les interfaces web, et <b>compilé en JavaScript</b> : le navigateur exécute le code que produit le compilateur. Trois choix le distinguent des deux autres langages du cours :</p>
+<ul>
+<li><b>Tout est pur.</b> Aucune fonction ne peut modifier une donnée, lire l'heure ou appeler le réseau directement. Il n'y a ni <code>null</code>, ni <code>undefined</code>, ni exceptions à lever.</li>
+<li><b>Les types sont vérifiés partout.</b> Le compilateur déduit les types (on peut les écrire, c'est l'usage pour les fonctions principales) et refuse tout <code>case</code> qui oublie un cas.</li>
+<li><b>Une seule architecture.</b> Toutes les applications Elm ont la même structure : <b>The Elm Architecture</b>. Quand on ouvre un projet Elm inconnu, on sait déjà où chercher.</li>
+</ul>
+<p>Le résultat est connu : les applications Elm n'ont <b>pratiquement aucune exception à l'exécution</b>. « Pratiquement », car il reste des cas limites : un dépassement de pile, un <code>Debug.todo</code> oublié, ou une erreur du JavaScript appelé par un port.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">2 · Le cycle : Model, view, Msg, update</h3>
+<p>Une application Elm tourne en boucle autour de quatre pièces :</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Pièce</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Type</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Rôle</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Model</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">un type, souvent un enregistrement</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">L'état de l'application à un instant donné, et rien d'autre.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>view</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Model -&gt; Html Msg</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Décrit la page à partir du modèle. Fonction pure.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Msg</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">un type somme</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Tout ce qui peut arriver : un clic, une saisie, une réponse du serveur.</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>update</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Msg -&gt; Model -&gt; Model</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Calcule le nouveau modèle à partir d'un message. Fonction pure.</td></tr></table>
+<p>Le <b>runtime Elm</b> fait tourner la boucle : il appelle <code>view</code> avec le modèle et met à jour le DOM ; quand l'utilisateur clique ou tape, il crée le message prévu par la vue, appelle <code>update</code>, garde le nouveau modèle, puis rappelle <code>view</code>. Votre code ne touche jamais au DOM et ne garde aucun état : il décrit, le runtime exécute.</p>
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0">C'est le « noyau pur, coquille fine » du chapitre 1, appliqué à toute l'application : <code>update</code> et <code>view</code> forment le noyau pur ; le runtime est la coquille qui fait les effets.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">3 · Le modèle et les messages</h3>
+<p>Le modèle est un <b>type produit</b> : un enregistrement qui réunit tout l'état. Pour la Todo List, la liste des tâches et le texte en cours de saisie suffisent.</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type alias Tache =
+    { id : Int
+    , titre : String
+    , statut : Statut
+    }
+
+
+type alias Model =
+    { taches : List Tache
+    , saisie : String
+    }
+
+
+init : Model
+init =
+    { taches = []
+    , saisie = ""
+    }</code></pre></div>
+<p>Pas de fonctions, pas de nœuds du DOM dans le modèle : si une information est à l'écran, elle vient du modèle.</p>
+<p>Les messages forment un <b>type somme</b>, comme <code>Statut</code> au chapitre 1. Un message peut transporter une donnée : <code>SaisieModifiee</code> porte le nouveau texte du champ.</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type Msg
+    = SaisieModifiee String
+    | Ajouter</code></pre></div>
+
+<h3 style="color:#017AA4;margin-top:32px">4 · update : un message, un nouveau modèle</h3>
+<p><code>update</code> reçoit un message et le modèle actuel, et renvoie un <b>nouveau</b> modèle. Un <code>case</code> traite chaque message :</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>update : Msg -&gt; Model -&gt; Model
+update msg model =
+    case msg of
+        SaisieModifiee texte -&gt;
+            { model | saisie = texte }
+
+        Ajouter -&gt;
+            { model
+                | taches = model.taches ++ [ nouvelleTache model ]
+                , saisie = ""
+            }
+
+
+nouvelleTache : Model -&gt; Tache
+nouvelleTache model =
+    Tache (List.length model.taches + 1) model.saisie Active</code></pre></div>
+<p>La syntaxe <code>{ model | saisie = texte }</code> est une <b>mise à jour d'enregistrement</b> : elle crée un nouvel enregistrement, identique sauf pour les champs nommés. L'ancien ne change pas. C'est l'équivalent de <code>{ ...model, saisie: texte }</code> en JavaScript, mais c'est la seule façon de faire : il n'existe pas de <code>model.saisie = texte</code> en Elm.</p>
+<p><code>Tache</code> s'utilise aussi comme une fonction : pour un alias d'enregistrement, Elm crée un constructeur qui prend les champs dans l'ordre (<code>id</code>, <code>titre</code>, <code>statut</code>).</p>
+<div style="background:#FBEFCB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>Un message sans branche ne compile pas.</b> Si on ajoute un cas au type <code>Msg</code> sans l'ajouter à <code>update</code>, le compilateur refuse avec une erreur <code>MISSING PATTERNS</code> qui nomme le cas manquant. On ne peut pas envoyer un message que l'application ne sait pas traiter.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">5 · view : décrire la page</h3>
+<p>La vue est une fonction pure qui construit du HTML avec des fonctions Elm. Chaque élément prend deux listes : les attributs, puis les enfants.</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>view : Model -&gt; Html Msg
+view model =
+    div []
+        [ h1 [] [ text "Mes tâches" ]
+        , Html.form [ onSubmit Ajouter ]
+            [ input [ value model.saisie, onInput SaisieModifiee ] []
+            , button [] [ text "Ajouter" ]
+            ]
+        , ul [] (List.map vueTache model.taches)
+        ]</code></pre></div>
+<p>Le type de retour, <code>Html Msg</code>, se lit « du HTML qui peut produire des messages de type <code>Msg</code> ». Les événements déclarent quel message envoyer : <code>onSubmit Ajouter</code> envoie <code>Ajouter</code> à la validation du formulaire, <code>onInput SaisieModifiee</code> envoie <code>SaisieModifiee</code> avec le texte tapé. Une vue ne peut pas produire un message que <code>update</code> ignore : le compilateur relie les deux par le type.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">6 · Brancher les pièces, et les effets de bord</h3>
+<p><code>main</code> donne les trois pièces au runtime :</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>main : Program () Model Msg
+main =
+    Browser.sandbox { init = init, update = update, view = view }</code></pre></div>
+<p><code>Browser.sandbox</code> suffit pour une application sans effets de bord, comme la Todo List du chapitre. Pour appeler un serveur, lire l'heure ou tirer un nombre au hasard, on passe à <code>Browser.element</code> : <code>update</code> renvoie alors un couple <code>( Model, Cmd Msg )</code>. Une <b>commande</b> (<code>Cmd</code>) est la <i>description</i> d'un effet ; le runtime l'exécute, puis renvoie le résultat sous forme de message. <code>update</code> reste pure : elle demande un effet, elle ne le fait pas.</p>
+<p>Pour parler à du JavaScript existant (stockage local, bibliothèque de graphiques), Elm utilise des <b>ports</b> : des canaux typés entre les deux mondes. Le JavaScript s'abonne à un port de sortie, ou envoie des valeurs dans un port d'entrée, et Elm vérifie le type de ce qui arrive.</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>port module Main exposing (main)
+
+port sauvegarder : List String -&gt; Cmd msg</code></pre></div>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>const app = Elm.Main.init({ node: document.getElementById("app") });
+app.ports.sauvegarder.subscribe((titres) =&gt;
+  localStorage.setItem("taches", JSON.stringify(titres)));</code></pre></div>
+<p><b>Et Redux ?</b> Redux, très utilisé avec React, s'inspire directement d'Elm :</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Elm</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Redux</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Model</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">le store (l'état)</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Msg</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">une action</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>update</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">un reducer</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>view</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">les composants React</td></tr></table>
+<p>La différence tient en une phrase : en Redux, « le reducer est pur », « l'état n'est jamais modifié », « chaque action est traitée » sont des <b>conventions</b> ; en Elm, le compilateur les <b>fait respecter</b>. Le chapitre 3 retrouvera ce schéma en ReScript, avec le hook React <code>useReducer</code>.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">7 · La Todo List pas à pas</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49654">Vidéo 2.2 · La Todo List en Elm</a></b> <span style="color:#6B645B">(vidéo à venir · environ 9 min 20)</span><br><span style="color:#6B645B;font-size:0.9em">La partie 7 de cette fiche couvre le même contenu.</span></div>
+<p>La vidéo construit la Todo List en quatre étapes. Chaque étape suit le même ordre : <b>le type <code>Msg</code>, puis la branche dans <code>update</code>, puis l'événement dans <code>view</code></b>. Et à chaque étape, le compilateur indique ce qui manque.</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Étape</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Ce qu'on ajoute</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Ce que dit le compilateur</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">1 · Ajouter</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Le message <code>Ajouter</code> ; un titre vide (après <code>String.trim</code>) est refusé ; <code>prochainId</code> dans le modèle donne un identifiant unique</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>MISSING PATTERNS</code> : <code>update</code> ne traite pas <code>Ajouter</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">2 · Basculer, supprimer</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Basculer Int</code> et <code>Supprimer Int</code> ; <code>List.map</code> et <code>List.filter</code> ; une fonction pure <code>basculer : Statut -&gt; Statut</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">—</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">3 · Filtrer</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>type Filtre = Toutes | Actives | Faites</code>, un champ <code>filtre</code> dans le modèle, une fonction <code>visible</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>TYPE MISMATCH</code> : « Looks like the filtre field is missing » dans <code>init</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">4 · Archivée</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Archivee</code> dans le type <code>Statut</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>MISSING PATTERNS</code> deux fois : <code>basculer</code> et <code>libelle</code></td></tr></table>
+<p>Le filtre ne retire rien du modèle : le modèle garde toutes les tâches, et la vue n'affiche que celles que <code>visible</code> accepte. Changer de filtre ne change que l'affichage.</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>visible : Filtre -&gt; Tache -&gt; Bool
+visible filtre tache =
+    case filtre of
+        Toutes -&gt;
+            True
+
+        Actives -&gt;
+            tache.statut == Active
+
+        Faites -&gt;
+            tache.statut == Faite</code></pre></div>
+<p>La dernière étape est celle que le chapitre 1 avait annoncée. On ajoute un troisième statut au type, et le compilateur liste, seul, chaque fonction qui ne sait pas le traiter :</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>-- MISSING PATTERNS ------------------------------------------- src/Main.elm
+
+This `case` does not have branches for all possibilities:
+...
+Missing possibilities include:
+
+    Archivee</code></pre></div>
+<p>Ici, deux fonctions : <code>basculer</code> (une tâche archivée ne bascule pas : <code>Archivee -&gt; Archivee</code>) et <code>libelle</code> (<code>"Archivée"</code>). Sans branche par défaut, aucun oubli n'arrive jusqu'au navigateur.</p>
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>Le code de la vidéo.</b> L'archive <a href="/mod/resource/view.php?id=49649">Code source · Todo List Elm</a> (<code>todo-elm.zip</code>) contient le projet (<code>npm install</code>, puis <code>npx elm make src/Main.elm --output=elm.js</code> et ouvrir <code>index.html</code>) et l'état du fichier à la fin de chaque étape, dans <code>etapes/</code>.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">8 · À retenir</h3>
+<ul>
+<li>Une application Elm, ce sont quatre pièces : <b>Model</b>, <b>Msg</b>, <b>update</b>, <b>view</b>, reliées par le runtime.</li>
+<li><b>update</b> et <b>view</b> sont pures ; tout changement d'état passe par un message, traité à un seul endroit.</li>
+<li>La <b>mise à jour d'enregistrement</b> crée un nouveau modèle ; l'ancien ne change jamais.</li>
+<li>Les effets de bord passent par le runtime : <b>commandes</b> (<code>Cmd</code>) et <b>ports</b> vers JavaScript.</li>
+<li>Le compilateur vérifie que chaque message est traité et que chaque cas d'un type somme a sa branche : on ajoute une fonctionnalité en suivant ses messages.</li>
+</ul>
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>Testez-vous.</b> Le quiz du chapitre compte 10 questions ; tentatives illimitées, sans note. Ces questions reviennent dans l'examen final. <b>Ensuite :</b> la partie 1 du cas pratique (section « Cas pratique ») se fait en Elm, à partir du code de la vidéo 2.2.</div>
+<p style="color:#6B645B;font-size:0.9em"><b>Pour aller plus loin.</b> Le guide officiel d'Elm (guide.elm-lang.org), en particulier les parties « The Elm Architecture », « Commands and Subscriptions » et « JavaScript Interop » · la liste des paquets et leur documentation (package.elm-lang.org) · la documentation de Redux, page « Prior Art » (redux.js.org) · Richard Feldman, <i>Elm in Action</i>, Manning, 2020.</p>

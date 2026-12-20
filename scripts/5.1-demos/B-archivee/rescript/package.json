@@ -1,0 +1,8 @@
+{
+  "name": "demo-archivee-rescript",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "rescript": "^12.0.0"
+  }
+}

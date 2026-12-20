@@ -1,0 +1,88 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "poster-concepts",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/murx/Developer/ESGI/5IW2/fyc/poster/concepts"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "poster-final",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/murx/Developer/ESGI/5IW2/fyc/poster/final"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "fiche",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8767",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/murx/Developer/ESGI/5IW2/fyc/fiche"
+      ],
+      "port": 8767
+    },
+    {
+      "name": "structure",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8769",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/murx/Developer/ESGI/5IW2/fyc/structure"
+      ],
+      "port": 8769
+    },
+    {
+      "name": "scripts",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8770",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/murx/Developer/ESGI/5IW2/fyc/scripts"
+      ],
+      "port": 8770
+    },
+    {
+      "name": "remotion-studio",
+      "runtimeExecutable": "/Users/murx/.nvm/versions/node/v24.15.0/bin/node",
+      "runtimeArgs": [
+        "/Users/murx/Developer/ESGI/5IW2/fyc/scripts/video/node_modules/@remotion/cli/remotion-cli.js",
+        "studio",
+        "--port",
+        "3010",
+        "--no-open"
+      ],
+      "cwd": "/Users/murx/Developer/ESGI/5IW2/fyc/scripts/video",
+      "port": 3010
+    }
+  ]
+}

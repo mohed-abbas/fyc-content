@@ -1,0 +1,73 @@
+// Chapitre 1 · Les bases fonctionnelles · 10 questions pour la banque (import : Banque de questions → Importer → GIFT)
+// Choix unique, une seule bonne réponse, retour sur chaque réponse.
+$CATEGORY: $course$/top/Chapitre 1 - Les bases fonctionnelles
+
+::1.01 Fonction pure::[html]Laquelle de ces fonctions est pure ? {
+	=<code>const total \= (prix, qte) \=&gt; prix * qte;</code>#Elle ne dépend que de ses paramètres et ne modifie rien.
+	~<code>const enRetard \= (t) \=&gt; t.echeance &lt; Date.now();</code>#Elle lit l'heure \: le même appel ne donne pas toujours le même résultat.
+	~<code>const ajouter \= (liste, x) \=&gt; \{ liste.push(x); return liste; \};</code>#Elle modifie le tableau reçu en paramètre.
+	~<code>let n \= 0; const suivant \= () \=&gt; ++n;</code>#Elle modifie une variable extérieure \: chaque appel renvoie un résultat différent.
+}
+
+::1.02 Transparence référentielle::[html]Que permet la transparence référentielle d'une fonction pure ? {
+	=Remplacer un appel par son résultat sans changer le comportement du programme#C'est la définition \: l'appel et sa valeur sont interchangeables.
+	~Exécuter la fonction plus vite#La transparence référentielle ne dit rien de la vitesse.
+	~Interdire la réaffectation des variables#C'est le rôle de <code>const</code>, qui est une autre notion.
+	~Faire vérifier tous les cas d'un <code>switch</code> par le compilateur#C'est l'exhaustivité, liée aux types somme.
+}
+
+::1.03 const et mutation::[html]Que se passe-t-il à l'exécution de ce code JavaScript ?<br><code>const taches \= []; taches.push(\{ titre\: "Courses" \});</code> {
+	=Le code s'exécute \: <code>const</code> empêche de réaffecter la variable, pas de modifier le tableau#<code>const</code> ne rend pas la valeur immuable.
+	~Une <code>TypeError</code> est levée#Seul un tableau gelé avec <code>Object.freeze</code> lève une erreur sur <code>push</code>.
+	~Une erreur de syntaxe empêche le code de s'exécuter#Le code est valide.
+	~<code>push</code> renvoie un nouveau tableau et laisse <code>taches</code> vide#<code>push</code> modifie le tableau et renvoie sa nouvelle longueur.
+}
+
+::1.04 Mise à jour sans mutation::[html]Quelle expression marque une tâche comme faite <b>sans modifier</b> l'objet <code>tache</code> d'origine ? {
+	=<code>(\{ ...tache, faite\: true \})</code>#La décomposition crée un nouvel objet ; l'ancien reste intact.
+	~<code>tache.faite \= true</code>#C'est une mutation de l'objet d'origine.
+	~<code>Object.assign(tache, \{ faite\: true \})</code>#<code>Object.assign</code> modifie son premier argument.
+	~<code>(tache.faite \= true, tache)</code>#L'objet est modifié avant d'être renvoyé.
+}
+
+::1.05 Effets de bord::[html]Dans une application organisée en « noyau pur, coquille fine », où se trouve l'écriture dans le <code>localStorage</code> ? {
+	=Dans la coquille, après le calcul du nouvel état#Les effets de bord sont regroupés autour du noyau pur.
+	~Dans la fonction qui calcule le nouvel état#Cette fonction doit rester pure pour être testée seule.
+	~Dans chaque fonction qui manipule les tâches#Les effets seraient alors dispersés dans tout le programme.
+	~Nulle part \: une application fonctionnelle ne fait aucun effet de bord#Il faut bien afficher et enregistrer \: on isole les effets, on ne les supprime pas.
+}
+
+::1.06 Ordre supérieur::[html]Laquelle de ces fonctions <b>n'est pas</b> une fonction d'ordre supérieur ? {
+	=<code>Math.max</code>#Elle reçoit des nombres, pas une fonction, et renvoie un nombre.
+	~<code>Array.prototype.map</code>#Elle reçoit une fonction appliquée à chaque élément.
+	~<code>Array.prototype.filter</code>#Elle reçoit une fonction qui décide quels éléments garder.
+	~<code>const pipe \= (...fs) \=&gt; (x) \=&gt; fs.reduce((v, f) \=&gt; f(v), x)</code>#Elle reçoit des fonctions et en renvoie une.
+}
+
+::1.07 Composition::[html]Avec <code>const pipe \= (...fs) \=&gt; (x) \=&gt; fs.reduce((v, f) \=&gt; f(v), x)</code>, que vaut <code>pipe(f, g)(x)</code> ? {
+	=<code>g(f(x))</code>#<code>pipe</code> applique les fonctions de gauche à droite \: f d'abord, puis g sur son résultat.
+	~<code>f(g(x))</code>#Ici g serait appliquée en premier \: c'est l'ordre inverse de <code>pipe</code>.
+	~<code>[f(x), g(x)]</code>#<code>pipe</code> enchaîne les fonctions, il ne les applique pas chacune à x.
+	~<code>f(x) + g(x)</code>#Les résultats ne sont pas additionnés \: chacun passe à la fonction suivante.
+}
+
+::1.08 Type somme::[html]Qu'est-ce qu'un type somme, comme <code>type Statut \= Active | Faite | Archivee</code> ? {
+	=Un type qui liste tous les cas possibles \: une valeur est exactement l'un d'eux#Le compilateur refuse toute autre valeur.
+	~Un type qui réunit plusieurs champs dans un même objet#C'est un type produit, comme une tâche avec un id, un titre et un statut.
+	~Un type numérique qui additionne ses valeurs#« Somme » désigne le nombre de valeurs possibles \: la somme des cas.
+	~Un autre nom pour le type <code>string</code>#Une chaîne accepte n'importe quel texte ; un type somme n'accepte que les cas listés.
+}
+
+::1.09 Maybe et option::[html]En Elm, <code>List.head taches</code> a le type <code>Maybe Tache</code>. Pourquoi ? {
+	=La liste peut être vide \: l'absence de tâche fait partie du type et doit être traitée#On obtient <code>Just tache</code> ou <code>Nothing</code>, et le compilateur oblige à traiter les deux.
+	~Elm ne sait pas déduire le type du premier élément#Elm infère très bien les types ; <code>Maybe</code> exprime une absence possible.
+	~Pour que la tâche obtenue puisse être modifiée#En Elm, aucune valeur ne peut être modifiée.
+	~<code>Maybe</code> indique que la fonction peut lever une exception#Elm n'a pas d'exceptions à l'exécution \: l'absence est une valeur, <code>Nothing</code>.
+}
+
+::1.10 Exhaustivité::[html]On ajoute <code>Archivee</code> au type <code>Statut</code>. La fonction <code>libelle</code> traite <code>Active</code>, puis tous les autres cas avec une branche par défaut (<code>_</code> ou <code>default</code>). Que se passe-t-il ? {
+	=Le compilateur ne signale rien \: <code>Archivee</code> tombe dans la branche par défaut#C'est pourquoi on évite la branche par défaut sur un type somme \: une branche par cas.
+	~Le compilateur refuse de compiler#La branche par défaut couvre tous les cas \: la vérification d'exhaustivité est satisfaite.
+	~Une erreur se produit à l'exécution#La branche par défaut renvoie une valeur ; l'erreur est silencieuse.
+	~Le compilateur ajoute la branche manquante#Aucun compilateur n'écrit de code à votre place.
+}

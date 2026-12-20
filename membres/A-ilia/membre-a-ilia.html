@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membre A · Ilia Choumitzky · Ce qu'il faut pour le chapitre 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-m:#BCCBF3;--perv-l:#DCE3FB;--esgi:#017AA4;--gris:#6B645B;--trait:#E3D9CA;--elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.55 Roboto,system-ui,sans-serif}
+code,.mono{font-family:"Roboto Mono",monospace;font-size:.88em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{background:var(--perv);position:relative;overflow:hidden;padding:36px 0 32px}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative}
+.kick{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 38px/1.15 Roboto;margin:0 0 10px}
+header p{margin:0;max-width:720px;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:var(--creme);border-bottom:1px solid var(--trait)}
+nav .wrap{display:flex;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:14px}
+nav a{color:var(--charbon);text-decoration:none;font-weight:500}nav a:hover{color:var(--esgi)}
+h2{font:700 26px/1.2 Roboto;color:var(--esgi);margin:44px 0 6px;scroll-margin-top:56px}
+h3{font:700 19px/1.3 Roboto;margin:0 0 8px}
+.sub{color:var(--gris);margin:0 0 16px}
+.card{background:#fff;border-radius:14px;padding:20px 22px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.stat b{display:block;font:700 34px/1.1 Roboto}.stat span{color:var(--gris);font-size:14px}
+.pill{display:inline-block;font:500 12px/1 Roboto;padding:5px 9px;border-radius:999px;white-space:nowrap;vertical-align:2px}
+.p-me{background:var(--perv-l)}.p-il{background:var(--charbon);color:var(--creme)}.p-all{background:#E6DED2}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);text-align:left;padding:6px 8px;border-bottom:2px solid var(--trait)}
+td{padding:9px 8px;border-top:1px solid var(--trait);vertical-align:top}
+td.t{font-family:"Roboto Mono",monospace;font-size:13px;white-space:nowrap;color:var(--gris)}
+.vid{background:#fff;border-radius:16px;padding:22px 24px;margin-top:16px}
+.vhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.vn{font:700 15px "Roboto Mono",monospace;background:var(--charbon);color:var(--creme);padding:5px 10px;border-radius:7px}
+.tag{font:500 13px Roboto;padding:5px 9px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--charbon)}
+.vid h3{font-size:22px;margin:8px 0 4px}
+.obj{margin:0 0 14px;color:#3b3530}
+.lab{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:16px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+ul.tight{margin:0;padding-left:20px}ul.tight li{margin:3px 0}
+.warn{background:#FBEFCB;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:15px}
+.note{background:var(--perv-l);border-radius:12px;padding:14px 18px;font-size:15px}
+.check li{list-style:none;position:relative;padding-left:26px;margin:7px 0}
+.check{padding-left:0;margin:0}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border:2px solid var(--charbon);border-radius:4px}
+.tl{display:grid;grid-template-columns:170px 1fr;gap:0;background:#fff;border-radius:14px;overflow:hidden}
+.tl div{padding:12px 16px;border-top:1px solid var(--trait)}
+.tl div:nth-child(-n+2){border-top:0}
+.tl .d{font:700 14px "Roboto Mono",monospace;background:#FBF8F3}
+.tl .hl{background:var(--perv-l)}
+.code{background:var(--charbon);color:var(--creme);border-radius:10px;padding:12px 16px;font:14px/1.55 "Roboto Mono",monospace;white-space:pre;overflow-x:auto;margin:8px 0 0}
+.code .c{color:#A39A8E}.code .k{color:#A9BBF5}.code .s{color:#F3D27E}.code .t{color:#A9DCC4}
+footer{color:var(--gris);font-size:13px;padding:36px 0 44px}
+@media print{nav{display:none}.vid,.card,.warn,.note{break-inside:avoid}h2{break-after:avoid}@page{size:A4;margin:12mm 0;background:#F5EDE1}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M760 -20 C 860 70, 790 140, 920 190 S 1120 180, 1240 260" fill="none" stroke="#BCCBF3" stroke-width="30" stroke-linecap="round"/>
+    <path d="M1070 46 Q1076 74 1102 80 Q1076 86 1070 114 Q1064 86 1038 80 Q1064 74 1070 46Z" fill="#F5EDE1"/>
+  </svg>
+  <div class="wrap">
+    <p class="kick">Membre A · Ilia Choumitzky · Chapitre 1</p>
+    <h1>Les bases fonctionnelles : ce qu'il faut pour terminer</h1>
+    <p>Tout ce que la part A demande d'ici au 4 janvier : les trois vidéos, la page de cours, le quiz, les termes du glossaire, et ce qui est fait en commun avec le reste du groupe.</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#bref">En bref</a><a href="#livrables">Livrables</a><a href="#videos">Les trois vidéos</a><a href="#moodle">Page, quiz, glossaire</a><a href="#commun">En commun</a><a href="#outils">Matériel</a><a href="#planning">Planning</a><a href="#decider">À décider</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= EN BREF ================= -->
+<section id="bref">
+  <h2>En bref</h2>
+  <p class="sub">Le chapitre 1 ouvre le cours : il pose les notions que les chapitres Elm, ReScript et TypeScript utilisent ensuite sans les réexpliquer.</p>
+  <div class="grid g4">
+    <div class="card stat"><b>3 vidéos</b><span>1.1, 1.2 et 1.3</span></div>
+    <div class="card stat"><b>≈ 20 min</b><span>5 min 35 + 7 min 30 + 7 min 15, d'après les scripts</span></div>
+    <div class="card stat"><b>4 janv.</b><span>Tout en ligne sur Moodle (séance 4)</span></div>
+    <div class="card stat"><b>+ 3</b><span>Vidéos en commun : 0, 5.2 et 7</span></div>
+  </div>
+  <div class="note" style="margin-top:14px"><b>Qui fait quoi.</b> Les scripts, les diapositives, le texte de la page, les questions du quiz et les définitions du glossaire sont <span class="pill p-me">préparés</span> pour Ilia, sur le modèle de la vidéo 5.1 déjà terminée. Ilia <span class="pill p-il">relit, enregistre et monte</span> les trois vidéos, puis les envoie à Mohed, qui prépare les sous-titres et s'occupe de la mise en ligne.</div>
+</section>
+
+<!-- ================= LIVRABLES ================= -->
+<section id="livrables">
+  <h2>Les livrables de la part A</h2>
+  <p class="sub">Neuf éléments. Les six premiers sont propres au chapitre 1.</p>
+  <table>
+    <tr><th>Livrable</th><th>Détail</th><th>Préparé</th><th>Ilia</th></tr>
+    <tr><td><b>Vidéo 1.1</b></td><td>Pourquoi la programmation fonctionnelle sur le Web · ≈ 5 min 35 · diapositives</td><td>Script, storyboard, diapositives</td><td>Relire, enregistrer, monter</td></tr>
+    <tr><td><b>Vidéo 1.2</b></td><td>Fonctions pures, immuabilité, effets de bord · ≈ 7 min 30 · diapositives + code</td><td>Script, storyboard, diapositives, code</td><td>Relire, enregistrer, monter</td></tr>
+    <tr><td><b>Vidéo 1.3</b></td><td>Types somme et pattern matching · ≈ 7 min 15 · diapositives + code</td><td>Script, storyboard, diapositives, code</td><td>Relire, enregistrer, monter</td></tr>
+    <tr><td><b>Page de cours</b></td><td>La page Moodle actuelle (environ 5 700 signes) est solide : on la complète avec les types somme, <code>Maybe</code> / <code>option</code> et l'exhaustivité, et on la remet au gabarit du cours</td><td>Texte complété</td><td>Relire, coller dans Moodle</td></tr>
+    <tr><td><b>Questions</b></td><td>10 questions pour la banque : 5 tirées au hasard dans le quiz du chapitre, 8 reprises dans l'examen final</td><td>10 questions au format d'import Moodle (GIFT)</td><td>Vérifier les réponses, importer</td></tr>
+    <tr><td><b>Glossaire</b></td><td>Environ 10 des 25 termes du glossaire du cours (liste plus bas)</td><td>Définitions courtes, fichier importable</td><td>Relire, importer</td></tr>
+    <tr><td><b>Sous-titres</b></td><td>Un fichier <code>.vtt</code> par vidéo, en français</td><td>Générés à partir du script, après réception des vidéos</td><td>Relire</td></tr>
+    <tr><td><b>Résumé</b></td><td>Section « bases fonctionnelles » (environ 6 000 signes) si le résumé est collectif ; voir <a href="#decider">À décider</a></td><td>Plan et points clés</td><td>Rédiger (texte personnel, passe sur Compilatio)</td></tr>
+    <tr><td><b>Vidéos en commun</b></td><td>0 (l'équipe, face caméra), 5.2 et 7</td><td>Scripts</td><td>Apparaître à l'écran dans la vidéo 0</td></tr>
+  </table>
+</section>
+
+<!-- ================= VIDÉOS ================= -->
+<section id="videos">
+  <h2>Les trois vidéos</h2>
+  <p class="sub">Même gabarit que la 5.1 : carton de titre pervenche, diapositives crème, éléments qui apparaissent au fil de la voix, diapositive « À retenir », annonce de la vidéo suivante. Niveau Bac+3 : on part du JavaScript que l'apprenant connaît, sans réexpliquer ce qu'est une fonction.</p>
+
+  <!-- 1.1 -->
+  <div class="note" style="margin:0 0 16px"><b>Prêt à relire (18 décembre).</b> Pour chaque vidéo : le script (voix mot à mot), le storyboard (chaque diapositive avec ce qui s'affiche et le texte lu) et les diapositives PowerPoint, avec le texte à lire dans les notes et les apparitions au clic déjà réglées.
+  <table style="width:100%;margin-top:10px;font-size:14.5px;border-collapse:collapse">
+   <tr><td style="padding:4px 0"><b>1.1</b></td><td><a href="scripts/1.1-pourquoi-pf.md">script</a> · <a href="storyboards/1.1-storyboard.html">storyboard</a> · <a href="diapositives/1.1-pourquoi-pf.pptx">diapositives</a></td><td style="color:var(--gris)">9 diapositives · 17 clics · ≈ 5 min 35</td></tr>
+   <tr><td style="padding:4px 0"><b>1.2</b></td><td><a href="scripts/1.2-fonctions-pures.md">script</a> · <a href="storyboards/1.2-storyboard.html">storyboard</a> · <a href="diapositives/1.2-fonctions-pures.pptx">diapositives</a></td><td style="color:var(--gris)">9 diapositives + 1 repère d'insert masqué · 19 clics · ≈ 7 min 30</td></tr>
+   <tr><td style="padding:4px 0"><b>1.3</b></td><td><a href="scripts/1.3-types-somme.md">script</a> · <a href="storyboards/1.3-storyboard.html">storyboard</a> · <a href="diapositives/1.3-types-somme.pptx">diapositives</a></td><td style="color:var(--gris)">9 diapositives · 17 clics · ≈ 7 min 15</td></tr>
+  </table>
+  <span style="font-size:13.5px;color:var(--gris)">Une correction se fait dans le script, puis on reconstruit : <code>scripts/deck/build-ch1.sh</code> (diapositives), puis <code>scripts/deck/storyboards-ch1.sh</code> (storyboards).</span></div>
+  <div class="vid" id="v11">
+    <div class="vhead"><span class="vn">1.1</span><span class="tag">≈ 5 min 35 s</span><span class="tag">Diapositives</span><span class="tag">≈ 630 mots de voix · 9 diapositives</span></div>
+    <h3>Pourquoi la programmation fonctionnelle sur le Web</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant sait quels bugs la programmation fonctionnelle typée évite, et situe Elm, ReScript et TypeScript les uns par rapport aux autres.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:00</td><td>Carton de titre</td><td>5 s, sans voix</td></tr>
+      <tr><td class="t">0:05</td><td>Trois bugs que JavaScript laisse passer</td><td>Lire une propriété de <code>undefined</code> ; un tableau partagé modifié par une autre fonction ; un <code>switch</code> qui oublie un cas. Trois extraits de code courts, un par clic.</td></tr>
+      <tr><td class="t">1:40</td><td>Ce que change la programmation fonctionnelle typée</td><td>Fonctions pures, données immuables, types qui décrivent tous les états possibles, compilateur qui vérifie que chaque cas est traité. Chaque idée répond à un des trois bugs.</td></tr>
+      <tr><td class="t">3:10</td><td>Trois langages, un spectre</td><td>Elm (pur, tout est imposé), ReScript (typage d'OCaml, compile vers du JavaScript lisible), TypeScript (types graduels par-dessus JavaScript). Une frise avec les trois chips.</td></tr>
+      <tr><td class="t">4:25</td><td>Le plan du cours et le fil rouge</td><td>Les 7 chapitres, la Todo List codée dans les trois langages, le cas pratique.</td></tr>
+      <tr><td class="t">5:05</td><td>À retenir</td><td>Trois points, annonce de la vidéo 1.2.</td></tr>
+    </table>
+    <div class="warn"><b>Ancienne version (<code>ELM/1.mp4</code>, 3 min) : à ne pas reprendre telle quelle.</b> Le niveau est trop débutant (« une fonction reçoit des données… »). L'immuabilité y est présentée comme « garder le code simple et bien organisé ». La phrase « ReScript est aussi un langage d'un système type » est fausse. On garde son plan général et sa conclusion « à retenir ».</div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="vid" id="v12">
+    <div class="vhead"><span class="vn">1.2</span><span class="tag">≈ 7 min 30 s</span><span class="tag">Diapositives + code</span><span class="tag">≈ 830 mots de voix · 9 diapositives</span></div>
+    <h3>Fonctions pures, immuabilité, effets de bord</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant reconnaît une fonction pure, sait écrire une mise à jour sans mutation et sait où placer les effets de bord dans une application.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:05</td><td>Fonction pure</td><td>Même entrée, même sortie, aucun effet visible. Transparence référentielle : on peut remplacer l'appel par son résultat.</td></tr>
+      <tr><td class="t">1:20</td><td>Trois fonctions impures</td><td>Elle lit l'heure (<code>Date.now()</code>), elle lit une variable globale, elle modifie son argument. Pour chacune : pourquoi c'est un problème pour tester et pour raisonner.</td></tr>
+      <tr><td class="t">2:25</td><td>Immuabilité</td><td>Copier au lieu de modifier (<code>{...tache}</code>, <code>map</code> au lieu de <code>push</code>). <code>const</code> n'empêche pas la mutation ; <code>Object.freeze</code> est superficiel.</td></tr>
+      <tr><td class="t">4:15</td><td>Isoler les effets de bord</td><td>Un noyau pur entouré d'une fine couche qui fait les effets (réseau, DOM, stockage). C'est exactement ce que fera l'architecture Elm au chapitre 2.</td></tr>
+      <tr><td class="t">5:15</td><td>Fonctions d'ordre supérieur et composition</td><td><code>map</code>, <code>filter</code>, <code>reduce</code> sur la liste de tâches, puis une composition <code>pipe</code>.</td></tr>
+      <tr><td class="t">6:50</td><td>À retenir</td><td>Trois points, annonce de la vidéo 1.3.</td></tr>
+    </table>
+    <div class="lab">Exemple fil rouge</div>
+    <div class="code"><span class="c">// Impure : modifie la tâche reçue</span>
+<span class="k">function</span> basculer(tache) { tache.faite = !tache.faite; <span class="k">return</span> tache; }
+
+<span class="c">// Pure : renvoie une nouvelle tâche, l'ancienne reste intacte</span>
+<span class="k">const</span> basculer = (tache) => ({ ...tache, faite: !tache.faite });</div>
+    <p style="font-size:14px;color:var(--gris);margin:8px 0 0">Option : un insert en direct de 20 secondes dans la console du navigateur, qui montre une liste modifiée « dans le dos » par la version impure.</p>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="vid" id="v13">
+    <div class="vhead"><span class="vn">1.3</span><span class="tag">≈ 7 min 15 s</span><span class="tag">Diapositives + code</span><span class="tag">≈ 770 mots de voix · 9 diapositives</span></div>
+    <h3>Types somme et pattern matching</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant sait modéliser un état avec un type somme, remplacer <code>null</code> par <code>Maybe</code> / <code>option</code>, et comprend ce qu'est l'exhaustivité.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:05</td><td>Type produit et type somme</td><td>« Une tâche a un titre <b>et</b> un statut » contre « un statut est Active <b>ou</b> Faite ». Le nombre de valeurs possibles de chaque type.</td></tr>
+      <tr><td class="t">1:05</td><td>Modéliser un statut</td><td>Le booléen <code>faite</code> de la 1.2 ne sait pas dire « Archivée ». Une chaîne libre accepte <code>"fini"</code> ou <code>"Faite "</code> ; un type somme ne laisse passer que les valeurs prévues.</td></tr>
+      <tr><td class="t">2:25</td><td>Remplacer <code>null</code></td><td><code>Maybe</code> en Elm, <code>option</code> en ReScript, et l'union <code>T | undefined</code> en TypeScript : l'absence devient visible dans le type.</td></tr>
+      <tr><td class="t">3:50</td><td>Pattern matching</td><td>Un <code>case</code> / <code>switch</code> qui déstructure la valeur, montré dans les trois syntaxes côte à côte, sans entrer dans le détail de chaque langage.</td></tr>
+      <tr><td class="t">5:05</td><td>Exhaustivité : le statut « Archivée »</td><td>On ajoute un troisième statut. Qui doit prévenir le développeur qu'un affichage ne le traite pas ? Question laissée ouverte : la réponse de chaque compilateur arrive dans les chapitres 2, 3 et 4, puis dans la 5.1.</td></tr>
+      <tr><td class="t">6:40</td><td>À retenir</td><td>Trois points, annonce du chapitre 2 (Elm).</td></tr>
+    </table>
+    <div class="warn"><b>Point de raccord.</b> La 1.3 est la première vidéo à montrer le type <code>Statut</code> de la Todo List. Les noms choisis ici (<code>Tache</code>, <code>Statut</code>, les trois statuts) seront repris tels quels par Iles (Elm), Mohed (ReScript), Wilson (TypeScript) et dans le cas pratique. Ils sont fixés : <code>Statut = Active | Faite | Archivee</code> (voir <a href="#decider">À décider</a>).</div>
+  </div>
+</section>
+
+<!-- ================= MOODLE ================= -->
+<section id="moodle">
+  <h2>Page de cours, questions et glossaire</h2>
+  <div class="note" style="margin:0 0 16px"><b>Prêt à relire (18 décembre).</b> La page de cours réécrite au gabarit (sept parties, environ 12 000 signes, une place pour chaque vidéo), les 10 questions et les 11 articles du glossaire, réunis dans une seule page de relecture : <a href="moodle/relecture-moodle-chapitre1.html">relecture-moodle-chapitre1.html</a> (aussi en <a href="moodle/relecture-moodle-chapitre1.pdf">PDF</a>). Les fichiers d'import sont à côté : <a href="moodle/page-chapitre1.html">page</a> · <a href="moodle/questions-chapitre1-gift.txt">questions (GIFT)</a> · <a href="moodle/glossaire-chapitre1.xml">glossaire (XML)</a>. Ilia relit ; Mohed importe dans Moodle.<br><span style="font-size:13.5px;color:var(--gris)">Une correction se fait dans <code>scripts/moodle/chapitre1.py</code>, qui régénère les quatre fichiers.</span></div>
+  <div class="two">
+    <div class="card">
+      <h3>Page « Les bases fonctionnelles »</h3>
+      <p style="margin:0 0 8px">Déjà en ligne et de bonne qualité : fonctions pures avec contre-exemple, immuabilité, effets de bord, ordre supérieur, composition, intérêt pour le Web, synthèse.</p>
+      <ul class="tight">
+        <li><b>Ajouter</b> une partie « Types somme et pattern matching » qui suit la vidéo 1.3.</li>
+        <li><b>Intégrer</b> les trois vidéos dans la page, à l'endroit de leur sujet.</li>
+        <li><b>Retirer</b> le lien YouTube « Cours 1 – vidéo » : les liens externes sont interdits.</li>
+        <li><b>Mettre au gabarit</b> : titres, encadrés et code comme sur le poster.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>10 questions pour la banque</h3>
+      <ul class="tight">
+        <li>2 sur la fonction pure et la transparence référentielle</li>
+        <li>2 sur l'immuabilité (dont « <code>const</code> rend-il un tableau immuable ? »)</li>
+        <li>1 sur l'isolement des effets de bord</li>
+        <li>2 sur l'ordre supérieur et la composition</li>
+        <li>2 sur les types somme et <code>Maybe</code> / <code>option</code></li>
+        <li>1 sur l'exhaustivité</li>
+      </ul>
+      <p style="font-size:14px;color:var(--gris);margin:10px 0 0">Choix unique, une seule bonne réponse sans ambiguïté, avec un retour d'une phrase. L'actuel « Quel langage est entièrement fonctionnel ? » est retiré : la question est ambiguë.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Les termes du glossaire pour le chapitre 1</h3>
+    <p style="margin:0">Fonction pure · Effet de bord · Transparence référentielle · Immuabilité · Fonction d'ordre supérieur · Composition · Type produit · Type somme · Pattern matching · Exhaustivité · <code>Maybe</code> / <code>option</code></p>
+    <p style="font-size:14px;color:var(--gris);margin:8px 0 0">Une définition de deux ou trois phrases chacune, avec un exemple. Le filtre d'auto-liaison de Moodle les soulignera ensuite dans toutes les pages du cours.</p>
+  </div>
+</section>
+
+<!-- ================= COMMUN ================= -->
+<section id="commun">
+  <h2>Ce qui se fait en commun</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Vidéo 0 · L'équipe et le thème</h3><p style="margin:0">4 min, face caméra, les quatre membres à l'écran (exigence de la séance 2, déjà en retard). Chacun présente sa partie en 30 secondes ; pour Ilia, le chapitre 1.</p></div>
+    <div class="card"><h3>Vidéos 5.2 et 7</h3><p style="margin:0">Pour le 15 janvier. Script commun ; la répartition des voix se décidera ensemble.</p></div>
+    <div class="card"><h3>Relecture croisée</h3><p style="margin:0">Le chapitre 1 promet ce que les chapitres 2 à 4 montrent. Une relecture des scripts par Iles et Wilson évite qu'une vidéo annonce une notion que la suite ne traite pas.</p></div>
+  </div>
+</section>
+
+<!-- ================= OUTILS ================= -->
+<section id="outils">
+  <h2>Matériel et réglages</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Pour enregistrer</h3>
+      <ul class="check">
+        <li>PowerPoint, avec les diapositives fournies (police Roboto déjà disponible dans PowerPoint).</li>
+        <li>Un micro, même celui d'un casque, dans une pièce calme. Tester 30 secondes avant la première prise.</li>
+        <li>Un enregistreur d'écran (enregistrement intégré de PowerPoint, OBS, ou l'outil du système) en 1920 × 1080.</li>
+        <li>Notifications coupées, bureau masqué, diaporama en plein écran. Le texte à lire est dans les notes de chaque diapositive.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pour livrer</h3>
+      <ul class="check">
+        <li>MP4 1080p exporté depuis PowerPoint ; la compression pour la limite de dépôt de Moodle se fait ensuite.</li>
+        <li>Nom du fichier : <code>FYC-1.1-pourquoi-pf.mp4</code>, <code>FYC-1.2-fonctions-pures.mp4</code>, <code>FYC-1.3-types-somme.mp4</code>.</li>
+        <li>Envoi des trois MP4 à Mohed, au plus tard le 28 décembre.</li>
+        <li>Sur Moodle, les vidéos sont déposées directement : aucun lien YouTube, Drive ou GitHub dans le cours.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><b>Voix.</b> Lire le script tel quel, phrases courtes, sans « du coup », « ben », « voilà ». Environ 130 mots par minute. Une prise par diapositive est plus simple qu'une prise d'une traite : les coupes se font au montage.</div>
+</section>
+
+<!-- ================= PLANNING ================= -->
+<section id="planning">
+  <h2>Planning de la part A</h2>
+  <p class="sub">Calé sur le planning du groupe : enregistrement des chapitres 1 à 4 du 22 au 28 décembre.</p>
+  <div class="tl">
+    <div class="d">18 – 20 déc.</div><div>Scripts, storyboards et diapositives des vidéos 1.1, 1.2 et 1.3 <span class="pill p-me">préparés</span></div>
+    <div class="d">21 déc.</div><div>Ilia relit les trois scripts et valide les noms de la Todo List <span class="pill p-il">Ilia</span></div>
+    <div class="d">22 – 24 déc.</div><div>Enregistrement des trois vidéos <span class="pill p-il">Ilia</span> · texte de la page, 10 questions et glossaire <span class="pill p-me">préparés</span></div>
+    <div class="d">26 – 28 déc.</div><div>Montage et envoi des vidéos à Mohed, relecture des sous-titres, de la page et des questions <span class="pill p-il">Ilia</span></div>
+    <div class="d">29 déc. – 3 janv.</div><div>Mise en ligne sur Moodle (vidéos, page, quiz, glossaire) · tournage de la vidéo 0 <span class="pill p-all">tous</span></div>
+    <div class="d hl">4 janv.</div><div class="hl"><b>Séance 4</b> : le chapitre 1 est complet en ligne</div>
+  </div>
+</section>
+
+<!-- ================= À DÉCIDER ================= -->
+<section id="decider">
+  <h2>À décider</h2>
+  <div class="note" style="margin-bottom:14px"><b>Décidé le 18 décembre : les noms de la Todo List.</b> <code>Tache</code> avec <code>id</code>, <code>titre</code>, <code>statut</code>, et <code>Statut = Active | Faite | Archivee</code> ; en TypeScript <code>"active" | "faite" | "archivee"</code>. La 1.3 les introduit, tous les chapitres et le cas pratique les reprennent.</div>
+  <div class="card">
+    <ol style="margin:0;padding-left:22px">
+      <li style="margin-bottom:10px"><b>Le résumé de 30 000 signes</b> : un texte de groupe (Ilia écrit alors la section « bases fonctionnelles ») ou un texte par étudiant ? La consigne parle d'un « texte personnel » vérifié sur Compilatio : à confirmer avec Amin Nairi.</li>
+      <li><b>L'insert en direct de la 1.2</b> (liste modifiée dans la console) : le garder pour varier les supports, ou rester sur des diapositives seules.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Document de travail du 18 décembre 2026, à partir de <code>structure/structure-cours-et-videos.md</code>.</div></footer>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GLOSSARY>
+  <INFO>
+    <NAME>Glossaire</NAME>
+    <INTRO></INTRO>
+    <INTROFORMAT>1</INTROFORMAT>
+    <ALLOWDUPLICATEDENTRIES>0</ALLOWDUPLICATEDENTRIES>
+    <DISPLAYFORMAT>dictionary</DISPLAYFORMAT>
+    <SHOWSPECIAL>1</SHOWSPECIAL>
+    <SHOWALPHABET>1</SHOWALPHABET>
+    <SHOWALL>1</SHOWALL>
+    <ALLOWCOMMENTS>0</ALLOWCOMMENTS>
+    <USEDYNALINK>1</USEDYNALINK>
+    <DEFAULTAPPROVAL>1</DEFAULTAPPROVAL>
+    <GLOBALGLOSSARY>0</GLOBALGLOSSARY>
+    <ENTBYPAGE>10</ENTBYPAGE>
+    <ENTRIES>
+    <ENTRY>
+      <CONCEPT>Fonction pure</CONCEPT>
+      <DEFINITION>&lt;p&gt;Fonction qui renvoie toujours le même résultat pour les mêmes entrées et ne modifie rien en dehors d&#x27;elle-même. Exemple : &lt;code&gt;const total = (prix, qte) =&amp;gt; prix * qte&lt;/code&gt;. Elle se teste sans rien préparer et permet la transparence référentielle.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Effet de bord</CONCEPT>
+      <DEFINITION>&lt;p&gt;Tout ce qu&#x27;une fonction fait d&#x27;autre que calculer son résultat, ou ce dont elle dépend hors de ses paramètres : appel réseau, modification du DOM, stockage, lecture de l&#x27;heure, nombre aléatoire. En programmation fonctionnelle, on les isole dans une coquille fine autour d&#x27;un noyau pur.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Effets de bord</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Transparence référentielle</CONCEPT>
+      <DEFINITION>&lt;p&gt;Propriété d&#x27;une expression qu&#x27;on peut remplacer par sa valeur sans changer le comportement du programme. Si &lt;code&gt;restantes(liste)&lt;/code&gt; vaut 1, on peut écrire 1 à sa place. C&#x27;est la conséquence directe d&#x27;une fonction pure.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Immuabilité</CONCEPT>
+      <DEFINITION>&lt;p&gt;Une donnée immuable ne change plus après sa création ; pour la « modifier », on crée une nouvelle valeur. Exemple : &lt;code&gt;{ ...tache, faite: true }&lt;/code&gt; au lieu de &lt;code&gt;tache.faite = true&lt;/code&gt;. Règle du langage en Elm, discipline en JavaScript.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Immuable</NAME></ALIAS><ALIAS><NAME>Immuables</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Fonction d&#x27;ordre supérieur</CONCEPT>
+      <DEFINITION>&lt;p&gt;Fonction qui reçoit une fonction en paramètre ou en renvoie une. Exemples : &lt;code&gt;map&lt;/code&gt;, &lt;code&gt;filter&lt;/code&gt;, &lt;code&gt;reduce&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Fonctions d&#x27;ordre supérieur</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Composition</CONCEPT>
+      <DEFINITION>&lt;p&gt;Assemblage de fonctions où le résultat de l&#x27;une devient l&#x27;entrée de la suivante. En JavaScript avec une fonction &lt;code&gt;pipe&lt;/code&gt; ; en Elm avec l&#x27;opérateur &lt;code&gt;|&amp;gt;&lt;/code&gt;, en ReScript avec &lt;code&gt;-&amp;gt;&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Type produit</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type qui réunit plusieurs champs : une valeur a un champ &lt;i&gt;et&lt;/i&gt; un autre. Exemple : une tâche &lt;code&gt;{ id, titre, statut }&lt;/code&gt;. Son nombre de valeurs possibles est le produit de celles de ses champs.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Type somme</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type qui liste tous les cas possibles : une valeur est exactement l&#x27;un d&#x27;eux. Exemple : &lt;code&gt;type Statut = Active | Faite | Archivee&lt;/code&gt;. Appelé « variant » en ReScript ; TypeScript l&#x27;approche avec des unions de littéraux.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Types somme</NAME></ALIAS><ALIAS><NAME>Variant</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Pattern matching</CONCEPT>
+      <DEFINITION>&lt;p&gt;Construction qui examine une valeur et choisit une branche selon sa forme, en donnant accès à son contenu : &lt;code&gt;case … of&lt;/code&gt; en Elm, &lt;code&gt;switch&lt;/code&gt; en ReScript et en TypeScript. Associé à un type somme, il permet la vérification d&#x27;exhaustivité.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Filtrage par motif</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Exhaustivité</CONCEPT>
+      <DEFINITION>&lt;p&gt;Vérification, par le compilateur, qu&#x27;un pattern matching traite tous les cas d&#x27;un type somme. Une branche par défaut (&lt;code&gt;_&lt;/code&gt;, &lt;code&gt;default&lt;/code&gt;) la neutralise : les cas ajoutés plus tard y tombent sans avertissement.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Exhaustif</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Maybe</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type somme qui représente une valeur peut-être absente : &lt;code&gt;Just valeur&lt;/code&gt; ou &lt;code&gt;Nothing&lt;/code&gt; en Elm, &lt;code&gt;Some(valeur)&lt;/code&gt; ou &lt;code&gt;None&lt;/code&gt; (&lt;code&gt;option&lt;/code&gt;) en ReScript. Il remplace &lt;code&gt;null&lt;/code&gt; : l&#x27;absence est écrite dans le type et doit être traitée.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    </ENTRIES>
+  </INFO>
+</GLOSSARY>

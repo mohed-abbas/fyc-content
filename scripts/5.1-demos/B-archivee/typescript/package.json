@@ -1,0 +1,7 @@
+{
+  "name": "demo-archivee-typescript",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^7.1.0"
+  }
+}

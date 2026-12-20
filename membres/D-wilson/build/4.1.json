@@ -1,0 +1,231 @@
+{
+ "video": "4.1",
+ "title": "TypeScript en style fonctionnel",
+ "meta": {
+  "Chapitre": "4 · TypeScript",
+  "Intervenant": "Wilson San",
+  "Durée visée": "environ 7:45 (≈ 760 mots de voix à 130 mots par minute, plus les pauses sur le code et les clics)",
+  "Type": "Diapositives animées + code TypeScript",
+  "Vient après": "3.2 La Todo List en ReScript et React",
+  "Annonce": "4.2 La Todo List en TypeScript",
+  "Objectif pour l'apprenant": "Savoir quelles options et quelles constructions de TypeScript rapprochent le code du style des chapitres 1 à 3 (mode strict, unions discriminées, `readonly`, `never`), et connaître leurs limites."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "TypeScript, en une phrase"
+  },
+  {
+   "n": 2,
+   "title": "Le mode strict"
+  },
+  {
+   "n": 3,
+   "title": "Les unions de littéraux"
+  },
+  {
+   "n": 4,
+   "title": "Les unions discriminées"
+  },
+  {
+   "n": 5,
+   "title": "readonly et as const"
+  },
+  {
+   "n": 6,
+   "title": "L'exhaustivité avec never"
+  },
+  {
+   "n": 7,
+   "title": "Limite 1 : l'immuabilité par discipline"
+  },
+  {
+   "n": 8,
+   "title": "Limite 2 : any"
+  },
+  {
+   "n": 9,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "Du JavaScript, avec des types",
+   "screen": "Trois cartes, une par clic :\n- **Du JavaScript, plus des types** : tout code JavaScript est déjà du TypeScript.\n- **Des types effacés** : le compilateur vérifie, puis retire les types ; il reste du JavaScript.\n- **Un style à choisir** : rien n'oblige à écrire de façon fonctionnelle ; des options et des constructions y aident.",
+   "voice": [
+    "[diapositive 1] Après Elm et ReScript, le troisième langage du cours est le plus utilisé des trois : TypeScript.",
+    "[clic] TypeScript, c'est JavaScript avec des types. Tout code JavaScript est déjà du code TypeScript valide : on peut l'adopter fichier par fichier.",
+    "[clic] Les types ne servent qu'à la compilation. Le compilateur vérifie le code, puis il retire les types : ce qui s'exécute, c'est du JavaScript ordinaire.",
+    "[clic] Et contrairement à Elm, rien n'impose le style fonctionnel. Mutation, null, branche oubliée : tout reste permis, sauf si on demande au compilateur de l'interdire. Cette vidéo montre comment."
+   ],
+   "words": 93,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 0,
+   "d": 50,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "slide",
+   "title": "Le mode strict",
+   "screen": "À gauche, un extrait de `tsconfig.json` :\n\n```json\n{\n  \"compilerOptions\": {\n    \"strict\": true\n  }\n}\n```\n\nAu premier clic, à droite, le code et l'erreur :\n\n```ts\nconst trouvee = taches.find(tache => tache.id === 2);\nconsole.log(trouvee.titre);\n```\n\n```\nerror TS18048: 'trouvee' is possibly 'undefined'.\n```\n\nAu second clic, la correction :\n\n```ts\nif (trouvee !== undefined) {\n  console.log(trouvee.titre);\n}\n```",
+   "voice": [
+    "[diapositive 2] Première étape, une ligne dans tsconfig.json : strict à true. Elle active plusieurs vérifications. La plus importante ici : undefined et null deviennent des types à part.",
+    "[clic] Exemple : find cherche une tâche dans la liste. S'il ne la trouve pas, il renvoie undefined. En mode strict, lire trouvee point titre est refusé : trouvee est peut-être undefined.",
+    "[clic] Pour compiler, il faut traiter le cas où la tâche n'existe pas. C'est l'équivalent du Maybe d'Elm et de l'option de ReScript : l'absence de valeur est dans le type."
+   ],
+   "words": 88,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 4,
+   "d": 55,
+   "start": 55
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "kind": "slide",
+   "title": "Un statut, trois valeurs possibles",
+   "screen": "En haut, le type TypeScript, et à côté, en petit, son équivalent Elm :\n\n```ts\ntype Statut = \"active\" | \"faite\" | \"archivee\";\n```\n\n```elm\ntype Statut = Active | Faite | Archivee\n```\n\nAu premier clic, une faute de frappe et l'erreur :\n\n```ts\nconst t: Tache = { id: 2, titre: \"Réviser\", statut: \"fait\" };\n```\n\n```\nerror TS2820: Type '\"fait\"' is not assignable to type 'Statut'.\nDid you mean '\"faite\"'?\n```\n\nAu second clic, un bandeau : « Un type somme, écrit avec des chaînes. »",
+   "voice": [
+    "[diapositive 3] TypeScript n'a pas de variants comme Elm et ReScript. On écrit un type somme avec une union de chaînes littérales : un statut vaut \"active\", \"faite\" ou \"archivee\", et rien d'autre.",
+    "[clic] Une faute de frappe, \"fait\" sans e, et le compilateur refuse, en proposant même la bonne valeur. En JavaScript, cette tâche aurait un statut que personne ne sait afficher.",
+    "[clic] C'est le type somme du chapitre 1, écrit avec des chaînes. À l'exécution, ce sont de simples chaînes, sans conversion."
+   ],
+   "words": 80,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 4,
+   "d": 55,
+   "start": 110
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "kind": "slide",
+   "title": "Des actions qui portent leurs données",
+   "screen": "```ts\ntype Action =\n  | { type: \"ajouter\"; titre: string }\n  | { type: \"basculer\"; id: number }\n  | { type: \"supprimer\"; id: number };\n```\n\nAu premier clic, à droite, un `switch` :\n\n```ts\nswitch (action.type) {\n  case \"ajouter\":\n    return action.titre;\n  case \"basculer\":\n    return action.titre;\n}\n```\n\n```\nerror TS2339: Property 'titre' does not exist on type\n'{ type: \"basculer\"; id: number; }'.\n```\n\nAu second clic, un bandeau : « Le champ `type` joue le rôle du constructeur : `Basculer Int` en Elm. »",
+   "voice": [
+    "[diapositive 4] Quand chaque cas transporte des données différentes, on utilise une union discriminée. Chaque action est un objet, et un champ commun, type, dit de quel cas il s'agit. Ajouter porte un titre ; basculer et supprimer portent un identifiant.",
+    "[clic] Dans un switch sur action point type, TypeScript affine le type dans chaque branche. Dans le cas \"basculer\", action n'a pas de titre : le compilateur le refuse.",
+    "[clic] C'est le type Msg d'Elm, ou un variant ReScript. C'est aussi la forme des actions d'un reducer React, qu'on utilise dans la vidéo suivante."
+   ],
+   "words": 91,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 3,
+   "d": 55,
+   "start": 165
+  },
+  {
+   "id": 5,
+   "seq": 5,
+   "kind": "slide",
+   "title": "Interdire la mutation",
+   "screen": "```ts\ntype Tache = {\n  readonly id: number;\n  readonly titre: string;\n  readonly statut: Statut;\n};\n```\n\nAu premier clic :\n\n```ts\npremiere.statut = \"faite\";\n```\n\n```\nerror TS2540: Cannot assign to 'statut' because it is a read-only property.\n```\n\nAu deuxième clic :\n\n```ts\nconst taches: ReadonlyArray<Tache> = [...];\ntaches.push(nouvelle);\n```\n\n```\nerror TS2339: Property 'push' does not exist on type 'readonly Tache[]'.\n```\n\nAu troisième clic, en bas :\n\n```ts\nconst FILTRES = [\"toutes\", \"actives\", \"faites\"] as const;\ntype Filtre = (typeof FILTRES)[number];   // \"toutes\" | \"actives\" | \"faites\"\n```",
+   "voice": [
+    "[diapositive 5] En TypeScript, un objet se modifie par défaut. Le mot-clé readonly, devant chaque champ, l'interdit.",
+    "[clic] Changer le statut d'une tâche est refusé : on crée une nouvelle tâche, avec la décomposition, trois points tache, puis le champ qui change.",
+    "[clic] Pour une liste, le type ReadonlyArray retire toutes les méthodes qui la modifient : push, splice, sort. map et filter restent, puisqu'ils renvoient une nouvelle liste.",
+    "[clic] Enfin, as const fige une valeur littérale : ce tableau devient une liste en lecture seule de trois chaînes précises. On peut même en déduire le type Filtre, sans l'écrire deux fois."
+   ],
+   "words": 97,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 6,
+   "d": 70,
+   "start": 220
+  },
+  {
+   "id": 6,
+   "seq": 6,
+   "kind": "slide",
+   "title": "Ne plus oublier de cas",
+   "screen": "```ts\nfunction libelle(statut: Statut): string {\n  switch (statut) {\n    case \"active\":\n      return \"À faire\";\n    case \"faite\":\n      return \"Terminée\";\n    default: {\n      const reste: never = statut;\n      return reste;\n    }\n  }\n}\n```\n\nAu premier clic, l'erreur, une fois `\"archivee\"` ajouté à `Statut` :\n\n```\nerror TS2322: Type '\"archivee\"' is not assignable to type 'never'.\n```\n\nAu second clic, une carte : « Sans `default`, avec un type de retour explicite, le mode strict signale aussi l'oubli : TS2366. On le verra dans la 4.2. »",
+   "voice": [
+    "[diapositive 6] Reste le cas oublié. TypeScript n'a pas de pattern matching, mais un switch et le type never suffisent. never est le type qui n'a aucune valeur.",
+    "[clic] Dans chaque case, TypeScript retire la valeur traitée du type de statut. Dans le default, s'il ne reste rien, statut est de type never, et l'affectation passe. Si on ajoute \"archivee\" au type sans le traiter, il reste une valeur : le compilateur refuse, et il nomme le cas oublié.",
+    "[clic] Seconde méthode : pas de default, et un type de retour explicite. En mode strict, une fonction qui peut finir sans rien renvoyer est refusée. On la verra en direct dans la 4.2."
+   ],
+   "words": 109,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 2,
+   "d": 60,
+   "start": 290
+  },
+  {
+   "id": 7,
+   "seq": 7,
+   "kind": "slide",
+   "title": "Des garanties qui s'effacent",
+   "screen": "À gauche, le code TypeScript ; à droite, le JavaScript produit, identique sans les types :\n\n```ts\nconst premiere: Tache = taches[0];\n(premiere as any).statut = \"faite\";\n```\n\n```js\nconst premiere = taches[0];\npremiere.statut = \"faite\";\n```\n\nAu premier clic, un bandeau rouge : « Compile sans erreur. » Au second, une carte verte : « Pour une garantie à l'exécution : `Object.freeze`. Pour l'équipe : une règle de lint. »",
+   "voice": [
+    "[diapositive 7] Ces vérifications ont une limite. readonly n'existe qu'à la compilation : dans le JavaScript produit, il a disparu.",
+    "[clic] Et une conversion vers any suffit à le contourner : ce code compile. En Elm, aucune donnée ne se modifie, nulle part. En TypeScript, l'immuabilité est une discipline d'équipe, que le compilateur aide à tenir.",
+    "[clic] Si une donnée doit vraiment rester figée à l'exécution, Object.freeze le garantit. Et pour l'équipe, une règle de lint interdit any."
+   ],
+   "words": 74,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 2,
+   "d": 45,
+   "start": 350
+  },
+  {
+   "id": 8,
+   "seq": 8,
+   "kind": "slide",
+   "title": "Le type qui désactive le typage",
+   "screen": "```ts\nconst lue = JSON.parse(texte) as Tache;\nconsole.log(lue.titre.toUpperCase());\n```\n\nAu premier clic, sous le code : « Compile. À l'exécution, avec `{\"id\": 3}` : `TypeError: Cannot read properties of undefined (reading 'toUpperCase')`. »\n\nAu second clic, une carte : « Les données venues de l'extérieur : `unknown`, puis une vérification. Elm impose un décodeur. »",
+   "voice": [
+    "[diapositive 8] La seconde limite, c'est any. JSON.parse renvoie any : le compilateur ne vérifie plus rien. Et as Tache affirme le type sans le vérifier.",
+    "[clic] Si le serveur envoie une tâche sans titre, tout compile, et l'erreur arrive chez l'utilisateur.",
+    "[clic] Pour les données qui viennent de l'extérieur, on préfère le type unknown, qui oblige à vérifier la forme des données avant de s'en servir. Elm, lui, impose cette vérification avec ses décodeurs."
+   ],
+   "words": 71,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 1,
+   "d": 40,
+   "start": 395
+  },
+  {
+   "id": 9,
+   "seq": 9,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- Le mode strict rend `undefined` et `null` visibles dans les types : on ne l'enlève pas.\n- Unions discriminées, `readonly` et `never` donnent des types somme, des données en lecture seule et l'exhaustivité.\n- Ces garanties s'arrêtent à la compilation, et `any` les désactive : on l'évite.\n\nAu clic, bandeau charbon : « Vidéo suivante · 4.2 La Todo List en TypeScript ».",
+   "voice": [
+    "[diapositive 9] À retenir. Le mode strict est le point de départ : sans lui, undefined passe partout. Unions discriminées, readonly et never redonnent les types somme, la lecture seule et l'exhaustivité. Mais ces garanties s'arrêtent à la compilation, et any les désactive.",
+    "[clic] Dans la vidéo suivante, on applique tout cela à la Todo List, en TypeScript et React."
+   ],
+   "words": 57,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 30,
+   "start": 435
+  }
+ ],
+ "total": 465
+}

@@ -1,0 +1,17 @@
+{
+  "name": "fyc-videos",
+  "private": true,
+  "description": "Vidéos FYC rendues avec Remotion à partir des diapositives (scripts/deck) et des voix enregistrées",
+  "scripts": {
+    "scenes": "node export-scenes.js",
+    "studio": "remotion studio",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  }
+}

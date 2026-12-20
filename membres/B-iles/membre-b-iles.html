@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membre B · Iles Asma · Ce qu'il faut pour le chapitre 2 et le corrigé 6.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-m:#BCCBF3;--perv-l:#DCE3FB;--esgi:#017AA4;--gris:#6B645B;--trait:#E3D9CA;--elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.55 Roboto,system-ui,sans-serif}
+code,.mono{font-family:"Roboto Mono",monospace;font-size:.88em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{background:var(--perv);position:relative;overflow:hidden;padding:36px 0 32px}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative}
+.kick{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 38px/1.15 Roboto;margin:0 0 10px}
+header p{margin:0;max-width:720px;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:var(--creme);border-bottom:1px solid var(--trait)}
+nav .wrap{display:flex;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:14px}
+nav a{color:var(--charbon);text-decoration:none;font-weight:500}nav a:hover{color:var(--esgi)}
+h2{font:700 26px/1.2 Roboto;color:var(--esgi);margin:44px 0 6px;scroll-margin-top:56px}
+h3{font:700 19px/1.3 Roboto;margin:0 0 8px}
+.sub{color:var(--gris);margin:0 0 16px}
+.card{background:#fff;border-radius:14px;padding:20px 22px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.stat b{display:block;font:700 34px/1.1 Roboto}.stat span{color:var(--gris);font-size:14px}
+.pill{display:inline-block;font:500 12px/1 Roboto;padding:5px 9px;border-radius:999px;white-space:nowrap;vertical-align:2px}
+.p-me{background:var(--perv-l)}.p-il{background:var(--charbon);color:var(--creme)}.p-all{background:#E6DED2}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);text-align:left;padding:6px 8px;border-bottom:2px solid var(--trait)}
+td{padding:9px 8px;border-top:1px solid var(--trait);vertical-align:top}
+td.t{font-family:"Roboto Mono",monospace;font-size:13px;white-space:nowrap;color:var(--gris)}
+.vid{background:#fff;border-radius:16px;padding:22px 24px;margin-top:16px}
+.vhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.vn{font:700 15px "Roboto Mono",monospace;background:var(--charbon);color:var(--creme);padding:5px 10px;border-radius:7px}
+.tag{font:500 13px Roboto;padding:5px 9px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--charbon)}
+.vid h3{font-size:22px;margin:8px 0 4px}
+.obj{margin:0 0 14px;color:#3b3530}
+.lab{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:16px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+ul.tight{margin:0;padding-left:20px}ul.tight li{margin:3px 0}
+.warn{background:#FBEFCB;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:15px}
+.note{background:var(--perv-l);border-radius:12px;padding:14px 18px;font-size:15px}
+.check li{list-style:none;position:relative;padding-left:26px;margin:7px 0}
+.check{padding-left:0;margin:0}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border:2px solid var(--charbon);border-radius:4px}
+.tl{display:grid;grid-template-columns:170px 1fr;gap:0;background:#fff;border-radius:14px;overflow:hidden}
+.tl div{padding:12px 16px;border-top:1px solid var(--trait)}
+.tl div:nth-child(-n+2){border-top:0}
+.tl .d{font:700 14px "Roboto Mono",monospace;background:#FBF8F3}
+.tl .hl{background:var(--perv-l)}
+.code{background:var(--charbon);color:var(--creme);border-radius:10px;padding:12px 16px;font:14px/1.55 "Roboto Mono",monospace;white-space:pre;overflow-x:auto;margin:8px 0 0}
+.code .c{color:#A39A8E}.code .k{color:#A9BBF5}.code .s{color:#F3D27E}.code .t{color:#A9DCC4}
+footer{color:var(--gris);font-size:13px;padding:36px 0 44px}
+@media print{nav{display:none}.vid,.card,.warn,.note{break-inside:avoid}h2{break-after:avoid}@page{size:A4;margin:12mm 0;background:#F5EDE1}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M760 -20 C 860 70, 790 140, 920 190 S 1120 180, 1240 260" fill="none" stroke="#BCCBF3" stroke-width="30" stroke-linecap="round"/>
+    <path d="M1070 46 Q1076 74 1102 80 Q1076 86 1070 114 Q1064 86 1038 80 Q1064 74 1070 46Z" fill="#F5EDE1"/>
+  </svg>
+  <div class="wrap">
+    <p class="kick">Membre B · Iles Asma · Chapitre 2 et corrigé 6.1</p>
+    <h1>Elm et le corrigé du cas pratique : ce qu'il faut pour terminer</h1>
+    <p>Tout ce que la part B demande d'ici au 4 janvier : les trois vidéos (dont deux en live coding), la page de cours du chapitre 2, le quiz, les termes du glossaire, le code de la Todo List, et ce qui est fait en commun avec le reste du groupe.</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#bref">En bref</a><a href="#livrables">Livrables</a><a href="#videos">Les trois vidéos</a><a href="#cas">Cas pratique</a><a href="#moodle">Page, quiz, glossaire</a><a href="#commun">En commun</a><a href="#outils">Matériel</a><a href="#planning">Planning</a><a href="#decider">À décider</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= EN BREF ================= -->
+<section id="bref">
+  <h2>En bref</h2>
+  <p class="sub">Le chapitre 2 est le premier chapitre de langage : il montre en Elm tout ce que le chapitre 1 a annoncé. La vidéo 6.1 corrige les deux premières parties du cas pratique (Elm et ReScript).</p>
+  <div class="grid g4">
+    <div class="card stat"><b>3 vidéos</b><span>2.1, 2.2 et 6.1</span></div>
+    <div class="card stat"><b>≈ 26 min</b><span>7 min 40 + 9 min 20 + 9 min 15, d'après les scripts</span></div>
+    <div class="card stat"><b>4 janv.</b><span>Tout en ligne sur Moodle (séance 4)</span></div>
+    <div class="card stat"><b>+ 3</b><span>Vidéos en commun : 0, 5.2 et 7</span></div>
+  </div>
+  <div class="note" style="margin-top:14px"><b>Qui fait quoi.</b> Les scripts, les diapositives, le code (testé), le texte de la page, les questions du quiz et les définitions du glossaire sont <span class="pill p-me">préparés</span> pour Iles, sur le modèle de la vidéo 5.1 déjà terminée. Iles <span class="pill p-il">relit, enregistre et monte</span> les trois vidéos, puis les envoie à Mohed, qui prépare les sous-titres et s'occupe de la mise en ligne.</div>
+</section>
+
+<!-- ================= LIVRABLES ================= -->
+<section id="livrables">
+  <h2>Les livrables de la part B</h2>
+  <p class="sub">Dix éléments. Les sept premiers sont propres à la part B.</p>
+  <table>
+    <tr><th>Livrable</th><th>Détail</th><th>Préparé</th><th>Iles</th></tr>
+    <tr><td><b>Vidéo 2.1</b></td><td>L'architecture Elm : Model, Update, View · ≈ 7 min 40 · diapositives + code</td><td>Script, storyboard, diapositives</td><td>Relire, enregistrer, monter</td></tr>
+    <tr><td><b>Vidéo 2.2</b></td><td>La Todo List en Elm · ≈ 9 min 20 · live coding entre deux diapositives</td><td>Script, storyboard, diapositives, code des quatre étapes</td><td>Relire, répéter, enregistrer, monter</td></tr>
+    <tr><td><b>Vidéo 6.1</b></td><td>Corrigé du cas pratique, parties 1 et 2 · ≈ 9 min 15 · diapositives + live coding</td><td>Script, storyboard, diapositives, énoncé, code de départ et corrigé</td><td>Relire, enregistrer, monter</td></tr>
+    <tr><td><b>Code de la Todo List</b></td><td>Le projet Elm de la 2.2, déposé en zip dans le chapitre 2</td><td>Projet complet, testé avec Elm 0.19.3</td><td>Le faire tourner une fois</td></tr>
+    <tr><td><b>Page de cours</b></td><td>Nouvelle page « Elm et son architecture » : la section est vide aujourd'hui</td><td>Texte complet (huit parties, environ 10 500 signes)</td><td>Relire</td></tr>
+    <tr><td><b>Questions</b></td><td>10 questions pour la banque : 5 tirées au hasard dans le quiz du chapitre, 8 reprises dans l'examen final</td><td>10 questions au format d'import Moodle (GIFT)</td><td>Vérifier les réponses</td></tr>
+    <tr><td><b>Glossaire</b></td><td>10 des 25 termes du glossaire du cours (liste plus bas)</td><td>Définitions courtes, fichier importable</td><td>Relire</td></tr>
+    <tr><td><b>Sous-titres</b></td><td>Un fichier <code>.vtt</code> par vidéo, en français</td><td>Générés à partir du script, après réception des vidéos</td><td>Relire</td></tr>
+    <tr><td><b>Résumé</b></td><td>Section « Elm » (environ 6 000 signes) si le résumé est collectif ; voir <a href="#decider">À décider</a></td><td>Plan et points clés</td><td>Rédiger (texte personnel, passe sur Compilatio)</td></tr>
+    <tr><td><b>Vidéos en commun</b></td><td>0 (l'équipe, face caméra), 5.2 et 7</td><td>Scripts</td><td>Apparaître à l'écran dans la vidéo 0</td></tr>
+  </table>
+</section>
+
+<!-- ================= VIDÉOS ================= -->
+<section id="videos">
+  <h2>Les trois vidéos</h2>
+  <p class="sub">Même gabarit que la 5.1 : carton de titre pervenche, diapositives crème, éléments qui apparaissent au fil de la voix, diapositive « À retenir », annonce de la suite. Niveau Bac+3 : l'apprenant connaît JavaScript et sort du chapitre 1.</p>
+
+  <div class="note" style="margin:0 0 16px"><b>Prêt à relire (18 décembre).</b> Pour chaque vidéo : le script (voix mot à mot, gestes à l'écran), le storyboard (chaque diapositive et chaque écran de code, avec ce qui s'affiche et le texte lu) et les diapositives PowerPoint, avec le texte à lire dans les notes et les apparitions au clic déjà réglées.
+  <table style="width:100%;margin-top:10px;font-size:14.5px;border-collapse:collapse">
+   <tr><td style="padding:4px 0"><b>2.1</b></td><td><a href="scripts/2.1-architecture-elm.md">script</a> · <a href="storyboards/2.1-storyboard.html">storyboard</a> · <a href="diapositives/2.1-architecture-elm.pptx">diapositives</a></td><td style="color:var(--gris)">9 diapositives · 18 clics · ≈ 7 min 40</td></tr>
+   <tr><td style="padding:4px 0"><b>2.2</b></td><td><a href="scripts/2.2-todo-elm.md">script</a> · <a href="storyboards/2.2-storyboard.html">storyboard</a> · <a href="diapositives/2.2-todo-elm.pptx">diapositives</a></td><td style="color:var(--gris)">2 diapositives + 4 écrans de code · 5 clics · ≈ 9 min 20</td></tr>
+   <tr><td style="padding:4px 0"><b>6.1</b></td><td><a href="scripts/6.1-corrige-parties-1-2.md">script</a> · <a href="storyboards/6.1-storyboard.html">storyboard</a> · <a href="diapositives/6.1-corrige-parties-1-2.pptx">diapositives</a></td><td style="color:var(--gris)">4 diapositives + 4 écrans de code · 13 clics · ≈ 9 min 15</td></tr>
+  </table>
+  <span style="font-size:13.5px;color:var(--gris)">Dans les PowerPoint, chaque écran de code a sa diapositive masquée (fond charbon) : c'est un repère de montage, sauté pendant le diaporama. Une correction se fait dans le script, puis on reconstruit : <code>scripts/deck/build-b.sh</code> (diapositives), puis <code>scripts/deck/storyboards-b.sh</code> (storyboards).</span></div>
+
+  <!-- 2.1 -->
+  <div class="vid" id="v21">
+    <div class="vhead"><span class="vn">2.1</span><span class="tag">≈ 7 min 40 s</span><span class="tag">Diapositives + code</span><span class="tag">≈ 890 mots de voix · 9 diapositives</span></div>
+    <h3>L'architecture Elm : Model, Update, View</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant nomme les quatre pièces d'une application Elm, sait ce que fait chacune et comprend ce que le compilateur et le runtime garantissent.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:00</td><td>Carton de titre</td><td>5 s, sans voix</td></tr>
+      <tr><td class="t">0:05</td><td>Elm, en une phrase</td><td>Purement fonctionnel, compilé en JavaScript, une seule architecture.</td></tr>
+      <tr><td class="t">0:50</td><td>Le cycle</td><td>Schéma construit en quatre clics : Model, view et la page, Msg, update, puis retour au modèle. Le runtime au centre.</td></tr>
+      <tr><td class="t">2:00</td><td>Le modèle</td><td><code>Model</code> et <code>init</code>, le type <code>Tache</code> du chapitre 1.</td></tr>
+      <tr><td class="t">2:55</td><td>Les messages et update</td><td><code>type Msg</code>, puis <code>update</code> avec la mise à jour d'enregistrement <code>{ model | … }</code> et l'erreur <code>MISSING PATTERNS</code>.</td></tr>
+      <tr><td class="t">4:30</td><td>view et Html Msg</td><td>La vue du formulaire, <code>onSubmit</code>, <code>onInput</code> ; ce que veut dire <code>Html Msg</code>.</td></tr>
+      <tr><td class="t">5:35</td><td>Ce que le runtime garantit</td><td><code>Browser.sandbox</code>, les commandes, « pratiquement aucune exception à l'exécution », puis la correspondance avec Redux.</td></tr>
+      <tr><td class="t">7:00</td><td>À retenir</td><td>Trois points, annonce de la vidéo 2.2.</td></tr>
+    </table>
+    <div class="warn"><b>Ancienne version (<code>ELM/3.mp4</code>, compteur « J'aime ») : à ne pas reprendre.</b> Deux phrases y sont fausses : « si votre code compile, votre application ne crashera jamais » et « il est mathématiquement impossible de déclencher une action non prévue ». Les formulations justes, reprises dans le script : « pratiquement aucune exception à l'exécution » et « le compilateur oblige <code>update</code> à traiter chaque message déclaré ».</div>
+  </div>
+
+  <!-- 2.2 -->
+  <div class="vid" id="v22">
+    <div class="vhead"><span class="vn">2.2</span><span class="tag">≈ 9 min 20 s</span><span class="tag">Live coding</span><span class="tag">≈ 780 mots de voix · 2 diapositives + 4 écrans</span></div>
+    <h3>La Todo List en Elm</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant voit une application Elm complète se construire message par message, et voit le compilateur signaler chaque cas oublié, jusqu'au statut Archivée.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:05</td><td>Ce qu'on va construire</td><td>Diapositive : l'application terminée et les quatre étapes.</td></tr>
+      <tr><td class="t">0:40</td><td>Écran 2 · Ajouter</td><td>Le point de départ, le message <code>Ajouter</code>, l'erreur <code>MISSING PATTERNS</code>, la branche, <code>onSubmit</code>.</td></tr>
+      <tr><td class="t">2:45</td><td>Écran 3 · Basculer et supprimer</td><td><code>Basculer Int</code>, <code>Supprimer Int</code>, <code>List.map</code>, <code>List.filter</code>, la fonction pure <code>basculer</code>.</td></tr>
+      <tr><td class="t">4:35</td><td>Écran 4 · Filtrer</td><td>Le type <code>Filtre</code>, l'erreur <code>TYPE MISMATCH</code> sur <code>init</code>, la fonction <code>visible</code>.</td></tr>
+      <tr><td class="t">6:35</td><td>Écran 5 · Archivée</td><td>Un troisième statut : deux <code>MISSING PATTERNS</code>, dans <code>basculer</code> et <code>libelle</code>.</td></tr>
+      <tr><td class="t">8:35</td><td>À retenir</td><td>Trois points, annonce du chapitre 3 et de la partie 1 du cas pratique.</td></tr>
+    </table>
+    <div class="note"><b>Le code est prêt et testé.</b> <a href="code/2.2-todo-elm/">code/2.2-todo-elm</a> : <code>src/Main.elm</code> est le point de départ, <code>etapes/Main-1.elm</code> à <code>Main-4.elm</code> l'état du fichier à la fin de chaque écran. Si une prise rate, on copie l'étape précédente et on recommence l'écran, sans tout retaper. Les trois messages d'erreur du script sont ceux que donne réellement Elm 0.19.3.</div>
+  </div>
+
+  <!-- 6.1 -->
+  <div class="vid" id="v61">
+    <div class="vhead"><span class="vn">6.1</span><span class="tag">≈ 9 min 15 s</span><span class="tag">Diapositives + live coding</span><span class="tag">≈ 840 mots de voix · 4 diapositives + 4 écrans</span></div>
+    <h3>Corrigé du cas pratique : parties 1 et 2</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant compare son rendu au corrigé, comprend les erreurs fréquentes et voit la même règle métier en Elm puis en ReScript.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:05</td><td>Les règles à respecter</td><td>Diapositive : les cinq règles de l'énoncé, une par clic.</td></tr>
+      <tr><td class="t">0:45</td><td>Écran 2 · Partie 1 : archiver et restaurer</td><td><code>archiver</code>, <code>restaurer</code>, les deux messages, l'erreur demandée à la question 5, <code>modifierStatut</code>, les boutons.</td></tr>
+      <tr><td class="t">3:20</td><td>Écran 3 · Partie 1 : filtre, résumé, titres</td><td>Visite du corrigé Elm, puis scénario dans le navigateur.</td></tr>
+      <tr><td class="t">4:40</td><td>Les erreurs fréquentes en Elm</td><td>Diapositive : quatre erreurs et leur correction.</td></tr>
+      <tr><td class="t">5:20</td><td>Écran 5 · Partie 2 : le modèle en ReScript</td><td>L'avertissement 8, le réglage <code>"+8"</code> qui le rend bloquant, <code>Taches.res</code>.</td></tr>
+      <tr><td class="t">6:55</td><td>Écran 6 · Partie 2 : le composant et le binding</td><td><code>App.res</code> avec <code>useReducer</code>, le binding vers <code>pluraliser</code>, l'application dans le navigateur.</td></tr>
+      <tr><td class="t">8:10</td><td>Les erreurs fréquentes en ReScript</td><td>Diapositive : trois erreurs et leur correction.</td></tr>
+      <tr><td class="t">8:40</td><td>À retenir</td><td>Trois points, annonce de la vidéo 6.2 (Wilson, partie 3 en TypeScript).</td></tr>
+    </table>
+    <div class="warn"><b>À enregistrer en dernier.</b> La 6.1 dépend de l'énoncé du cas pratique, qui doit être validé par le groupe (voir <a href="#cas">Cas pratique</a>). Sur Moodle, elle n'est visible qu'après la date de dépôt.</div>
+  </div>
+</section>
+
+<!-- ================= CAS PRATIQUE ================= -->
+<section id="cas">
+  <h2>Le cas pratique, parties 1 et 2</h2>
+  <p class="sub">Il n'existait pas encore sous la forme demandée (trois parties progressives sur la Todo List, avec corrigé vidéo). Une proposition complète est prête ; c'est elle que la 6.1 corrige.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Ce qui est prêt</h3>
+      <ul class="tight">
+        <li><a href="cas-pratique/enonce-cas-pratique.pdf">L'énoncé</a> (5 pages, <a href="cas-pratique/enonce-cas-pratique.html">aussi en HTML</a>) : cinq règles métier, barème sur 20.</li>
+        <li><b>Partie 1 · Elm · 7 points</b> : archiver et restaurer, filtre Archivées, résumé, titres refusés, compte rendu d'erreur.</li>
+        <li><b>Partie 2 · ReScript + React · 6 points</b> : fonctions pures, <code>useReducer</code>, avertissement 8, binding JavaScript.</li>
+        <li><b>Partie 3 · TypeScript · 7 points</b> : énoncé seulement ; le départ et le corrigé sont pour Wilson (6.2).</li>
+        <li>Pour les parties 1 et 2 : le code de départ (<a href="cas-pratique/depart/">depart/</a>) et le corrigé (<a href="cas-pratique/corrige/">corrige/</a>), testés dans le navigateur.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Comment il s'enchaîne avec la 2.2</h3>
+      <p style="margin:0 0 8px">La partie 1 part exactement du code final de la 2.2 : le statut <code>Archivee</code> existe, mais rien ne permet d'archiver une tâche. L'étudiant ajoute ce qui manque, sans branche par défaut.</p>
+      <p style="margin:0;font-size:14px;color:var(--gris)">La partie 2 reprend les mêmes règles en ReScript, avec le code de départ qui oublie volontairement <code>Archivee</code> dans un <code>switch</code> : ReScript compile avec un avertissement, et le JavaScript produit lève une exception sur une tâche archivée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOODLE ================= -->
+<section id="moodle">
+  <h2>Page de cours, questions et glossaire</h2>
+  <div class="note" style="margin:0 0 16px"><b>Prêt à relire (18 décembre).</b> La page de cours « Elm et son architecture » (huit parties, environ 10 500 signes, une place pour chaque vidéo), les 10 questions et les 10 articles du glossaire, réunis dans une seule page de relecture : <a href="moodle/relecture-moodle-chapitre2.html">relecture-moodle-chapitre2.html</a> (aussi en <a href="moodle/relecture-moodle-chapitre2.pdf">PDF</a>). Les fichiers d'import sont à côté : <a href="moodle/page-chapitre2.html">page</a> · <a href="moodle/questions-chapitre2-gift.txt">questions (GIFT)</a> · <a href="moodle/glossaire-chapitre2.xml">glossaire (XML)</a>. Iles relit ; Mohed importe dans Moodle.<br><span style="font-size:13.5px;color:var(--gris)">Une correction se fait dans <code>scripts/moodle/chapitre2.py</code>, qui régénère les quatre fichiers.</span></div>
+  <div class="two">
+    <div class="card">
+      <h3>Page « Elm et son architecture »</h3>
+      <p style="margin:0 0 8px">La section « Elm, ReScript et TypeScript » est vide aujourd'hui : c'est une page nouvelle. Elle suit les deux vidéos :</p>
+      <ul class="tight">
+        <li>Elm en une phrase, puis le cycle Model, view, Msg, update.</li>
+        <li>Le modèle, les messages, <code>update</code>, la vue et <code>Html Msg</code>, avec le code de la 2.1.</li>
+        <li>Les effets de bord : <code>Browser.element</code>, les commandes, les ports, et la correspondance avec Redux.</li>
+        <li>La Todo List pas à pas : les quatre étapes de la 2.2 et ce que dit le compilateur à chacune.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>10 questions pour la banque</h3>
+      <ul class="tight">
+        <li>2 sur les rôles des pièces et le type de <code>update</code></li>
+        <li>1 sur la mise à jour d'enregistrement</li>
+        <li>3 sur les erreurs du compilateur (message sans branche, champ manquant dans <code>init</code>, nouveau statut)</li>
+        <li>1 sur <code>Html Msg</code></li>
+        <li>2 sur les commandes et les ports</li>
+        <li>1 sur Redux</li>
+      </ul>
+      <p style="font-size:14px;color:var(--gris);margin:10px 0 0">Choix unique, une seule bonne réponse sans ambiguïté, avec un retour d'une phrase.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Les termes du glossaire pour le chapitre 2</h3>
+    <p style="margin:0">The Elm Architecture · <code>Model</code> · <code>Msg</code> · <code>update</code> · <code>view</code> · <code>Html msg</code> · <code>Cmd</code> (commande) · Port · Runtime Elm · Mise à jour d'enregistrement</p>
+    <p style="font-size:14px;color:var(--gris);margin:8px 0 0">Les noms de code n'ont pas de lien automatique, pour que Moodle ne les souligne pas dans les blocs de code ; les quatre autres termes se lient dans toutes les pages du cours.</p>
+  </div>
+</section>
+
+<!-- ================= COMMUN ================= -->
+<section id="commun">
+  <h2>Ce qui se fait en commun</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Vidéo 0 · L'équipe et le thème</h3><p style="margin:0">4 min, face caméra, les quatre membres à l'écran (exigence de la séance 2, déjà en retard). Chacun présente sa partie en 30 secondes ; pour Iles, Elm et le corrigé.</p></div>
+    <div class="card"><h3>Vidéos 5.2 et 7</h3><p style="margin:0">Pour le 15 janvier. Script commun ; la répartition des voix se décidera ensemble.</p></div>
+    <div class="card"><h3>Relecture croisée</h3><p style="margin:0">La 1.3 (Ilia) annonce l'exhaustivité que la 2.2 montre ; la 3.2 (Mohed) reprend la même Todo List en ReScript. Une relecture rapide des scripts voisins évite les écarts de noms ou de vocabulaire.</p></div>
+  </div>
+</section>
+
+<!-- ================= OUTILS ================= -->
+<section id="outils">
+  <h2>Matériel et réglages</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Pour enregistrer</h3>
+      <ul class="check">
+        <li>PowerPoint, avec les diapositives fournies (police Roboto déjà disponible dans PowerPoint).</li>
+        <li>Pour les écrans de code : un éditeur (VS Code avec l'extension Elm, par exemple), police à 20 pt au moins, barre latérale masquée, et le navigateur à côté. Une prise par écran, avec OBS, QuickTime ou l'outil du système, en 1920 × 1080.</li>
+        <li>Node.js 20.19 ou plus récent (Vite 8, pour la partie ReScript de la 6.1). Elm et ReScript s'installent avec <code>npm install</code> dans chaque dossier.</li>
+        <li>Un micro, même celui d'un casque, dans une pièce calme. Notifications coupées, bureau masqué.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pour livrer</h3>
+      <ul class="check">
+        <li>Un MP4 1080p par vidéo, diapositives et écrans montés bout à bout ; la compression pour la limite de dépôt de Moodle se fait ensuite.</li>
+        <li>Nom du fichier : <code>FYC-2.1-architecture-elm.mp4</code>, <code>FYC-2.2-todo-elm.mp4</code>, <code>FYC-6.1-corrige-parties-1-2.mp4</code>.</li>
+        <li>Envoi de la 2.1 et de la 2.2 à Mohed au plus tard le 28 décembre ; la 6.1 au plus tard le 2 janvier.</li>
+        <li>Sur Moodle, les vidéos sont déposées directement : aucun lien YouTube, Drive ou GitHub dans le cours.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><b>Voix et live coding.</b> Lire le script tel quel, phrases courtes, sans « du coup », « ben », « voilà ». Environ 130 mots par minute. Pour les écrans de code : répéter une fois chaque écran avant la prise, lire le message d'erreur à voix haute avant de le corriger, et se taire pendant qu'on colle un bloc long, puis le lire.</div>
+</section>
+
+<!-- ================= PLANNING ================= -->
+<section id="planning">
+  <h2>Planning de la part B</h2>
+  <p class="sub">Calé sur le planning du groupe : enregistrement des chapitres 1 à 4 du 22 au 28 décembre, corrigés du 29 décembre au 3 janvier.</p>
+  <div class="tl">
+    <div class="d">18 déc.</div><div>Scripts, storyboards, diapositives, code de la 2.2, énoncé et corrigés du cas pratique, page, questions et glossaire <span class="pill p-me">préparés</span></div>
+    <div class="d">21 déc.</div><div>Iles relit les trois scripts et fait tourner le code de la 2.2 une fois <span class="pill p-il">Iles</span> · le groupe valide l'énoncé du cas pratique <span class="pill p-all">tous</span></div>
+    <div class="d">22 – 24 déc.</div><div>Enregistrement de la 2.1 et de la 2.2 <span class="pill p-il">Iles</span></div>
+    <div class="d">26 – 28 déc.</div><div>Montage et envoi de la 2.1 et de la 2.2 à Mohed, relecture de la page et des questions <span class="pill p-il">Iles</span></div>
+    <div class="d">29 déc. – 2 janv.</div><div>Enregistrement et envoi de la 6.1 <span class="pill p-il">Iles</span> · mise en ligne sur Moodle (vidéos, page, quiz, glossaire, code) · tournage de la vidéo 0 <span class="pill p-all">tous</span></div>
+    <div class="d hl">4 janv.</div><div class="hl"><b>Séance 4</b> : le chapitre 2 et le corrigé sont en ligne</div>
+  </div>
+</section>
+
+<!-- ================= À DÉCIDER ================= -->
+<section id="decider">
+  <h2>À décider</h2>
+  <div class="note" style="margin-bottom:14px"><b>Décidé le 18 décembre : les noms de la Todo List.</b> <code>Tache</code> avec <code>id</code>, <code>titre</code>, <code>statut</code>, et <code>Statut = Active | Faite | Archivee</code> ; en TypeScript <code>"active" | "faite" | "archivee"</code>. La 1.3 les introduit ; la 2.2, le cas pratique et la 6.1 les reprennent.</div>
+  <div class="card">
+    <ol style="margin:0;padding-left:22px">
+      <li style="margin-bottom:10px"><b>L'énoncé du cas pratique</b> : la proposition (cinq règles, trois parties, barème 7 / 6 / 7) est à valider par le groupe, avec la date de dépôt dans l'activité Devoir. La 6.1 s'enregistre après cette validation.</li>
+      <li><b>Le résumé de 30 000 signes</b> : un texte de groupe (Iles écrit alors la section « Elm ») ou un texte par étudiant ? La consigne parle d'un « texte personnel » vérifié sur Compilatio : à confirmer avec Amin Nairi.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Document de travail du 18 décembre 2026, à partir de <code>structure/structure-cours-et-videos.md</code>.</div></footer>
+</body>
+</html>

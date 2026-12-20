@@ -1,0 +1,2635 @@
+{
+ "video": "3.2",
+ "title": "La Todo List en ReScript et React",
+ "width": 1280,
+ "height": 720,
+ "slides": [
+  {
+   "background": "809AEF",
+   "hidden": false,
+   "notes": "Carton de titre · 0:00 – 0:05 · carton fixe, sans voix\n\n(pas de voix)",
+   "items": [
+    {
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "click": 0,
+     "step": 1,
+     "src": "titre-fond.png",
+     "alt": ""
+    },
+    {
+     "type": "roundRect",
+     "x": 1077,
+     "y": 56,
+     "w": 133,
+     "h": 102,
+     "click": 0,
+     "step": 1,
+     "radius": 0.1568627450980392,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "image",
+     "x": 1097,
+     "y": 72,
+     "w": 92.85,
+     "h": 70,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 150,
+     "w": 254.4,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Chapitre 3 · ReScript"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.5,
+     "fill": "F5EDE1"
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 214,
+     "w": 400,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3.2"
+      }
+     ],
+     "size": 72,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 326,
+     "w": 820,
+     "h": 200,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "La Todo List en ReScript et React"
+      }
+     ],
+     "size": 40.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 540,
+     "w": 600,
+     "h": 32,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Mohed Abbas · ESGI Paris"
+      }
+     ],
+     "size": 18,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 610,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 154,
+     "y": 610,
+     "w": 112,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ReScript",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F6B8A6",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 278,
+     "y": 610,
+     "w": 130,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "TypeScript",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F3D27E",
+     "line": "292521",
+     "lineWidth": 1.1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 1 · 0:05 – 0:40 · clics : les quatre étapes · ensuite, écrans de code enregistrés à part\n\n[diapositive 1] C'est la même Todo List qu'en Elm, au chapitre 2. Cette fois, en ReScript, avec React.\n\n[clic] On part d'un projet qui sait déjà ajouter une tâche, et on ajoute la bascule et la suppression.\n\n[clic] Puis les filtres.\n\n[clic] Ensuite, le statut Archivée, pour voir ce que ReScript dit d'un cas oublié.\n\n[clic] Et pour finir, on utilise un composant React écrit en JavaScript, sans le réécrire.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "LIVE CODING"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ce qu'on va construire"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1168,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 176,
+     "w": 600,
+     "h": 440,
+     "click": 0,
+     "step": 1,
+     "radius": 0.04090909090909091,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "image",
+     "x": 96,
+     "y": 196,
+     "w": 552,
+     "h": 384.64,
+     "click": 0,
+     "step": 1,
+     "src": "todo-res-finale.png",
+     "alt": "La Todo List terminée : champ de saisie, trois filtres, quatre tâches dont une archivée, pastilles de couleur"
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 182,
+     "w": 504,
+     "h": 92,
+     "click": 1,
+     "step": 1,
+     "radius": 0.17391304347826086,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 726,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 1,
+     "step": 1,
+     "fill": "F6B8A6",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 726,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 790,
+     "y": 182,
+     "w": 400,
+     "h": 92,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le point de départ, puis basculer et supprimer"
+      }
+     ],
+     "size": 17.25,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 290,
+     "w": 504,
+     "h": 92,
+     "click": 2,
+     "step": 1,
+     "radius": 0.17391304347826086,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 726,
+     "y": 314,
+     "w": 44,
+     "h": 44,
+     "click": 2,
+     "step": 1,
+     "fill": "F6B8A6",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 726,
+     "y": 314,
+     "w": 44,
+     "h": 44,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 790,
+     "y": 290,
+     "w": 400,
+     "h": 92,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Filtrer la liste"
+      }
+     ],
+     "size": 17.25,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 398,
+     "w": 504,
+     "h": 92,
+     "click": 3,
+     "step": 1,
+     "radius": 0.17391304347826086,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 726,
+     "y": 422,
+     "w": 44,
+     "h": 44,
+     "click": 3,
+     "step": 1,
+     "fill": "F6B8A6",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 726,
+     "y": 422,
+     "w": 44,
+     "h": 44,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 790,
+     "y": 398,
+     "w": 400,
+     "h": 92,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Archivée : avertissement, puis erreur"
+      }
+     ],
+     "size": 17.25,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 506,
+     "w": 504,
+     "h": 92,
+     "click": 4,
+     "step": 1,
+     "radius": 0.17391304347826086,
+     "fill": "DCE3FB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 726,
+     "y": 530,
+     "w": 44,
+     "h": 44,
+     "click": 4,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 726,
+     "y": 530,
+     "w": 44,
+     "h": 44,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 790,
+     "y": 506,
+     "w": 400,
+     "h": 92,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un composant JavaScript existant"
+      }
+     ],
+     "size": 17.25,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3.2 · La Todo List en ReScript et React"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 2 · 0:40 – 2:55 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 2] Voici le point de départ. Dans Taches.res, le modèle de la vidéo précédente : le variant statut, le record tache, et la fonction libelle. En bas, ReScript en mode watch, qui écrit un fichier JavaScript à côté de chaque fichier ; Vite charge ce JavaScript.\n\n[geste : ouvrir App.res, montrer etat, action et reducteur] Dans App.res, l'état, une seule action pour l'instant, Ajouter, et le reducteur. Il joue le rôle d'update en Elm : il reçoit l'état et une action, et renvoie un nouvel état. React l'appelle avec useReducer.\n\n[geste : ajouter Basculer et Supprimer au type action, enregistrer] J'ajoute deux actions, Basculer et Supprimer, qui portent un identifiant.\n\n[geste : montrer l'avertissement 8 dans le terminal] Avertissement numéro 8 : le switch du reducteur ne traite pas Basculer et Supprimer. Remarquez le mot : avertissement. Le code compile quand même. On y revient tout à l'heure.\n\n[geste : écrire les cas Basculer et Supprimer dans reducteur] J'écris les deux cas. Basculer : Array.map, et la tâche concernée est recopiée avec son nouveau statut. Supprimer : Array.filter garde toutes les autres.\n\n[geste : écrire basculer dans Taches.res, enregistrer] Dans Taches.res, basculer : Active devient Faite, Faite redevient Active. Le terminal ne dit plus rien.\n\n[geste : ajouter onClick sur le titre et le bouton ×, cliquer dans le navigateur] Reste la vue : un clic sur le titre envoie Basculer, la croix envoie Supprimer. La tâche se barre, revient, et disparaît.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 2 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le point de départ, puis basculer et supprimer"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichiers : etapes/1"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ouvrir App.res, montrer etat, action et reducteur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter Basculer et Supprimer au type action, enregistrer"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Montrer l'avertissement 8 dans le terminal"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire les cas Basculer et Supprimer dans reducteur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 466,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire basculer dans Taches.res, enregistrer"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 526,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter onClick sur le titre et le bouton ×, cliquer dans le navigateur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 3 · 2:55 – 4:35 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 3] Troisième étape : filtrer. Un filtre a trois valeurs possibles : encore un variant.\n\n[geste : écrire le type filtre et la fonction visible dans Taches.res, en tapant Fait au lieu de Faite] La fonction visible dit si une tâche passe le filtre, une branche par filtre. Je fais exprès une faute : Fait, sans e.\n\n[geste : montrer l'erreur dans le terminal] Cette fois, ce n'est pas un avertissement, c'est une erreur : le constructeur Fait n'appartient pas au type statut. Et le compilateur propose Faite.\n\n[geste : corriger en Faite, enregistrer] Je corrige.\n\n[geste : coller filtres et le useState dans App.res] Dans le composant, la liste des filtres, chacun avec son étiquette, et le filtre choisi, gardé dans un useState. Son type est déduit : c'est un filtre, rien d'autre.\n\n[geste : coller les boutons de filtre, filtrer la liste, cliquer sur Actives, Faites, Toutes] Les trois boutons, et la liste passe par filter avant d'être affichée. Actives, Faites, Toutes : la liste suit. L'état garde toutes les tâches ; le filtre ne change que l'affichage.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 3 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Filtrer la liste"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichiers : etapes/2"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire le type filtre et la fonction visible dans Taches.res, en tapant Fait au lieu de Faite"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Montrer l'erreur dans le terminal"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Corriger en Faite, enregistrer"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Coller filtres et le useState dans App.res"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 466,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Coller les boutons de filtre, filtrer la liste, cliquer sur Actives, Faites, Toutes"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 4 · 4:35 – 6:50 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 4] Comme en Elm : le produit évolue, on veut pouvoir archiver une tâche. J'ajoute Archivee au variant statut.\n\n[geste : ajouter Archivee au type statut, enregistrer, montrer les deux avertissements] Deux avertissements numéro 8. Le premier dans libelle : quel texte pour une tâche archivée ? Le second dans basculer : que devient-elle quand on clique dessus ? Ce sont les deux endroits qu'Elm avait trouvés. Mais en Elm, c'était une erreur. Ici, ce sont des avertissements : le JavaScript est produit, et la page fonctionne. Pour l'instant.\n\n[geste : ajouter la tâche « Ranger le bureau » archivée dans initial, enregistrer] J'ajoute une tâche archivée aux données de départ.\n\n[geste : montrer la page blanche, ouvrir la console, montrer Match_failure] La page est blanche. Dans la console, une exception, Match_failure : libelle a reçu un cas qu'elle ne sait pas traiter. L'avertissement était ignoré ; l'erreur arrive chez l'utilisateur.\n\n[geste : ajouter la ligne warnings dans rescript.json, enregistrer, montrer les erreurs] On peut l'éviter. Dans rescript.json, une ligne transforme l'avertissement 8 en erreur. Le même message, configured as error, et la compilation échoue.\n\n[geste : écrire la branche Archivee dans libelle, puis dans basculer, enregistrer] Je réponds aux deux questions : le libellé est « Archivée », et une tâche archivée ne bascule pas. La compilation passe.\n\n[geste : recharger le navigateur, montrer « Ranger le bureau » archivée] La page revient, avec la tâche archivée. Je garde ce réglage : c'est celui que je recommande dans tout projet ReScript.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 4 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Archivée : avertissement, puis erreur"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichiers : etapes/3"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter Archivee au type statut, enregistrer, montrer les deux avertissements"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter la tâche « Ranger le bureau » archivée dans initial, enregistrer"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Montrer la page blanche, ouvrir la console, montrer Match_failure"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter la ligne warnings dans rescript.json, enregistrer, montrer les erreurs"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 466,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire la branche Archivee dans libelle, puis dans basculer, enregistrer"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 526,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Recharger le navigateur, montrer « Ranger le bureau » archivée"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 5 · 6:50 – 8:25 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 5] Dernière étape, l'interopérabilité. L'équipe a déjà un composant React en JavaScript, Pastille.jsx : un texte sur un fond de couleur, avec deux props, texte et couleur. On ne le réécrit pas.\n\n[geste : écrire le module Pastille avec le binding en haut de App.res] Comme pour une fonction, on écrit un binding. Un module Pastille, avec une fonction make, qui est le composant, et le type de ses deux props. L'attribut react.component en fait un composant utilisable en JSX.\n\n[geste : écrire la fonction couleur] Une couleur par statut. Encore un switch : si un statut s'ajoute, le compilateur demandera aussi sa couleur.\n\n[geste : remplacer le span du statut par Pastille, regarder le navigateur] Dans la liste, j'utilise Pastille comme n'importe quel composant ReScript. Les pastilles prennent leur couleur.\n\n[geste : ouvrir App.res.mjs, montrer l'import de Pastille.jsx] Dans le JavaScript produit, un simple import du fichier. Mais rappelez-vous : ReScript ne lit pas Pastille.jsx. Si le binding annonce une mauvaise prop, il le croira. Le binding est une promesse.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 5 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un composant JavaScript existant"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichiers : etapes/4"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire le module Pastille avec le binding en haut de App.res"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire la fonction couleur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Remplacer le span du statut par Pastille, regarder le navigateur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ouvrir App.res.mjs, montrer l'import de Pastille.jsx"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 6 · 8:25 – 9:05 · clic : le bandeau du chapitre suivant\n\n[diapositive 6] À retenir. On retrouve l'architecture d'Elm : un variant d'actions, un reducer qui renvoie un nouvel état, et React pour l'affichage. Un cas oublié n'est qu'un avertissement, qui devient une erreur à l'exécution : une ligne dans rescript.json le rend bloquant. Et un binding permet d'utiliser le JavaScript existant, sans vérification : c'est une promesse.\n\n[clic] Dans le chapitre suivant, la même Todo List en TypeScript. Et la partie 2 du cas pratique vous demande de l'écrire vous-même, en ReScript.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3.2 · À RETENIR"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "La même architecture, un réglage de plus"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 176,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 176,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un variant d'actions, un reducer qui renvoie un nouvel état, React pour l'affichage."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 294,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 324,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 324,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 294,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un cas oublié : un avertissement, puis une erreur à l'exécution. \"+8\" le rend bloquant."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 412,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 442,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 442,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 412,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un binding utilise une fonction ou un composant JavaScript, sans vérification."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 548,
+     "w": 1136,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "radius": 0.21052631578947367,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 548,
+     "w": 300,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Chapitre suivant"
+      }
+     ],
+     "size": 16.5,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 400,
+     "y": 548,
+     "w": 782,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4.1 · TypeScript   ·   Cas pratique, partie 2"
+      }
+     ],
+     "size": 18.75,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "right",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3.2 · La Todo List en ReScript et React"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  }
+ ],
+ "script": {
+  "video": "3.2",
+  "title": "La Todo List en ReScript et React",
+  "meta": {
+   "Chapitre": "3 · ReScript",
+   "Intervenant": "Mohed Abbas",
+   "Durée visée": "environ 9:00 (≈ 760 mots de voix, plus le temps de frappe et de compilation)",
+   "Type": "Live coding, encadré par deux diapositives",
+   "Vient après": "3.1 ReScript : le typage d'OCaml pour le Web",
+   "Annonce": "Chapitre 4 · 4.1 TypeScript en style fonctionnel, et la partie 2 du cas pratique",
+   "Objectif pour l'apprenant": "Voir la même Todo List qu'en Elm écrite en ReScript avec React, voir ce que devient un cas oublié (un avertissement, puis une erreur à l'exécution), savoir le rendre bloquant, et utiliser un composant JavaScript existant."
+  },
+  "seqs": [
+   {
+    "n": 1,
+    "title": "Ce qu'on va construire"
+   },
+   {
+    "n": 2,
+    "title": "Le point de départ, puis basculer et supprimer"
+   },
+   {
+    "n": 3,
+    "title": "Filtrer"
+   },
+   {
+    "n": 4,
+    "title": "Le statut Archivée"
+   },
+   {
+    "n": 5,
+    "title": "Un composant JavaScript existant"
+   },
+   {
+    "n": 6,
+    "title": "À retenir"
+   }
+  ],
+  "slides": [
+   {
+    "id": 0,
+    "seq": 0,
+    "kind": "slide",
+    "title": "Carton de titre",
+    "screen": "",
+    "voice": [],
+    "words": 0,
+    "clicks": 0,
+    "gestes": [],
+    "codes": 0,
+    "d": 5,
+    "start": 0
+   },
+   {
+    "id": 1,
+    "seq": 1,
+    "kind": "slide",
+    "title": "Ce qu'on va construire",
+    "screen": "À gauche, une capture de l'application terminée (champ de saisie, trois filtres, quatre tâches dont une archivée, pastilles de couleur). À droite, le plan en quatre étapes, une par clic :\n1. Le point de départ, puis basculer et supprimer\n2. Filtrer la liste\n3. Archivée : avertissement, puis erreur\n4. Un composant JavaScript existant",
+    "voice": [
+     "[diapositive 1] C'est la même Todo List qu'en Elm, au chapitre 2. Cette fois, en ReScript, avec React.",
+     "[clic] On part d'un projet qui sait déjà ajouter une tâche, et on ajoute la bascule et la suppression.",
+     "[clic] Puis les filtres.",
+     "[clic] Ensuite, le statut Archivée, pour voir ce que ReScript dit d'un cas oublié.",
+     "[clic] Et pour finir, on utilise un composant React écrit en JavaScript, sans le réécrire."
+    ],
+    "words": 64,
+    "clicks": 4,
+    "gestes": [],
+    "codes": 0,
+    "d": 35,
+    "start": 5
+   },
+   {
+    "id": 2,
+    "seq": 2,
+    "kind": "ecran",
+    "title": "Le point de départ, puis basculer et supprimer",
+    "screen": "Fichiers de départ : `src/Taches.res` et `src/App.res` (identiques à `etapes/0`). Fichiers d'arrivée : `etapes/1`.\n\nLe point de départ, dans `App.res` :\n\n```rescript\ntype etat = {\n  taches: array<tache>,\n  prochainId: int,\n}\n\ntype action = Ajouter(string)\n\nlet reducteur = (etat, action) =>\n  switch action {\n  | Ajouter(titre) => {\n      taches: [...etat.taches, {id: etat.prochainId, titre, statut: Active}],\n      prochainId: etat.prochainId + 1,\n    }\n  }\n```\n\nOn ajoute deux constructeurs :\n\n```rescript\ntype action =\n  | Ajouter(string)\n  | Basculer(int)\n  | Supprimer(int)\n```\n\nLe terminal de `res:watch` affiche :\n\n```\nWarning number 8\nsrc/App.res:16:3-21:3\n\nYou forgot to handle a possible case here, for example:\n| Basculer(_) | Supprimer(_)\n```\n\nOn écrit les deux cas, puis `basculer` dans `Taches.res` :\n\n```rescript\n  | Basculer(id) => {\n      ...etat,\n      taches: etat.taches->Array.map(tache =>\n        tache.id == id ? {...tache, statut: basculer(tache.statut)} : tache\n      ),\n    }\n  | Supprimer(id) => {...etat, taches: etat.taches->Array.filter(tache => tache.id != id)}\n```\n\n```rescript\nlet basculer = statut =>\n  switch statut {\n  | Active => Faite\n  | Faite => Active\n  }\n```\n\nDans la liste : `onClick={_ => envoyer(Basculer(tache.id))}` sur le titre, et un bouton `×` qui envoie `Supprimer(tache.id)`.",
+    "voice": [
+     "[écran 2] Voici le point de départ. Dans Taches.res, le modèle de la vidéo précédente : le variant statut, le record tache, et la fonction libelle. En bas, ReScript en mode watch, qui écrit un fichier JavaScript à côté de chaque fichier ; Vite charge ce JavaScript.",
+     "[geste : ouvrir App.res, montrer etat, action et reducteur] Dans App.res, l'état, une seule action pour l'instant, Ajouter, et le reducteur. Il joue le rôle d'update en Elm : il reçoit l'état et une action, et renvoie un nouvel état. React l'appelle avec useReducer.",
+     "[geste : ajouter Basculer et Supprimer au type action, enregistrer] J'ajoute deux actions, Basculer et Supprimer, qui portent un identifiant.",
+     "[geste : montrer l'avertissement 8 dans le terminal] Avertissement numéro 8 : le switch du reducteur ne traite pas Basculer et Supprimer. Remarquez le mot : avertissement. Le code compile quand même. On y revient tout à l'heure.",
+     "[geste : écrire les cas Basculer et Supprimer dans reducteur] J'écris les deux cas. Basculer : Array.map, et la tâche concernée est recopiée avec son nouveau statut. Supprimer : Array.filter garde toutes les autres.",
+     "[geste : écrire basculer dans Taches.res, enregistrer] Dans Taches.res, basculer : Active devient Faite, Faite redevient Active. Le terminal ne dit plus rien.",
+     "[geste : ajouter onClick sur le titre et le bouton ×, cliquer dans le navigateur] Reste la vue : un clic sur le titre envoie Basculer, la croix envoie Supprimer. La tâche se barre, revient, et disparaît."
+    ],
+    "words": 182,
+    "clicks": 0,
+    "gestes": [
+     "ouvrir App.res, montrer etat, action et reducteur",
+     "ajouter Basculer et Supprimer au type action, enregistrer",
+     "montrer l'avertissement 8 dans le terminal",
+     "écrire les cas Basculer et Supprimer dans reducteur",
+     "écrire basculer dans Taches.res, enregistrer",
+     "ajouter onClick sur le titre et le bouton ×, cliquer dans le navigateur"
+    ],
+    "codes": 5,
+    "d": 135,
+    "start": 40
+   },
+   {
+    "id": 3,
+    "seq": 3,
+    "kind": "ecran",
+    "title": "Filtrer la liste",
+    "screen": "Fichiers d'arrivée : `etapes/2`.\n\nDans `Taches.res` :\n\n```rescript\ntype filtre = Toutes | Actives | Faites\n\nlet visible = (filtre, tache) =>\n  switch filtre {\n  | Toutes => true\n  | Actives => tache.statut == Active\n  | Faites => tache.statut == Faite\n  }\n```\n\nAvec une faute de frappe volontaire (`Fait`), le compilateur répond :\n\n```\nWe've found a bug for you!\nsrc/Taches.res:29:31-34\n\nThe constructor Fait does not belong to type statut\n\nThis variant expression is expected to have type statut\nHint: Did you mean Faite?\n```\n\nDans `App.res`, collés depuis `etapes/2/App.res` :\n\n```rescript\nlet filtres = [(Toutes, \"Toutes\"), (Actives, \"Actives\"), (Faites, \"Faites\")]\n```\n\n```rescript\n  let (filtre, setFiltre) = React.useState(() => Toutes)\n```\n\nPuis les trois boutons, et la liste filtrée : `etat.taches->Array.filter(tache => visible(filtre, tache))->Array.map(…)`.",
+    "voice": [
+     "[écran 3] Troisième étape : filtrer. Un filtre a trois valeurs possibles : encore un variant.",
+     "[geste : écrire le type filtre et la fonction visible dans Taches.res, en tapant Fait au lieu de Faite] La fonction visible dit si une tâche passe le filtre, une branche par filtre. Je fais exprès une faute : Fait, sans e.",
+     "[geste : montrer l'erreur dans le terminal] Cette fois, ce n'est pas un avertissement, c'est une erreur : le constructeur Fait n'appartient pas au type statut. Et le compilateur propose Faite.",
+     "[geste : corriger en Faite, enregistrer] Je corrige.",
+     "[geste : coller filtres et le useState dans App.res] Dans le composant, la liste des filtres, chacun avec son étiquette, et le filtre choisi, gardé dans un useState. Son type est déduit : c'est un filtre, rien d'autre.",
+     "[geste : coller les boutons de filtre, filtrer la liste, cliquer sur Actives, Faites, Toutes] Les trois boutons, et la liste passe par filter avant d'être affichée. Actives, Faites, Toutes : la liste suit. L'état garde toutes les tâches ; le filtre ne change que l'affichage."
+    ],
+    "words": 123,
+    "clicks": 0,
+    "gestes": [
+     "écrire le type filtre et la fonction visible dans Taches.res, en tapant Fait au lieu de Faite",
+     "montrer l'erreur dans le terminal",
+     "corriger en Faite, enregistrer",
+     "coller filtres et le useState dans App.res",
+     "coller les boutons de filtre, filtrer la liste, cliquer sur Actives, Faites, Toutes"
+    ],
+    "codes": 4,
+    "d": 100,
+    "start": 175
+   },
+   {
+    "id": 4,
+    "seq": 4,
+    "kind": "ecran",
+    "title": "Archivée : avertissement, puis erreur",
+    "screen": "Fichiers d'arrivée : `etapes/3`, et la ligne `\"warnings\"` dans `rescript.json`.\n\n```rescript\ntype statut = Active | Faite | Archivee\n```\n\nLe terminal affiche deux avertissements, dans `libelle` et dans `basculer` :\n\n```\nWarning number 8\nsrc/Taches.res:12:3-15:3\n\nYou forgot to handle a possible case here, for example:\n| Archivee\n```\n\nOn ajoute une tâche archivée aux données de départ, dans `App.res` : `{id: 3, titre: \"Ranger le bureau\", statut: Archivee}`, avec `prochainId: 4`. La page devient blanche ; la console du navigateur affiche une exception `Match_failure`, levée par `libelle`.\n\nOn rend l'avertissement bloquant, dans `rescript.json` :\n\n```json\n\"warnings\": { \"error\": \"+8\" }\n```\n\n```\nWarning number 8 (configured as error)\nsrc/Taches.res:12:3-15:3\n...\nFailed to Compile. See Errors Above\n```\n\nLes deux corrections :\n\n```rescript\n  | Archivee => \"Archivée\"\n```\n\n```rescript\n  | Archivee => Archivee\n```",
+    "voice": [
+     "[écran 4] Comme en Elm : le produit évolue, on veut pouvoir archiver une tâche. J'ajoute Archivee au variant statut.",
+     "[geste : ajouter Archivee au type statut, enregistrer, montrer les deux avertissements] Deux avertissements numéro 8. Le premier dans libelle : quel texte pour une tâche archivée ? Le second dans basculer : que devient-elle quand on clique dessus ? Ce sont les deux endroits qu'Elm avait trouvés. Mais en Elm, c'était une erreur. Ici, ce sont des avertissements : le JavaScript est produit, et la page fonctionne. Pour l'instant.",
+     "[geste : ajouter la tâche « Ranger le bureau » archivée dans initial, enregistrer] J'ajoute une tâche archivée aux données de départ.",
+     "[geste : montrer la page blanche, ouvrir la console, montrer Match_failure] La page est blanche. Dans la console, une exception, Match_failure : libelle a reçu un cas qu'elle ne sait pas traiter. L'avertissement était ignoré ; l'erreur arrive chez l'utilisateur.",
+     "[geste : ajouter la ligne warnings dans rescript.json, enregistrer, montrer les erreurs] On peut l'éviter. Dans rescript.json, une ligne transforme l'avertissement 8 en erreur. Le même message, configured as error, et la compilation échoue.",
+     "[geste : écrire la branche Archivee dans libelle, puis dans basculer, enregistrer] Je réponds aux deux questions : le libellé est « Archivée », et une tâche archivée ne bascule pas. La compilation passe.",
+     "[geste : recharger le navigateur, montrer « Ranger le bureau » archivée] La page revient, avec la tâche archivée. Je garde ce réglage : c'est celui que je recommande dans tout projet ReScript."
+    ],
+    "words": 178,
+    "clicks": 0,
+    "gestes": [
+     "ajouter Archivee au type statut, enregistrer, montrer les deux avertissements",
+     "ajouter la tâche « Ranger le bureau » archivée dans initial, enregistrer",
+     "montrer la page blanche, ouvrir la console, montrer Match_failure",
+     "ajouter la ligne warnings dans rescript.json, enregistrer, montrer les erreurs",
+     "écrire la branche Archivee dans libelle, puis dans basculer, enregistrer",
+     "recharger le navigateur, montrer « Ranger le bureau » archivée"
+    ],
+    "codes": 6,
+    "d": 135,
+    "start": 275
+   },
+   {
+    "id": 5,
+    "seq": 5,
+    "kind": "ecran",
+    "title": "Un composant JavaScript existant",
+    "screen": "Fichiers d'arrivée : `etapes/4`. Avant la prise, copier `etapes/4/Pastille.jsx` dans `src/` : il est ouvert à l'écran au début.\n\nLe composant, déjà écrit en JavaScript, dans `src/Pastille.jsx` :\n\n```jsx\nexport default function Pastille({ texte, couleur }) {\n  return (\n    <span className=\"statut\" style={{ background: couleur }}>\n      {texte}\n    </span>\n  );\n}\n```\n\nLe binding, en haut de `App.res` :\n\n```rescript\nmodule Pastille = {\n  @module(\"./Pastille.jsx\") @react.component\n  external make: (~texte: string, ~couleur: string) => React.element = \"default\"\n}\n```\n\nUne couleur par statut, puis la pastille dans la liste :\n\n```rescript\nlet couleur = statut =>\n  switch statut {\n  | Active => \"#DCE3FB\"\n  | Faite => \"#D8EEDF\"\n  | Archivee => \"#E9E2D6\"\n  }\n```\n\n```rescript\n<Pastille texte={libelle(tache.statut)} couleur={couleur(tache.statut)} />\n```\n\nDans `App.res.mjs`, le JavaScript produit : `import PastilleJsx from \"./Pastille.jsx\";`.",
+    "voice": [
+     "[écran 5] Dernière étape, l'interopérabilité. L'équipe a déjà un composant React en JavaScript, Pastille.jsx : un texte sur un fond de couleur, avec deux props, texte et couleur. On ne le réécrit pas.",
+     "[geste : écrire le module Pastille avec le binding en haut de App.res] Comme pour une fonction, on écrit un binding. Un module Pastille, avec une fonction make, qui est le composant, et le type de ses deux props. L'attribut react.component en fait un composant utilisable en JSX.",
+     "[geste : écrire la fonction couleur] Une couleur par statut. Encore un switch : si un statut s'ajoute, le compilateur demandera aussi sa couleur.",
+     "[geste : remplacer le span du statut par Pastille, regarder le navigateur] Dans la liste, j'utilise Pastille comme n'importe quel composant ReScript. Les pastilles prennent leur couleur.",
+     "[geste : ouvrir App.res.mjs, montrer l'import de Pastille.jsx] Dans le JavaScript produit, un simple import du fichier. Mais rappelez-vous : ReScript ne lit pas Pastille.jsx. Si le binding annonce une mauvaise prop, il le croira. Le binding est une promesse."
+    ],
+    "words": 131,
+    "clicks": 0,
+    "gestes": [
+     "écrire le module Pastille avec le binding en haut de App.res",
+     "écrire la fonction couleur",
+     "remplacer le span du statut par Pastille, regarder le navigateur",
+     "ouvrir App.res.mjs, montrer l'import de Pastille.jsx"
+    ],
+    "codes": 4,
+    "d": 95,
+    "start": 410
+   },
+   {
+    "id": 6,
+    "seq": 6,
+    "kind": "slide",
+    "title": "À retenir",
+    "screen": "- La même architecture qu'en Elm : un variant d'actions, un reducer qui renvoie un nouvel état, React pour l'affichage.\n- Un cas oublié donne un avertissement, puis une erreur à l'exécution : `\"error\": \"+8\"` le rend bloquant.\n- Un binding permet d'utiliser une fonction ou un composant JavaScript, sans vérification : c'est une promesse.\n\nAu clic, bandeau charbon : « Chapitre suivant · 4.1 TypeScript en style fonctionnel » et, en dessous, « Cas pratique · partie 2 : la même Todo List, en ReScript et React ».",
+    "voice": [
+     "[diapositive 6] À retenir. On retrouve l'architecture d'Elm : un variant d'actions, un reducer qui renvoie un nouvel état, et React pour l'affichage. Un cas oublié n'est qu'un avertissement, qui devient une erreur à l'exécution : une ligne dans rescript.json le rend bloquant. Et un binding permet d'utiliser le JavaScript existant, sans vérification : c'est une promesse.",
+     "[clic] Dans le chapitre suivant, la même Todo List en TypeScript. Et la partie 2 du cas pratique vous demande de l'écrire vous-même, en ReScript."
+    ],
+    "words": 79,
+    "clicks": 1,
+    "gestes": [],
+    "codes": 0,
+    "d": 40,
+    "start": 505
+   }
+  ],
+  "total": 545
+ }
+}

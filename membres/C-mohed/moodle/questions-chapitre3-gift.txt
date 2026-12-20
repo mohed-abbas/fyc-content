@@ -1,0 +1,73 @@
+// Chapitre 3 · ReScript · 10 questions pour la banque (import : Banque de questions → Importer → GIFT)
+// Choix unique, une seule bonne réponse, retour sur chaque réponse.
+$CATEGORY: $course$/top/Chapitre 3 - ReScript
+
+::3.01 Les origines::[html]De quel langage ReScript reprend-il le système de types ? {
+	=OCaml#ReScript descend de BuckleScript, un compilateur d'OCaml vers JavaScript.
+	~Haskell#Haskell a inspiré Elm, mais ReScript vient d'OCaml.
+	~TypeScript#TypeScript a son propre système de types ; ReScript vient d'OCaml.
+	~Elm#Elm et ReScript partagent des idées, mais ReScript vient d'OCaml.
+}
+
+::3.02 option::[html]Quel est le type renvoyé par <code>taches-&gt;Array.find(tache \=&gt; tache.id \=\= 2)</code> ? {
+	=<code>option&lt;tache&gt;</code>#La tâche existe peut-être, peut-être pas \: il faut traiter <code>Some</code> et <code>None</code>.
+	~<code>tache</code>#Si aucune tâche ne correspond, il n'y a rien à renvoyer \: le type le dit.
+	~<code>tache | null</code>#ReScript n'a pas de <code>null</code> dans son langage.
+	~<code>array&lt;tache&gt;</code>#<code>find</code> cherche un seul élément ; <code>filter</code> renverrait une liste.
+}
+
+::3.03 option à l'exécution::[html]Que devient une valeur de type <code>option</code> dans le JavaScript produit ? {
+	=La valeur elle-même, ou <code>undefined</code> pour <code>None</code>#Le <code>switch</code> devient une comparaison avec <code>undefined</code> \: aucun coût à l'exécution.
+	~Un objet <code>\{ tag\: "Some", value\: … \}</code> créé à chaque appel#Le compilateur évite cet emballage \: <code>Some(x)</code> devient simplement <code>x</code>.
+	~Une exception levée quand la valeur manque#<code>None</code> n'est pas une erreur ; c'est un cas prévu par le type.
+	~Une promesse JavaScript#Une option n'a rien d'asynchrone.
+}
+
+::3.04 L'inférence::[html]Aucun type n'est écrit dans <code>let restantes \= taches \=&gt; taches-&gt;Array.filter(t \=&gt; t.statut \=\= Active)-&gt;Array.length</code>. Que sait le compilateur ? {
+	=Que <code>restantes</code> prend une liste de tâches et renvoie un entier#Il le déduit du code \: c'est l'inférence de types.
+	~Rien \: sans annotation, la fonction n'est pas vérifiée#Le code est vérifié, même sans annotation.
+	~Que <code>restantes</code> accepte n'importe quelle valeur#Le type est déduit précisément, pas laissé libre.
+	~Il faut écrire le type, sinon la compilation échoue#Les annotations sont facultatives en ReScript.
+}
+
+::3.05 Pas de conversion implicite::[html]Que répond le compilateur à <code>restantes(taches) ++ " tâches"</code>, où <code>restantes</code> renvoie un <code>int</code> ? {
+	=Une erreur \: <code>++</code> attend une chaîne, il faut <code>Int.toString</code>#ReScript ne convertit jamais un type en un autre sans qu'on le demande.
+	~Rien \: l'entier est converti en chaîne, comme en JavaScript#C'est le comportement de JavaScript, que ReScript refuse.
+	~Un avertissement, et le nombre est ignoré#C'est une erreur de type, qui bloque la compilation.
+	~Une erreur \: <code>++</code> additionne deux nombres#<code>++</code> concatène des chaînes ; l'addition s'écrit <code>+</code>.
+}
+
+::3.06 Le pipe::[html]À quoi équivaut <code>taches-&gt;Array.filter(f)</code> ? {
+	=<code>Array.filter(taches, f)</code>#Le pipe passe la valeur de gauche en premier argument.
+	~<code>Array.filter(f, taches)</code>#En ReScript, la donnée est le premier argument, pas le dernier.
+	~<code>f(Array.filter(taches))</code>#Le pipe n'applique pas <code>f</code> au résultat.
+	~<code>taches.filter(f)</code> sur une copie de la liste#Aucune copie \: <code>filter</code> renvoie de toute façon une nouvelle liste.
+}
+
+::3.07 Les records::[html]Une tâche est un record ReScript sans champ <code>mutable</code>. Comment la passer à l'état <code>Faite</code> ? {
+	=Créer une nouvelle tâche \: <code>\{...tache, statut\: Faite\}</code>#On copie le record en changeant un champ ; l'original ne change pas.
+	~<code>tache.statut \= Faite</code>#Refusé \: « The record field statut is not mutable ».
+	~<code>Array.push(tache, Faite)</code>#Cela ne change pas le champ d'un record.
+	~C'est impossible \: un record ne change jamais#Le record ne change pas, mais on peut en créer un nouveau.
+}
+
+::3.08 L'avertissement 8::[html]On ajoute <code>Archivee</code> au variant <code>statut</code> sans l'ajouter au <code>switch</code> de <code>libelle</code>, avec la configuration par défaut. Que se passe-t-il ? {
+	=Un avertissement ; le code compile, et une tâche archivée lèvera <code>Match_failure</code> à l'exécution#L'avertissement 8 ne bloque pas \: l'erreur arrive chez l'utilisateur, ici une page blanche.
+	~Une erreur de compilation, comme en Elm#Par défaut, c'est un avertissement ; il faut <code>"+8"</code> pour le rendre bloquant.
+	~Rien \: le <code>switch</code> renvoie <code>undefined</code> pour le cas manquant#Le JavaScript produit lève une exception pour le cas manquant.
+	~Le compilateur ajoute la branche manquante#Aucun compilateur n'écrit de branche à votre place.
+}
+
+::3.09 Rendre l'avertissement bloquant::[html]Que fait <code>"warnings"\: \{ "error"\: "+8" \}</code> dans <code>rescript.json</code> ? {
+	=Il transforme l'avertissement 8 (cas oublié) en erreur de compilation#Le message devient « configured as error » et la compilation échoue.
+	~Il masque l'avertissement 8#C'est l'inverse \: il le rend bloquant.
+	~Il ajoute 8 vérifications supplémentaires#Le 8 est le numéro de l'avertissement, pas un nombre de vérifications.
+	~Il active le mode strict de TypeScript#<code>rescript.json</code> ne configure que le compilateur ReScript.
+}
+
+::3.10 Les bindings::[html]Avec <code>@module("./outils.js") external capitaliser\: string \=&gt; string \= "capitaliser"</code>, que vérifie ReScript ? {
+	=Que le code ReScript appelle <code>capitaliser</code> avec le type annoncé, sans vérifier le JavaScript#ReScript croit le type qu'on lui donne \: un binding est une promesse.
+	~Que <code>outils.js</code> renvoie bien une chaîne#ReScript ne lit pas le JavaScript.
+	~Que la fonction existe dans <code>outils.js</code>#Le compilateur ne vérifie pas le fichier JavaScript ; une erreur arriverait à l'exécution.
+	~Rien \: <code>external</code> désactive le typage#Les appels à <code>capitaliser</code> sont bien vérifiés côté ReScript.
+}

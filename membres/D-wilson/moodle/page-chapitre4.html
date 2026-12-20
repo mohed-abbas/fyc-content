@@ -1,0 +1,100 @@
+<!-- Chapitre 4 · TypeScript en style fonctionnel : à coller dans l'éditeur Moodle, vue « code source » (bouton </>). -->
+<div style="background:#809AEF;border-radius:14px;padding:22px 26px;margin-bottom:18px;color:#292521">
+<p style="margin:0 0 6px;font-weight:bold;letter-spacing:.08em;font-size:0.85em">CHAPITRE 4</p>
+<p style="margin:0 0 8px;font-size:1.7em;font-weight:bold;line-height:1.2">TypeScript en style fonctionnel</p>
+<p style="margin:0">TypeScript est le plus utilisé des trois langages du cours, et le moins strict : rien n'y impose le style fonctionnel. Ce chapitre montre les options et les constructions qui l'en rapprochent (mode strict, unions discriminées, <code>readonly</code>, <code>never</code>), puis réécrit la Todo List en TypeScript et React, et montre ce qui se passe quand on retire le mode strict.</p>
+</div>
+
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>À la fin de ce chapitre, vous savez :</b>
+<ul style="margin:6px 0 6px">
+<li>activer le mode strict et dire ce qu'il change pour <code>null</code> et <code>undefined</code> ;</li>
+<li>écrire un type somme en TypeScript (union de littéraux, union discriminée) et l'utiliser dans un <code>switch</code> ;</li>
+<li>interdire la mutation avec <code>readonly</code>, <code>ReadonlyArray</code> et <code>as const</code> ;</li>
+<li>faire vérifier l'exhaustivité par le compilateur, avec <code>never</code> ou un type de retour explicite ;</li>
+<li>expliquer pourquoi ces garanties s'arrêtent à la compilation, et ce que <code>any</code> leur fait.</li>
+</ul>
+<b>Durée :</b> environ 1 h, dont 17 minutes de vidéo. <b>Prérequis :</b> le chapitre 1 (types somme, exhaustivité, immuabilité) ; les chapitres 2 et 3 pour les comparaisons.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">1 · TypeScript en une phrase</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49657">Vidéo 4.1 · TypeScript en style fonctionnel</a></b> <span style="color:#6B645B">(vidéo à venir · environ 7 min 45)</span><br><span style="color:#6B645B;font-size:0.9em">Les parties 1 à 6 de cette fiche couvrent le même contenu.</span></div>
+<p><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span> est <b>JavaScript avec des types</b>. Tout code JavaScript est déjà du TypeScript valide : on peut l'adopter fichier par fichier, sans réécrire l'existant. Le compilateur vérifie les types, puis les <b>efface</b> : ce qui s'exécute dans le navigateur est du JavaScript ordinaire.</p>
+<p>Contrairement à Elm, rien n'impose le style fonctionnel : mutation, <code>null</code>, branche oubliée, tout reste permis par défaut. Les garanties des chapitres 2 et 3 existent aussi en TypeScript, mais il faut les demander.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">2 · Le mode strict</h3>
+<p>Une ligne dans <code>tsconfig.json</code> active une famille de vérifications :</p>
+<div style="margin:12px 0"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>{
+  "compilerOptions": {
+    "strict": true
+  }
+}</code></pre></div>
+<p>Les deux plus importantes pour ce cours : <code>strictNullChecks</code>, qui fait de <code>null</code> et <code>undefined</code> des types à part, et <code>noImplicitAny</code>, qui interdit un paramètre sans type. Avec le mode strict, ce code est refusé :</p>
+<div style="margin:12px 0"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>const trouvee = taches.find(tache =&gt; tache.id === 2);
+console.log(trouvee.titre);
+// error TS18048: 'trouvee' is possibly 'undefined'.</code></pre></div>
+<p><code>find</code> renvoie <code>Tache | undefined</code> : l'absence de valeur est dans le type, comme <code>Maybe</code> en Elm et <code>option</code> en ReScript, et le compilateur oblige à la traiter (<code>if (trouvee !== undefined)</code>).</p>
+<div style="background:#FBEFCB;border-radius:10px;padding:12px 16px;margin:14px 0">Le mode strict est le point de départ de tout le chapitre. Sans lui, <code>undefined</code> passe partout, et l'exhaustivité vue plus bas ne fonctionne qu'à moitié.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">3 · Les types somme : unions de littéraux et unions discriminées</h3>
+<p>TypeScript n'a pas de variants. Un type somme s'écrit avec une <b>union de types littéraux</b> : un statut vaut l'une de ces trois chaînes, et aucune autre.</p>
+<div style="margin:12px 0"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type Statut = "active" | "faite" | "archivee";
+
+const t: Tache = { id: 2, titre: "Réviser", statut: "fait" };
+// error TS2820: Type '"fait"' is not assignable to type 'Statut'. Did you mean '"faite"'?</code></pre></div>
+<p>Quand chaque cas transporte des données différentes, on utilise une <b>union discriminée</b> : des objets qui partagent un champ, ici <code>type</code>, dont la valeur dit de quel cas il s'agit.</p>
+<div style="margin:12px 0"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type Action =
+  | { type: "ajouter"; titre: string }
+  | { type: "basculer"; id: number }
+  | { type: "supprimer"; id: number };</code></pre></div>
+<p>Dans un <code>switch (action.type)</code>, TypeScript <b>affine</b> le type dans chaque branche : dans <code>case "basculer"</code>, <code>action.id</code> existe, <code>action.titre</code> est refusé. Le champ <code>type</code> joue le rôle du constructeur (<code>Basculer Int</code> en Elm, <code>Basculer(int)</code> en ReScript). C'est aussi la forme des actions d'un reducer React.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">4 · Interdire la mutation</h3>
+<p>Un objet TypeScript se modifie par défaut. Trois outils l'interdisent, à la compilation :</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Outil</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Exemple</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Ce qui est refusé</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>readonly</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>readonly statut: Statut</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>tache.statut = "faite"</code> (TS2540)</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>ReadonlyArray&lt;T&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>const taches: ReadonlyArray&lt;Tache&gt;</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>push</code>, <code>splice</code>, <code>sort</code> (TS2339) ; <code>map</code> et <code>filter</code> restent</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>as const</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>["toutes", "actives"] as const</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">toute modification ; la valeur garde ses types littéraux</td></tr></table>
+<p>On écrit donc une nouvelle valeur au lieu de modifier l'ancienne : <code>{ ...tache, statut: "faite" }</code> pour un objet, <code>[...taches, nouvelle]</code> pour une liste. <code>as const</code> permet même de déduire un type d'une valeur : <code>type Filtre = (typeof FILTRES)[number]</code>.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">5 · L'exhaustivité avec never</h3>
+<p>TypeScript n'a pas de pattern matching, mais un <code>switch</code> et le type <code>never</code>, qui n'a aucune valeur, suffisent. Dans chaque <code>case</code>, TypeScript retire la valeur traitée du type de <code>statut</code> ; dans le <code>default</code>, s'il ne reste rien, <code>statut</code> est de type <code>never</code>.</p>
+<div style="margin:12px 0"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>function libelle(statut: Statut): string {
+  switch (statut) {
+    case "active":
+      return "À faire";
+    case "faite":
+      return "Terminée";
+    default: {
+      const reste: never = statut;
+      return reste;
+    }
+  }
+}
+// "archivee" ajouté à Statut :
+// error TS2322: Type '"archivee"' is not assignable to type 'never'.</code></pre></div>
+<p>Seconde méthode : pas de <code>default</code>, et un type de retour explicite. En mode strict, une fonction qui peut se terminer sans rien renvoyer est refusée (TS2366, « Function lacks ending return statement »). Sans le mode strict, cette seconde méthode ne signale plus rien ; la variable <code>never</code>, elle, fonctionne toujours.</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Le cas oublié…</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span></th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span></th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span></th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">est signalé</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">par une erreur, toujours</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">par l'avertissement 8 (bloquant avec <code>"+8"</code>)</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">par une erreur, en mode strict ou avec <code>never</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">sans réglage particulier</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">erreur</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">avertissement</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">rien : un bug silencieux</td></tr></table>
+
+<h3 style="color:#017AA4;margin-top:32px">6 · Les limites : des garanties qui s'effacent</h3>
+<ul>
+<li><b>À l'exécution, les types n'existent plus.</b> <code>readonly</code> disparaît du JavaScript produit ; si une donnée doit vraiment rester figée, <code>Object.freeze</code> le garantit.</li>
+<li><b><code>any</code> désactive le typage.</b> Une conversion <code>(tache as any).statut = "faite"</code> compile. Une règle de lint (par exemple <code>no-explicit-any</code>) l'interdit dans l'équipe.</li>
+<li><b>Les données venues de l'extérieur ne sont pas vérifiées.</b> <code>JSON.parse</code> renvoie <code>any</code>, et <code>as Tache</code> affirme un type sans le vérifier : une tâche sans titre provoque une erreur chez l'utilisateur. On préfère <code>unknown</code>, qui oblige à vérifier la forme des données. Elm impose cette vérification avec ses décodeurs.</li>
+</ul>
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0">En TypeScript, l'immuabilité et l'exhaustivité sont une <b>discipline d'équipe</b> que le compilateur aide à tenir. En Elm, ce sont des règles du langage.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">7 · La Todo List en TypeScript et React</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49656">Vidéo 4.2 · La Todo List en TypeScript</a></b> <span style="color:#6B645B">(vidéo à venir · environ 9 min)</span><br><span style="color:#6B645B;font-size:0.9em">La partie 7 de cette fiche couvre le même contenu.</span></div>
+<p>La vidéo 4.2 reconstruit la Todo List des chapitres 2 et 3 avec React, en mode strict. On y retrouve l'architecture d'Elm :</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Elm</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">TypeScript + React</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Dans le code</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Model</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">l'état, en lecture seule</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>type Etat = { readonly taches: ReadonlyArray&lt;Tache&gt;; … }</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Msg</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">une union discriminée d'actions</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>{ type: "basculer"; id: number }</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>update</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">le reducer de <code>useReducer</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>function reducteur(etat: Etat, action: Action): Etat</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>view</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">le composant</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>export function App()</code></td></tr></table>
+<p>Deux points à retenir de la vidéo :</p>
+<ul>
+<li><b>Vite efface les types sans les vérifier.</b> La page se recharge même quand le code contient une erreur de type : c'est <code>npx tsc</code> qui la signale. On garde donc <code>tsc</code> dans la chaîne de build (<code>tsc &amp;&amp; vite build</code>).</li>
+<li><b>Sans le mode strict, le cas oublié devient silencieux.</b> Avec <code>"strict": false</code> et une branche <code>"archivee"</code> retirée de <code>libelle</code>, tout compile : la fonction renvoie <code>undefined</code> et React affiche une pastille vide.</li>
+</ul>
+<p>Le code de la vidéo est à télécharger : <a href="/mod/resource/view.php?id=49650">Code source · Todo List TypeScript</a>. Pour le lancer : <code>npm install</code>, puis <code>npm run dev</code> pour l'application et <code>npx tsc</code> pour la vérification des types.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">8 · À retenir</h3>
+<ul>
+<li>Le mode strict rend <code>undefined</code> et <code>null</code> visibles dans les types : on ne l'enlève pas.</li>
+<li>Unions discriminées, <code>readonly</code> et <code>never</code> donnent des types somme, des données en lecture seule et l'exhaustivité, comme en Elm et en ReScript.</li>
+<li>Ces garanties s'arrêtent à la compilation, et <code>any</code> les désactive : les données venues de l'extérieur se vérifient.</li>
+</ul>
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>Testez-vous.</b> Le quiz du chapitre compte 10 questions ; tentatives illimitées, sans note. Ces questions reviennent dans l'examen final. <b>Ensuite :</b> le chapitre 5 compare les trois langages sur six critères, et la partie 3 du cas pratique se fait en TypeScript.</div>
+<p style="color:#6B645B;font-size:0.9em"><b>Pour aller plus loin.</b> Le manuel officiel de TypeScript (typescriptlang.org/docs/handbook), en particulier « Narrowing » et « Object Types » · la référence de <code>tsconfig</code>, option <code>strict</code> (typescriptlang.org/tsconfig) · Dan Vanderkam, <i>Effective TypeScript</i>, 2<sup>e</sup> édition, O'Reilly, 2024.</p>

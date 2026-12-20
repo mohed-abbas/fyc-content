@@ -1,0 +1,179 @@
+{
+ "video": "1.1",
+ "title": "Pourquoi la programmation fonctionnelle sur le Web",
+ "meta": {
+  "Chapitre": "1 · Les bases fonctionnelles",
+  "Intervenant": "Ilia Choumitzky",
+  "Durée visée": "environ 5:40 (≈ 630 mots de voix à 130 mots par minute, plus les pauses sur le code et les clics)",
+  "Type": "Diapositives animées",
+  "Vient après": "Vidéo 0 · L'équipe et le thème",
+  "Annonce": "1.2 Fonctions pures, immuabilité, effets de bord",
+  "Objectif pour l'apprenant": "Savoir quels bugs la programmation fonctionnelle typée évite, et situer Elm, ReScript et TypeScript les uns par rapport aux autres."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "Trois bugs que JavaScript laisse passer"
+  },
+  {
+   "n": 2,
+   "title": "Ce que change la programmation fonctionnelle typée"
+  },
+  {
+   "n": 3,
+   "title": "Trois langages, un spectre"
+  },
+  {
+   "n": 4,
+   "title": "Le parcours et le fil rouge"
+  },
+  {
+   "n": 5,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "title": "La valeur absente",
+   "screen": "Panneau de code charbon :\n\n```js\nconst taches = await chargerTaches();   // [] si la liste est vide\nafficher(taches[0].titre);\n```\n\nAu clic, une ligne rouge en dessous : `TypeError: Cannot read properties of undefined (reading 'titre')`.",
+   "voice": [
+    "[diapositive 1] Commençons par trois bugs. Vous les avez sans doute déjà rencontrés.",
+    "[clic] Le premier. On charge une liste de tâches et on affiche le titre de la première. Si la liste est vide, taches[0] vaut undefined, et l'application s'arrête : impossible de lire titre sur undefined. Rien ne nous a prévenus avant l'exécution."
+   ],
+   "words": 52,
+   "clicks": 1,
+   "codes": 1,
+   "d": 30,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 1,
+   "title": "La donnée modifiée ailleurs",
+   "screen": "```js\nfunction troisPremieres(taches) {\n  return taches.sort(parEcheance).slice(0, 3);\n}\n```\n\nAu clic, une note : « `sort` trie le tableau reçu : la liste affichée ailleurs change d'ordre ».",
+   "voice": [
+    "[diapositive 2] Le deuxième. Cette fonction renvoie les trois premières tâches, triées par échéance. Elle a l'air inoffensive. Mais la méthode sort ne crée pas de nouveau tableau : elle trie celui qu'on lui passe.",
+    "[clic] Résultat : la liste affichée ailleurs dans l'application change d'ordre, sans que personne ne l'ait demandé."
+   ],
+   "words": 49,
+   "clicks": 1,
+   "codes": 1,
+   "d": 30,
+   "start": 35
+  },
+  {
+   "id": 3,
+   "seq": 1,
+   "title": "Le cas oublié",
+   "screen": "```js\nfunction libelle(statut) {\n  switch (statut) {\n    case \"active\": return \"À faire\";\n    case \"faite\":  return \"Terminée\";\n  }\n}\nlibelle(\"archivee\");   // undefined\n```\n\nAu dernier clic, bandeau en bas : « Trois bugs, zéro message avant l'exécution. »",
+   "voice": [
+    "[diapositive 3] Le troisième. Une fonction associe un libellé à chaque statut de tâche. Un jour, on ajoute un statut « archivée ».",
+    "[clic] La fonction n'a pas de branche pour lui. Elle renvoie undefined, et l'interface affiche un texte vide. Aucune erreur, aucun avertissement.",
+    "[clic] Ces trois bugs ont un point commun : JavaScript les accepte tous. On les découvre à l'exécution, parfois chez l'utilisateur."
+   ],
+   "words": 62,
+   "clicks": 2,
+   "codes": 1,
+   "d": 35,
+   "start": 65
+  },
+  {
+   "id": 4,
+   "seq": 2,
+   "title": "Une règle pour chaque bug",
+   "screen": "Quatre lignes qui apparaissent une par clic, chacune avec un pictogramme simple :\n- **Fonctions pures** · même entrée, même résultat, rien de modifié autour (la base des trois autres).\n- **Valeur absente** → l'absence est un type : `Maybe`, `option`.\n- **Donnée modifiée ailleurs** → immuabilité : on crée une nouvelle valeur.\n- **Cas oublié** → types somme : le compilateur vérifie que chaque cas est traité.",
+   "voice": [
+    "[diapositive 4] La programmation fonctionnelle typée répond à chacun de ces bugs par une règle.",
+    "[clic] À la base, les fonctions pures. Une fonction pure renvoie toujours le même résultat pour les mêmes entrées, et ne modifie rien autour d'elle. On peut la tester seule, et la lire sans connaître le reste du programme.",
+    "[clic] Contre la valeur absente : l'absence devient un type. En Elm, une valeur qui peut manquer a le type Maybe, et le compilateur vous oblige à traiter le cas où elle manque.",
+    "[clic] Contre la donnée modifiée ailleurs : l'immuabilité. On ne modifie pas une donnée, on en crée une nouvelle. Le tableau d'origine reste intact.",
+    "[clic] Contre le cas oublié : les types somme. Le type liste tous les statuts possibles, et le compilateur vérifie que chaque fonction les traite tous."
+   ],
+   "words": 131,
+   "clicks": 4,
+   "codes": 0,
+   "d": 65,
+   "start": 100
+  },
+  {
+   "id": 5,
+   "seq": 2,
+   "title": "Le compilateur, premier relecteur",
+   "screen": "Encadré pervenche clair : « Les erreurs passent de l'exécution à la compilation. »\nAu clic, en dessous, plus petit : « Pas une garantie absolue : un programme qui compile peut encore calculer un mauvais total. »",
+   "voice": [
+    "[diapositive 5] L'idée commune : déplacer les erreurs de l'exécution vers la compilation. Le compilateur devient votre premier relecteur.",
+    "[clic] Ce n'est pas une garantie absolue. Un programme qui compile peut encore être faux, par exemple calculer un mauvais total. Mais toute une famille d'erreurs disparaît avant même qu'on lance l'application."
+   ],
+   "words": 48,
+   "clicks": 1,
+   "codes": 0,
+   "d": 25,
+   "start": 165
+  },
+  {
+   "id": 6,
+   "seq": 3,
+   "title": "Trois langages, un spectre",
+   "screen": "Une ligne horizontale. À gauche « Le compilateur impose », à droite « L'intégration à JavaScript prime ». Trois cartes posées sur la ligne, une par clic, chacune avec sa chip :\n- **Elm** (2012) · purement fonctionnel · uniquement pour les interfaces web · pas de null, pas de mutation, une seule architecture.\n- **ReScript** · système de types d'OCaml · syntaxe proche de JavaScript · produit du JavaScript lisible, s'utilise avec React.\n- **TypeScript** (2012) · JavaScript avec des types · typage graduel · style fonctionnel possible, pas imposé.\n\nAu dernier clic, sous la ligne : « Le chapitre 5 les compare sur six critères. »",
+   "voice": [
+    "[diapositive 6] Ce cours étudie trois langages qui appliquent ces idées à des degrés différents. Placez-les sur une ligne.",
+    "[clic] À une extrémité, Elm. Un langage purement fonctionnel, créé en 2012, conçu uniquement pour les interfaces web. Tout y est imposé : pas de null, pas de mutation, une seule architecture. En échange, le compilateur garantit beaucoup.",
+    "[clic] Au milieu, ReScript. Il reprend le système de types d'OCaml, avec une syntaxe proche de JavaScript. Il produit du JavaScript lisible et s'utilise avec React.",
+    "[clic] À l'autre extrémité, TypeScript. C'est JavaScript avec des types. Le typage est graduel, et le style fonctionnel y est un choix, pas une obligation. C'est aussi le plus répandu des trois.",
+    "[clic] Aucun des trois n'est le meilleur dans l'absolu. Plus on va vers Elm, plus le compilateur protège. Plus on va vers TypeScript, plus l'intégration à un projet existant est simple. Le chapitre 5 les compare précisément, sur six critères."
+   ],
+   "words": 149,
+   "clicks": 4,
+   "codes": 0,
+   "d": 75,
+   "start": 190
+  },
+  {
+   "id": 7,
+   "seq": 4,
+   "title": "Le parcours",
+   "screen": "Sept étapes numérotées, en trois groupes qui apparaissent par clic :\n1. Les bases fonctionnelles (ce chapitre)\n2. Elm · 3. ReScript · 4. TypeScript, avec la mention « la même Todo List dans les trois langages »\n5. Comparaison · 6. Cas pratique · 7. Conclusion",
+   "voice": [
+    "[diapositive 7] Voici le parcours.",
+    "[clic] Ce premier chapitre pose les bases : fonctions pures, immuabilité, types somme.",
+    "[clic] Les chapitres 2, 3 et 4 prennent chaque langage tour à tour. Dans chacun, on code la même application : une liste de tâches. Et dans chacun, on regarde ce qui se passe quand on oublie un cas.",
+    "[clic] Le chapitre 5 compare les trois langages, le chapitre 6 vous fait pratiquer sur la même liste de tâches, et le chapitre 7 conclut."
+   ],
+   "words": 77,
+   "clicks": 3,
+   "codes": 0,
+   "d": 40,
+   "start": 265
+  },
+  {
+   "id": 8,
+   "seq": 5,
+   "title": "À retenir",
+   "screen": "Trois lignes dans des cartes blanches :\n- JavaScript laisse passer des bugs qu'un compilateur peut détecter.\n- Fonctions pures, immuabilité et types somme en suppriment une grande partie.\n- Elm, ReScript et TypeScript appliquent ces idées à des degrés différents.\n\nAu clic, bandeau charbon : « Vidéo suivante · 1.2 Fonctions pures, immuabilité, effets de bord ».",
+   "voice": [
+    "[diapositive 8] À retenir. Un : JavaScript laisse passer des bugs qu'un compilateur peut détecter. Deux : fonctions pures, immuabilité et types somme en suppriment une grande partie. Trois : Elm, ReScript et TypeScript appliquent ces idées à des degrés différents.",
+    "[clic] Dans la prochaine vidéo, on regarde de près la première de ces idées : les fonctions pures, l'immuabilité et les effets de bord."
+   ],
+   "words": 62,
+   "clicks": 1,
+   "codes": 0,
+   "d": 30,
+   "start": 305
+  }
+ ],
+ "total": 335
+}

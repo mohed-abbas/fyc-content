@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Image du cours FYC</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Image de cours Moodle : 1200 × 600, rendue en ×2. Moodle la recadre en bandeau (~2,7:1) :
+     tout l'essentiel tient dans la bande centrale, entre y = 90 et y = 510. */
+  :root { --charbon:#292521; --creme:#F5EDE1; --pervenche:#809AEF; --elm:#A9DCC4; --rescript:#F6B8A6; --ts:#F3D27E; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1200px; height:600px; overflow:hidden; background:var(--charbon); }
+  body { position:relative; font-family:Roboto, sans-serif; color:var(--creme); }
+
+  /* trame de points, très discrète */
+  .trame { position:absolute; inset:0;
+    background-image:radial-gradient(rgba(245,237,225,.10) 1.4px, transparent 1.6px);
+    background-size:28px 28px; background-position:14px 14px; }
+
+  .lambda { position:absolute; left:120px; top:160px; width:280px; height:280px; border-radius:50%;
+    background:var(--pervenche); display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:176px; line-height:1; color:var(--charbon); padding-bottom:14px; }
+  /* anneau fin autour du λ */
+  .anneau { position:absolute; left:96px; top:136px; width:328px; height:328px; border-radius:50%;
+    border:2px solid rgba(128,154,239,.35); }
+
+  .lignes { position:absolute; left:500px; top:170px; display:flex; flex-direction:column; gap:22px; }
+  .ligne { display:flex; align-items:center; gap:18px; }
+  .pastille { width:150px; height:72px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:24px; color:var(--charbon); flex:none; }
+  .code { height:72px; border-radius:14px; background:#35312C; border:1.5px solid #4A453F;
+    display:flex; align-items:center; padding:0 22px; font-family:'Roboto Mono', monospace; font-size:19px;
+    color:var(--creme); white-space:nowrap; width:440px; }
+  .kw { color:var(--pervenche); font-weight:500; }
+  .str { color:var(--ts); }
+  .op { color:rgba(245,237,225,.55); }
+</style>
+</head>
+<body>
+  <div class="trame"></div>
+  <div class="anneau"></div>
+  <div class="lambda">λ</div>
+
+  <div class="lignes">
+    <div class="ligne">
+      <div class="pastille" style="background:var(--elm)">Elm</div>
+      <div class="code"><span class="kw">type</span>&nbsp;Statut&nbsp;<span class="op">=</span>&nbsp;Active&nbsp;<span class="op">|</span>&nbsp;Faite</div>
+    </div>
+    <div class="ligne">
+      <div class="pastille" style="background:var(--rescript)">ReScript</div>
+      <div class="code"><span class="kw">type</span>&nbsp;statut&nbsp;<span class="op">=</span>&nbsp;Active&nbsp;<span class="op">|</span>&nbsp;Faite</div>
+    </div>
+    <div class="ligne">
+      <div class="pastille" style="background:var(--ts)">TypeScript</div>
+      <div class="code"><span class="kw">type</span>&nbsp;Statut&nbsp;<span class="op">=</span>&nbsp;<span class="str">"active"</span>&nbsp;<span class="op">|</span>&nbsp;<span class="str">"faite"</span></div>
+    </div>
+  </div>
+</body>
+</html>

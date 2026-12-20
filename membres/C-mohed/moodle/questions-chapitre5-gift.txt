@@ -1,0 +1,73 @@
+// Chapitre 5 · Comparaison · 10 questions pour la banque (import : Banque de questions → Importer → GIFT)
+// Choix unique, une seule bonne réponse, retour sur chaque réponse.
+$CATEGORY: $course$/top/Chapitre 5 - Comparaison
+
+::5.01 Garanties et adoption::[html]D'après la grille du cours, quelle phrase résume le mieux la comparaison ? {
+	=Elm mène sur les garanties, TypeScript sur l'adoption, ReScript n'est jamais dernier#C'est la lecture par tendance \: trois critères de garanties, trois d'adoption.
+	~Elm est le meilleur langage sur tous les critères#Elm est dernier sur l'apprentissage, l'écosystème et l'interopérabilité.
+	~TypeScript est le meilleur langage sur tous les critères#TypeScript est derrière Elm sur le typage, l'immuabilité et la gestion des erreurs.
+	~ReScript est le premier sur tous les critères#ReScript n'est jamais dernier, mais il n'est pas toujours premier.
+}
+
+::5.02 Le tableau vide::[html]En TypeScript, mode strict, <code>const premiere \= taches[0];</code> avec <code>taches</code> vide, puis <code>premiere.titre</code>. Que se passe-t-il ? {
+	=Le code compile, puis lève une <code>TypeError</code> à l'exécution#TypeScript suppose que la case existe \: <code>premiere</code> est de type <code>Tache</code>.
+	~Le compilateur refuse \: <code>premiere</code> est peut-être <code>undefined</code>#Le mode strict ne couvre pas l'accès par indice ; il faut <code>noUncheckedIndexedAccess</code>.
+	~<code>premiere.titre</code> vaut une chaîne vide#<code>premiere</code> vaut <code>undefined</code> \: lire un champ lève une exception.
+	~Le navigateur ignore la ligne#Lire un champ de <code>undefined</code> lève une <code>TypeError</code>.
+}
+
+::5.03 const::[html]En TypeScript, que permet <code>const taches\: Tache[] \= []</code> ? {
+	=<code>taches.push(t)</code> \: <code>const</code> interdit seulement de réaffecter la variable#Le contenu reste modifiable ; <code>readonly</code> ou <code>ReadonlyArray</code> l'interdisent, à la compilation.
+	~Rien \: <code>const</code> rend le tableau immuable#<code>const</code> porte sur la variable, pas sur son contenu.
+	~<code>taches \= []</code> \: on peut réaffecter, mais pas modifier#C'est l'inverse \: la réaffectation est interdite.
+	~Rien \: <code>push</code> n'existe pas en TypeScript#<code>push</code> est la méthode des tableaux JavaScript, disponible en TypeScript.
+}
+
+::5.04 Immuabilité et vitesse::[html]Que dit le cours sur l'immuabilité d'Elm ? {
+	=Elle apporte la fiabilité, pas la vitesse#Aucune fonction ne peut modifier vos données dans votre dos ; la rapidité est une autre question.
+	~Elle rend Elm plus rapide que JavaScript#C'est une idée reçue que le cours corrige.
+	~Elle empêche toute erreur à l'exécution#Ce sont les types et l'exhaustivité qui évitent les erreurs à l'exécution ; l'immuabilité empêche les modifications cachées.
+	~Elle est optionnelle en Elm#En Elm, aucune syntaxe ne modifie une valeur.
+}
+
+::5.05 Convertir une saisie::[html]Que renvoie <code>parseInt("abc")</code> en TypeScript ? {
+	=<code>NaN</code>, de type <code>number</code>, sans avertissement#L'échec n'apparaît pas dans le type, contrairement à <code>Maybe Int</code> en Elm et <code>option&lt;int&gt;</code> en ReScript.
+	~<code>undefined</code>#<code>parseInt</code> renvoie toujours un <code>number</code>.
+	~Une exception#<code>parseInt</code> ne lève pas d'exception sur une saisie invalide.
+	~Une erreur de compilation#Le compilateur ne connaît pas le contenu de la chaîne.
+}
+
+::5.06 Le cas oublié::[html]On ajoute <code>Archivee</code> au statut sans le traiter dans l'affichage. Quel compilateur <b>refuse toujours</b> de compiler ? {
+	=Elm#Elm signale <code>MISSING PATTERNS</code> et ne produit rien \: il bloque.
+	~ReScript#ReScript affiche l'avertissement 8, mais compile \: il prévient.
+	~TypeScript#TypeScript ne signale l'oubli (TS2366) qu'en mode strict \: il dépend de la configuration.
+	~Aucun des trois#Elm refuse toujours un <code>case</code> non exhaustif.
+}
+
+::5.07 Le coût d'entrée::[html]Sur le critère « Apprentissage », pourquoi Elm reçoit-il la note la plus basse ? {
+	=Tout est nouveau pour un développeur JavaScript, sans échappatoire vers JavaScript#Syntaxe, architecture, décodeurs JSON et ports s'apprennent ensemble.
+	~Ses messages d'erreur sont difficiles à comprendre#C'est l'inverse \: ils sont parmi les plus clairs qui existent.
+	~C'est un très gros langage#Elm est un petit langage.
+	~Il n'a pas de documentation#Sa documentation est excellente.
+}
+
+::5.08 L'interopérabilité d'Elm::[html]Comment une application Elm échange-t-elle avec du JavaScript ? {
+	=Par des ports \: des messages envoyés et reçus, jamais un appel direct#Elm garde ses garanties en isolant le JavaScript derrière les ports.
+	~En appelant directement n'importe quelle fonction JavaScript#Elm n'appelle jamais de JavaScript directement.
+	~Avec <code>external</code> et <code>@module</code>#C'est la syntaxe de ReScript.
+	~Avec <code>"allowJs"\: true</code>#C'est une option de TypeScript.
+}
+
+::5.09 Migrer un projet::[html]Une équipe a une grosse application en JavaScript et React, et veut plus de garanties sans tout réécrire. Que conseille le cours ? {
+	=ReScript ou TypeScript, qu'on introduit fichier par fichier#Les deux ont la note 5 en interopérabilité ; ReScript apporte plus de garanties, TypeScript un écosystème plus large.
+	~Elm, en réécrivant toute l'application#Réécrire tout est coûteux ; Elm vit dans son propre monde.
+	~Aucun changement \: les garanties ne s'ajoutent pas à un projet existant#TypeScript et ReScript s'ajoutent progressivement.
+	~Elm, monté dans chaque composant React#On peut monter Elm dans React, mais on maintient alors deux mondes séparés.
+}
+
+::5.10 L'écosystème::[html]Pourquoi TypeScript a-t-il la note 5 sur l'écosystème ? {
+	=Presque tous les paquets npm ont des types, et les principaux frameworks le prennent en charge#Types fournis par les auteurs ou par DefinitelyTyped ; Angular, React, Vue et Node.
+	~Son compilateur est le plus strict des trois#Ce n'est pas le cas, et ce serait le critère « Typage ».
+	~Il n'a besoin d'aucune bibliothèque#Il les utilise toutes, avec leurs types.
+	~Il remplace React#TypeScript s'utilise avec React ; il ne le remplace pas.
+}

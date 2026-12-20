@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cas pratique · La Todo List en trois parties</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-l:#DCE3FB;--esgi:#017AA4;--gris:#6B645B;--trait:#E3D9CA;--elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.6 Roboto,system-ui,sans-serif}
+code{font-family:"Roboto Mono",monospace;font-size:.88em}
+.wrap{max-width:900px;margin:0 auto;padding:0 28px}
+header{background:var(--perv);padding:34px 0 30px}
+.kick{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 36px/1.15 Roboto;margin:0 0 10px}
+header p{margin:0;font-size:17px}
+h2{font:700 25px/1.25 Roboto;color:var(--esgi);margin:36px 0 10px}
+h3{font:700 18px/1.3 Roboto;margin:18px 0 6px}
+.card{background:#fff;border-radius:14px;padding:18px 22px;margin:12px 0}
+.part{background:#fff;border-radius:16px;padding:22px 26px;margin:16px 0}
+.phead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{font:700 13px Roboto;border-radius:7px;padding:4px 10px}
+.pts{margin-left:auto;font:700 15px "Roboto Mono",monospace;background:var(--charbon);color:var(--creme);border-radius:7px;padding:4px 10px}
+.q{display:grid;grid-template-columns:1fr 64px;gap:10px;padding:10px 0;border-top:1px solid var(--trait)}
+.q:first-of-type{border-top:0}
+.q .p{font:700 14px "Roboto Mono",monospace;text-align:right;color:var(--esgi)}
+.q p{margin:4px 0 0}
+pre{background:var(--charbon);color:var(--creme);border-radius:10px;padding:12px 16px;font:13.5px/1.55 "Roboto Mono",monospace;white-space:pre-wrap;margin:8px 0}
+.note{background:var(--perv-l);border-radius:12px;padding:12px 16px;margin:12px 0}
+.warn{background:#FBEFCB;border-radius:12px;padding:12px 16px;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);text-align:left;padding:6px 8px;border-bottom:2px solid var(--trait)}
+td{padding:8px;border-top:1px solid var(--trait);vertical-align:top}
+footer{color:var(--gris);font-size:13px;padding:26px 0 40px}
+@media print{.part,.card,.note,.warn,.q{break-inside:avoid}h2,h3{break-after:avoid}@page{size:A4;margin:12mm 0;background:#F5EDE1}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kick">Cas pratique · Programmation fonctionnelle appliquée au Web</p>
+  <h1>La Todo List en trois parties</h1>
+  <p>Vous reprenez la Todo List des chapitres 2, 3 et 4 et vous l'étendez dans les trois langages du cours : Elm, puis ReScript avec React, puis TypeScript. La dernière partie vous demande de comparer ce que chaque langage vous a apporté.</p>
+</div></header>
+
+<main class="wrap">
+
+<h2>Avant de commencer</h2>
+<div class="card">
+<table>
+  <tr><th>Durée indicative</th><th>Noté sur</th><th>Prérequis</th></tr>
+  <tr><td>3 heures en tout (environ 1 heure par partie)</td><td>20 points : 7 + 6 + 7</td><td>Chapitres 1 à 4 et leurs vidéos. Node.js 20.19 ou plus récent.</td></tr>
+</table>
+</div>
+<p><b>Le même domaine partout.</b> Une tâche a un identifiant, un titre et un statut. Un statut est <code>Active</code>, <code>Faite</code> ou <code>Archivee</code>. Gardez exactement ces noms : ce sont ceux du cours.</p>
+<p><b>Les mêmes règles métier dans les trois parties :</b></p>
+<ol>
+  <li>Cliquer sur le titre d'une tâche la fait passer de <code>Active</code> à <code>Faite</code> et inversement. Une tâche archivée ne bascule pas.</li>
+  <li>Seule une tâche <code>Faite</code> peut être archivée. Restaurer une tâche archivée la remet en <code>Active</code>.</li>
+  <li>Le filtre « Toutes » affiche toutes les tâches <b>sauf</b> les archivées ; un nouveau filtre « Archivées » affiche uniquement celles-ci.</li>
+  <li>Un résumé sous la liste compte les tâches actives : « Aucune tâche restante », « 1 tâche restante », « 3 tâches restantes ».</li>
+  <li>Un titre vide (ou fait seulement d'espaces) est refusé, ainsi qu'un titre déjà présent dans la liste, sans tenir compte des majuscules. Le titre enregistré est nettoyé de ses espaces au début et à la fin.</li>
+</ol>
+<div class="warn"><b>Une contrainte qui compte dans la note.</b> Quand vous examinez un statut ou un filtre (<code>case</code> en Elm, <code>switch</code> en ReScript et en TypeScript), écrivez <b>une branche par cas</b>, sans branche par défaut (<code>_</code>, <code>default</code>). C'est elle qui permet au compilateur de vous signaler un cas oublié.</div>
+
+<h2>Partie 1 · Modéliser en Elm</h2>
+<div class="part">
+  <div class="phead"><span class="chip" style="background:var(--elm)">Elm</span><b>Point de départ : le dossier <code>depart/partie1-elm</code></b><span class="pts">7 points</span></div>
+  <p>C'est la Todo List construite dans la vidéo 2.2 : ajout, bascule, suppression, filtres, et le statut <code>Archivee</code> déjà déclaré. Pour l'instant, aucune tâche ne peut devenir archivée.</p>
+<pre>cd depart/partie1-elm
+npm install
+npx elm make src/Main.elm --output=elm.js
+# puis ouvrir index.html dans le navigateur</pre>
+  <div class="q"><div><b>1. Archiver et restaurer.</b><p>Ajoutez les messages <code>Archiver Int</code> et <code>Restaurer Int</code>, et deux fonctions pures <code>archiver : Statut -&gt; Statut</code> et <code>restaurer : Statut -&gt; Statut</code> qui appliquent la règle 2. Affichez un bouton « Archiver » sur les tâches faites et « Restaurer » sur les tâches archivées.</p></div><div class="p">2 pts</div></div>
+  <div class="q"><div><b>2. Le filtre « Archivées ».</b><p>Ajoutez le cas <code>Archivees</code> au type <code>Filtre</code> et modifiez <code>visible</code> pour respecter la règle 3.</p></div><div class="p">2 pts</div></div>
+  <div class="q"><div><b>3. Le résumé.</b><p>Écrivez la fonction pure <code>resume : List Tache -&gt; String</code> (règle 4) et affichez-la sous la liste.</p></div><div class="p">1 pt</div></div>
+  <div class="q"><div><b>4. Les titres refusés.</b><p>Écrivez la fonction pure <code>peutAjouter : String -&gt; List Tache -&gt; Bool</code> (règle 5) et utilisez-la dans <code>update</code>.</p></div><div class="p">1 pt</div></div>
+  <div class="q"><div><b>5. Lire le compilateur.</b><p>Ajoutez <code>Restaurer Int</code> au type <code>Msg</code> <i>avant</i> d'écrire sa branche dans <code>update</code>, et compilez. Copiez le message obtenu dans un fichier <code>COMPTE-RENDU.md</code> et expliquez en trois lignes ce qu'il signale et pourquoi c'est une garantie.</p></div><div class="p">1 pt</div></div>
+</div>
+
+<h2>Partie 2 · Porter en ReScript et React</h2>
+<div class="part">
+  <div class="phead"><span class="chip" style="background:var(--res)">ReScript</span><b>Point de départ : le dossier <code>depart/partie2-rescript</code></b><span class="pts">6 points</span></div>
+  <p>Un projet ReScript 12 + React 19 + Vite déjà configuré. Le fichier <code>Taches.res</code> contient les types et une fonction <code>libelle</code> incomplète ; <code>outils.js</code> contient une fonction JavaScript existante, <code>pluraliser</code>, que l'équipe utilise déjà ailleurs.</p>
+<pre>cd depart/partie2-rescript
+npm install
+npx rescript          # compile le ReScript en JavaScript
+npx vite              # lance l'application sur http://localhost:5173</pre>
+  <div class="q"><div><b>1. Le modèle et les fonctions pures.</b><p>Dans <code>Taches.res</code>, écrivez <code>basculer</code>, <code>archiver</code>, <code>restaurer</code>, <code>visible</code>, <code>peutAjouter</code> et <code>restantes</code>, avec les mêmes règles qu'en partie 1. Aucune ligne de React dans ce fichier.</p></div><div class="p">2 pts</div></div>
+  <div class="q"><div><b>2. Le composant.</b><p>Dans <code>App.res</code>, construisez l'interface avec <code>React.useReducer</code>. Les actions forment un variant (<code>Ajouter(string)</code>, <code>Basculer(int)</code>…) et le reducer joue le rôle de <code>update</code> en Elm.</p></div><div class="p">2 pts</div></div>
+  <div class="q"><div><b>3. L'avertissement 8.</b><p>La première compilation affiche <code>Warning number 8</code>. Corrigez-le, puis rendez-le bloquant pour toute l'équipe : dans <code>rescript.json</code>, ajoutez <code>"warnings": { "error": "+8" }</code>. Vérifiez qu'un cas oublié fait maintenant échouer la compilation.</p></div><div class="p">1 pt</div></div>
+  <div class="q"><div><b>4. Appeler du JavaScript existant.</b><p>Déclarez un binding vers <code>pluraliser</code> (<code>@module("./outils.js") external …</code>) avec son type ReScript, et utilisez-le pour afficher le résumé. Ne réécrivez pas la fonction.</p></div><div class="p">1 pt</div></div>
+</div>
+
+<h2>Partie 3 · Comparer avec TypeScript</h2>
+<div class="part">
+  <div class="phead"><span class="chip" style="background:var(--ts)">TypeScript</span><b>Point de départ : le dossier <code>depart/partie3-typescript</code></b><span class="pts">7 points</span></div>
+  <p>Un projet Vite + React 19 + TypeScript, en mode strict. <code>taches.ts</code> et <code>App.tsx</code> sont à écrire ; <code>COMPTE-RENDU.md</code> et <code>GRILLE.md</code> sont à compléter. Vite n'exécute pas la vérification des types : lancez <code>npx tsc</code> avant chaque rendu.</p>
+<pre>cd depart/partie3-typescript
+npm install
+npx tsc               # vérifie les types (aucune sortie = aucune erreur)
+npx vite              # lance l'application sur http://localhost:5173</pre>
+  <div class="q"><div><b>1. Un modèle en lecture seule.</b><p><code>type Statut = "active" | "faite" | "archivee"</code>, une <code>Tache</code> dont les champs sont <code>readonly</code>, une liste de type <code>ReadonlyArray&lt;Tache&gt;</code>, et les mêmes fonctions pures que dans les parties 1 et 2.</p></div><div class="p">2 pts</div></div>
+  <div class="q"><div><b>2. L'exhaustivité avec <code>never</code>.</b><p>Dans <code>libelle</code> et <code>archiver</code>, faites vérifier par le compilateur que chaque statut est traité (une variable de type <code>never</code> dans le <code>default</code>). Montrez dans le compte rendu l'erreur obtenue quand on retire un cas.</p></div><div class="p">2 pts</div></div>
+  <div class="q"><div><b>3. Le composant.</b><p>Même interface qu'en partie 2, avec <code>useReducer</code> et des actions en union discriminée (<code>{ type: "ajouter"; titre: string }</code>…).</p></div><div class="p">1 pt</div></div>
+  <div class="q"><div><b>4. La grille et la recommandation.</b><p>Remplissez la grille des six critères du cours (typage, immuabilité, gestion des erreurs, apprentissage, écosystème, interopérabilité JS / React) : une note de 1 à 5 par langage et une phrase tirée de <b>votre</b> expérience des trois parties. Puis répondez en dix lignes au scénario ci-dessous.</p></div><div class="p">2 pts</div></div>
+  <div class="note"><b>Scénario.</b> Une équipe de trois développeurs JavaScript maintient le back-office React d'une PME. Ils veulent moins de bugs en production, sans arrêter les livraisons ni réécrire l'existant. Quel langage leur recommandez-vous pour les nouveaux écrans, et pourquoi ?</div>
+</div>
+
+<h2>Rendu</h2>
+<div class="card">
+<ul style="margin:0;padding-left:20px">
+  <li>Une archive par partie, déposée dans l'activité Devoir : <code>NOM-partie1.zip</code>, <code>NOM-partie2.zip</code>, <code>NOM-partie3.zip</code>.</li>
+  <li>Sans le dossier <code>node_modules</code> ni <code>elm-stuff</code>.</li>
+  <li>Le code doit compiler sans erreur ni avertissement. Un projet qui ne compile pas perd la moitié des points de la partie.</li>
+  <li>Le corrigé (code et vidéos 6.1 et 6.2) s'ouvre après la date de dépôt.</li>
+</ul>
+</div>
+
+</main>
+<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Énoncé du 18 décembre 2026.</div></footer>
+</body>
+</html>

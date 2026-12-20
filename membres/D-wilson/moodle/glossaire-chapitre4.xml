@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GLOSSARY>
+  <INFO>
+    <NAME>Glossaire</NAME>
+    <INTRO></INTRO>
+    <INTROFORMAT>1</INTROFORMAT>
+    <ALLOWDUPLICATEDENTRIES>0</ALLOWDUPLICATEDENTRIES>
+    <DISPLAYFORMAT>dictionary</DISPLAYFORMAT>
+    <SHOWSPECIAL>1</SHOWSPECIAL>
+    <SHOWALPHABET>1</SHOWALPHABET>
+    <SHOWALL>1</SHOWALL>
+    <ALLOWCOMMENTS>0</ALLOWCOMMENTS>
+    <USEDYNALINK>1</USEDYNALINK>
+    <DEFAULTAPPROVAL>1</DEFAULTAPPROVAL>
+    <GLOBALGLOSSARY>0</GLOBALGLOSSARY>
+    <ENTBYPAGE>10</ENTBYPAGE>
+    <ENTRIES>
+    <ENTRY>
+      <CONCEPT>Mode strict</CONCEPT>
+      <DEFINITION>&lt;p&gt;Option &lt;code&gt;&quot;strict&quot;: true&lt;/code&gt; du fichier &lt;code&gt;tsconfig.json&lt;/code&gt; de TypeScript. Elle active plusieurs vérifications, dont &lt;code&gt;strictNullChecks&lt;/code&gt; (&lt;code&gt;null&lt;/code&gt; et &lt;code&gt;undefined&lt;/code&gt; deviennent des types à part) et &lt;code&gt;noImplicitAny&lt;/code&gt; (plus de paramètre sans type). Sans elle, un cas oublié dans un &lt;code&gt;switch&lt;/code&gt; peut passer en silence.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Union discriminée</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type somme en TypeScript : une union d&#x27;objets qui partagent un champ, souvent &lt;code&gt;type&lt;/code&gt;, dont la valeur littérale dit de quel cas il s&#x27;agit. Exemple : &lt;code&gt;{ type: &quot;ajouter&quot;; titre: string } | { type: &quot;basculer&quot;; id: number }&lt;/code&gt;. L&#x27;équivalent du type &lt;code&gt;Msg&lt;/code&gt; d&#x27;Elm ou d&#x27;un variant ReScript.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>unions discriminées</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Type littéral</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type TypeScript qui n&#x27;admet qu&#x27;une seule valeur, par exemple &lt;code&gt;&quot;faite&quot;&lt;/code&gt;. Une union de types littéraux (&lt;code&gt;&quot;active&quot; | &quot;faite&quot; | &quot;archivee&quot;&lt;/code&gt;) écrit un type somme avec des chaînes.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>types littéraux</NAME></ALIAS><ALIAS><NAME>union de littéraux</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Affinage de type</CONCEPT>
+      <DEFINITION>&lt;p&gt;Mécanisme par lequel TypeScript restreint le type d&#x27;une variable dans une branche : après &lt;code&gt;case &quot;basculer&quot;&lt;/code&gt; dans un &lt;code&gt;switch&lt;/code&gt;, ou après &lt;code&gt;if (x !== undefined)&lt;/code&gt;, le compilateur sait quel cas il reste. C&#x27;est lui qui rend possibles l&#x27;exhaustivité avec &lt;code&gt;never&lt;/code&gt; et les unions discriminées.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>narrowing</NAME></ALIAS><ALIAS><NAME>affinage</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Effacement des types</CONCEPT>
+      <DEFINITION>&lt;p&gt;Étape de la compilation TypeScript qui retire toutes les annotations de type : le JavaScript produit n&#x27;en contient plus. Les vérifications de type n&#x27;existent donc qu&#x27;à la compilation ; à l&#x27;exécution, rien ne les rappelle.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>type erasure</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>readonly</CONCEPT>
+      <DEFINITION>&lt;p&gt;Mot-clé TypeScript qui interdit d&#x27;affecter un champ (&lt;code&gt;readonly statut: Statut&lt;/code&gt;). &lt;code&gt;ReadonlyArray&amp;lt;T&amp;gt;&lt;/code&gt; est une liste sans les méthodes qui la modifient (&lt;code&gt;push&lt;/code&gt;, &lt;code&gt;splice&lt;/code&gt;, &lt;code&gt;sort&lt;/code&gt;). Vérifié à la compilation seulement.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>ReadonlyArray</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>never</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type TypeScript qui n&#x27;a aucune valeur. Dans le &lt;code&gt;default&lt;/code&gt; d&#x27;un &lt;code&gt;switch&lt;/code&gt;, &lt;code&gt;const reste: never = statut&lt;/code&gt; ne compile que si tous les cas ont été traités : c&#x27;est la vérification d&#x27;exhaustivité de TypeScript.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>as const</CONCEPT>
+      <DEFINITION>&lt;p&gt;Annotation TypeScript qui fige une valeur littérale : les tableaux deviennent en lecture seule et les chaînes gardent leur type littéral. Exemple : &lt;code&gt;[&quot;toutes&quot;, &quot;actives&quot;] as const&lt;/code&gt;, dont on peut déduire un type avec &lt;code&gt;(typeof FILTRES)[number]&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>any</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type TypeScript qui désactive la vérification : on peut tout faire avec une valeur &lt;code&gt;any&lt;/code&gt;, et l&#x27;erreur n&#x27;apparaît qu&#x27;à l&#x27;exécution. &lt;code&gt;JSON.parse&lt;/code&gt; renvoie &lt;code&gt;any&lt;/code&gt;. On lui préfère &lt;code&gt;unknown&lt;/code&gt;, qui oblige à vérifier la valeur avant de s&#x27;en servir.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Assertion de type</CONCEPT>
+      <DEFINITION>&lt;p&gt;Syntaxe TypeScript &lt;code&gt;valeur as Type&lt;/code&gt; qui affirme le type d&#x27;une valeur sans le vérifier. Utile quand on en sait plus que le compilateur, dangereuse sur des données venues de l&#x27;extérieur : &lt;code&gt;JSON.parse(texte) as Tache&lt;/code&gt; compile même si le texte ne contient pas de tâche.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    </ENTRIES>
+  </INFO>
+</GLOSSARY>

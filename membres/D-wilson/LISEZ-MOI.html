@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisez-moi · Chapitre 4 · Wilson</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-l:#DCE3FB;--esgi:#017AA4;--gris:#6B645B;--trait:#E3D9CA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.6 Roboto,system-ui,sans-serif}
+code{font-family:"Roboto Mono",monospace;font-size:.88em}
+.wrap{max-width:900px;margin:0 auto;padding:0 28px}
+header{background:var(--perv);padding:34px 0 30px}
+.kick{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 36px/1.15 Roboto;margin:0 0 10px}
+header p{margin:0;font-size:17px}
+h2{font:700 24px/1.25 Roboto;color:var(--esgi);margin:34px 0 10px}
+.card{background:#fff;border-radius:14px;padding:18px 22px;margin:12px 0}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:#fff;border-radius:14px;padding:18px 22px;margin:12px 0}
+.step b.n{width:36px;height:36px;border-radius:50%;background:var(--perv);font:700 17px/36px Roboto;text-align:center}
+.step h3{margin:4px 0 6px;font:700 18px Roboto}
+.step p,.step ul{margin:0 0 6px}.step ul{padding-left:20px}
+.note{background:var(--perv-l);border-radius:12px;padding:12px 16px;margin:10px 0}
+.warn{background:#FBEFCB;border-radius:12px;padding:12px 16px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 8px;border-top:1px solid var(--trait);vertical-align:top}
+td:first-child{white-space:nowrap}
+pre{background:var(--charbon);color:var(--creme);border-radius:10px;padding:14px 16px;font:13.5px/1.55 "Roboto Mono",monospace;overflow:auto}
+footer{color:var(--gris);font-size:13px;padding:26px 0 40px}
+@media print{header,.step,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kick">Projet FYC · 5IW2 · Chapitre 4 · TypeScript, et corrigé 6.2</p>
+  <h1>Salut Wilson, voici ta partie</h1>
+  <p>Tout ce qu'il faut pour enregistrer les vidéos 4.1, 4.2 et 6.2 : scripts, storyboards, diapositives et code déjà testé, plus la partie 3 du cas pratique et le contenu Moodle du chapitre 4 à relire. Il te reste à relire, enregistrer, monter et me renvoyer les trois vidéos.</p>
+</div></header>
+
+<main class="wrap">
+
+<h2>Dans ce dossier</h2>
+<pre>LISEZ-MOI.html / .pdf          ce fichier
+membre-d-wilson.html / .pdf    ton brief complet
+storyboards/                   à ouvrir en premier
+  4.1, 4.2, 6.2-storyboard.html
+diapositives/                  les PowerPoint (texte dans les notes)
+  4.1-typescript-fonctionnel.pptx
+  4.2-todo-typescript.pptx
+  6.2-corrige-partie-3.pptx
+scripts/                       les textes en Markdown, avec le code
+code/4.2-todo-ts/              le projet de la 4.2
+  src/                         le point de départ
+  etapes/0 à 3                 début et fin de chaque écran
+cas-pratique/                  pour la 6.2
+  enonce-cas-pratique.pdf      l'énoncé
+  depart/partie3-typescript    le code donné aux étudiants
+  corrige/partie3-typescript   le corrigé, la grille
+moodle/                        le contenu Moodle, à relire
+  relecture-moodle-chapitre4.html / .pdf
+  (+ trois fichiers d'import)
+contexte/
+  structure-cours-et-videos.pdf   le plan du cours</pre>
+
+<div class="card">
+<table>
+  <tr><td><b>4.1</b> TypeScript en style fonctionnel</td><td>≈ 7 min 45</td><td>9 diapositives · 19 clics</td></tr>
+  <tr><td><b>4.2</b> La Todo List en TypeScript</td><td>≈ 9 min</td><td>2 diapositives + 4 écrans de code</td></tr>
+  <tr><td><b>6.2</b> Corrigé du cas pratique, partie 3</td><td>≈ 7 min 30</td><td>5 diapositives + 3 écrans de code</td></tr>
+</table>
+</div>
+
+<h2>Ce que tu as à faire</h2>
+
+<div class="step"><b class="n">1</b><div>
+  <h3>Relire (d'ici au 21 décembre)</h3>
+  <p>Ouvre les trois <b>storyboards</b> dans ton navigateur : tout y est, diapositive par diapositive et écran par écran, avec les gestes à faire pendant le live coding. Si une phrase ne te convient pas, si un exemple te semble faux ou si tu veux dire les choses autrement, note-le et envoie-le-moi. Je corrige le script, et les diapositives et storyboards se régénèrent à partir de lui.</p>
+  <p>Ne modifie pas les PowerPoint toi-même : tes changements seraient perdus à la prochaine régénération.</p>
+  <p>Le <b>cas pratique</b> (<code>cas-pratique/enonce-cas-pratique.pdf</code>) est une proposition, comme les notes de la grille dans <code>corrige/partie3-typescript/GRILLE.md</code> : la 6.2 les corrige, donc on les valide ensemble avant que tu enregistres cette vidéo.</p>
+</div></div>
+
+<div class="step"><b class="n">2</b><div>
+  <h3>Préparer</h3>
+  <ul>
+    <li><b>PowerPoint</b> (Microsoft 365, Mac ou Windows), avec les polices Roboto et Roboto Mono (PowerPoint les télécharge tout seul ; sinon, Google Fonts).</li>
+    <li><b>Node.js 20.19 ou plus récent</b> (<code>node -v</code> pour vérifier). Dans <code>code/4.2-todo-ts</code>, lance <code>npm install</code>, puis <code>npm run dev</code> et ouvre l'adresse affichée (<code>http://localhost:5173</code>) : tu dois voir la liste avec deux tâches. Dans un second terminal, <code>npx tsc</code> ne doit rien afficher. Fais pareil une fois dans <code>cas-pratique/corrige/partie3-typescript</code>.</li>
+    <li><b>Un éditeur</b> pour les écrans de code (VS Code, par exemple) : police à 20 pt au moins, barre latérale et minimap masquées, le terminal de <code>npx tsc</code> en bas, navigateur à droite.</li>
+    <li><b>Un enregistreur d'écran</b> : OBS, QuickTime ou l'outil du système, en 1920 × 1080.</li>
+    <li><b>Un micro</b>, même celui d'un casque, dans une pièce calme. Notifications coupées, autres applications fermées.</li>
+  </ul>
+</div></div>
+
+<div class="step"><b class="n">3</b><div>
+  <h3>Enregistrer la 4.1 (22 – 24 décembre)</h3>
+  <p>Elle ne contient que des diapositives. Le plus simple : l'enregistrement intégré de PowerPoint, qui garde ta voix et le moment de chaque clic, et affiche les notes à côté de la diapositive.</p>
+  <ul>
+    <li>Onglet <b>Diaporama</b> → <b>Enregistrer le diaporama</b>, depuis le début. Caméra désactivée.</li>
+    <li><code>[diapositive N]</code> veut dire « tu arrives sur cette diapositive » ; <code>[clic]</code> veut dire « appuie sur → avant de lire la phrase qui suit ». Clique, attends une demi-seconde, puis parle.</li>
+    <li>Tu peux refaire une seule diapositive : une phrase ratée ne t'oblige pas à tout recommencer.</li>
+    <li>Rythme : environ 130 mots par minute, phrases courtes, sans « du coup », « ben » ni « voilà ». Les codes d'erreur (« TS2322 ») se lisent une fois, puis on parle du message.</li>
+  </ul>
+</div></div>
+
+<div class="step"><b class="n">4</b><div>
+  <h3>Enregistrer la 4.2 et la 6.2 (live coding)</h3>
+  <p>Deux supports par vidéo, montés bout à bout ensuite :</p>
+  <ul>
+    <li><b>Les diapositives</b> (ouverture, erreurs fréquentes, grille, « À retenir ») : comme la 4.1, avec l'enregistrement de PowerPoint. Les diapositives charbon sont <b>masquées</b> : PowerPoint les saute, ce sont des repères qui marquent la place de chaque écran de code.</li>
+    <li><b>Les écrans de code</b> : une prise par écran avec l'enregistreur d'écran. Dans le storyboard, <span style="background:#FBEFCB;border-radius:4px;padding:0 5px;font-size:13px;font-weight:bold">geste</span> marque ce que tu fais à l'écran (taper, lancer <code>npx tsc</code>, cliquer) et la phrase qui suit est ce que tu dis pendant ce temps.</li>
+    <li><b>Deux terminaux</b> : <code>npm run dev</code> tourne pendant toute la prise (Vite recharge la page tout seul à chaque enregistrement) ; dans l'autre, tu lances <code>npx tsc</code>. C'est un point du cours : Vite efface les types sans les vérifier.</li>
+    <li>Répète chaque écran une fois avant la prise. Lis le message d'erreur à voix haute avant de le corriger. Pour un bloc long, tu peux le coller depuis l'étape suivante (<code>etapes/N/</code>) en le disant.</li>
+    <li>Si une prise rate : <code>cp etapes/N/* src/</code> avec le numéro de l'étape précédente, et recommence l'écran, sans tout retaper. À l'écran 5 de la 4.2, pense à remettre <code>"strict": true</code> à la fin.</li>
+    <li>Montage dans l'ordre du storyboard (la frise en haut de chaque page), avec l'outil que tu préfères (iMovie, Clipchamp, DaVinci Resolve…).</li>
+  </ul>
+  <div class="note"><b>Ordre conseillé.</b> 4.1 et 4.2 du 22 au 24 décembre ; la 6.2 entre le 29 décembre et le 2 janvier, une fois l'énoncé du cas pratique et la grille validés.</div>
+</div></div>
+
+<div class="step"><b class="n">5</b><div>
+  <h3>Exporter et vérifier</h3>
+  <ul>
+    <li>MP4, 1080p. Depuis PowerPoint : Mac, <b>Fichier → Exporter…</b> ; Windows, <b>Fichier → Exporter → Créer une vidéo</b>, « Utiliser les minutages et narrations enregistrés ».</li>
+    <li>Noms de fichiers : <code>FYC-4.1-typescript-fonctionnel.mp4</code>, <code>FYC-4.2-todo-typescript.mp4</code>, <code>FYC-6.2-corrige-partie-3.mp4</code>.</li>
+    <li>Regarde chaque vidéo en entier une fois : son audible partout, code lisible, aucun clic manqué, pas de blanc trop long.</li>
+  </ul>
+</div></div>
+
+<div class="step"><b class="n">6</b><div>
+  <h3>Me renvoyer</h3>
+  <ul>
+    <li>La 4.1 et la 4.2 <b>au plus tard le 28 décembre</b>, la 6.2 <b>au plus tard le 2 janvier</b>, par le moyen habituel du groupe.</li>
+    <li>Tes remarques de relecture, si tu en as encore.</li>
+  </ul>
+  <p>Je m'occupe ensuite des sous-titres (générés à partir du script, que tu pourras relire) et de la mise en ligne sur Moodle avec le reste du chapitre 4.</p>
+</div></div>
+
+<div class="warn"><b>Les noms de la Todo List sont fixés pour tout le cours</b> : <code>Tache</code> (<code>id</code>, <code>titre</code>, <code>statut</code>) et, en TypeScript, <code>type Statut = "active" | "faite" | "archivee"</code>. Les vidéos d'Elm et de ReScript utilisent les mêmes noms : garde-les tels quels, même à l'oral.</div>
+
+<h2>La page de cours, le quiz et le glossaire</h2>
+<div class="card">
+  <p style="margin:0 0 8px">Ouvre <code>moodle/relecture-moodle-chapitre4.html</code> : tu y trouves la page de cours du chapitre 4 telle qu'elle s'affichera sur Moodle, les 10 questions de la banque (la bonne réponse en vert, avec le retour affiché à l'étudiant) et les 10 définitions du glossaire.</p>
+  <ul style="margin:0 0 8px;padding-left:20px">
+    <li>Vérifie surtout que <b>chaque question a une seule bonne réponse</b>, sans ambiguïté, et que la page dit la même chose que tes vidéos.</li>
+    <li>Envoie-moi tes corrections <b>au plus tard le 28 décembre</b>, avec la 4.1 et la 4.2.</li>
+    <li>Tu n'as rien à importer : je m'occupe de mettre la page, les questions, le glossaire et le code sur Moodle.</li>
+  </ul>
+  <p style="margin:0;color:var(--gris);font-size:14px">Les trois autres fichiers du dossier <code>moodle/</code> sont les fichiers d'import ; inutile de les ouvrir.</p>
+</div>
+
+</main>
+<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Envoi du 18 décembre 2026.</div></footer>
+</body>
+</html>

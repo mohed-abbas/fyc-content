@@ -1,0 +1,206 @@
+{
+ "video": "2.2",
+ "title": "La Todo List en Elm",
+ "meta": {
+  "Chapitre": "2 · Elm",
+  "Intervenant": "Iles Asma",
+  "Durée visée": "environ 9:20 (≈ 780 mots de voix, plus le temps de frappe et de compilation)",
+  "Type": "Live coding, encadré par trois diapositives",
+  "Vient après": "2.1 L'architecture Elm : Model, Update, View",
+  "Annonce": "Chapitre 3 · 3.1 ReScript, et la partie 1 du cas pratique",
+  "Objectif pour l'apprenant": "Voir une application Elm complète se construire message par message, et voir le compilateur signaler chaque cas oublié, jusqu'au statut Archivée."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "Ce qu'on va construire"
+  },
+  {
+   "n": 2,
+   "title": "Le point de départ et le premier message"
+  },
+  {
+   "n": 3,
+   "title": "Basculer et supprimer"
+  },
+  {
+   "n": 4,
+   "title": "Filtrer"
+  },
+  {
+   "n": 5,
+   "title": "Le statut Archivée"
+  },
+  {
+   "n": 6,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "Ce qu'on va construire",
+   "screen": "À gauche, une capture de l'application terminée (champ de saisie, trois filtres, deux tâches). À droite, le plan en quatre étapes, une par clic :\n1. Ajouter une tâche\n2. La basculer et la supprimer\n3. Filtrer la liste\n4. Ajouter le statut Archivée",
+   "voice": [
+    "[diapositive 1] Dans la vidéo précédente, on a vu les quatre pièces d'une application Elm. Maintenant, on les assemble : on construit la Todo List du cours, de bout en bout.",
+    "[clic] D'abord, ajouter une tâche.",
+    "[clic] Ensuite, la marquer comme faite, et la supprimer.",
+    "[clic] Puis filtrer la liste.",
+    "[clic] Et pour finir, on ajoute le statut Archivée, celui du chapitre 1, pour voir ce que le compilateur en pense."
+   ],
+   "words": 65,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 35,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "ecran",
+   "title": "Le point de départ, puis Ajouter",
+   "screen": "Fichier de départ : `src/Main.elm` (identique à `etapes/Main-0.elm`). Fichier d'arrivée : `etapes/Main-1.elm`.\n\nOn ajoute une ligne au type `Msg` :\n\n```elm\ntype Msg\n    = SaisieModifiee String\n    | Ajouter\n```\n\nLe compilateur répond :\n\n```\n-- MISSING PATTERNS ----------------------------------------------- src/Main.elm\n\nThis `case` does not have branches for all possibilities:\n...\nMissing possibilities include:\n\n    Ajouter\n```\n\nOn écrit la branche, puis on branche le formulaire :\n\n```elm\n        Ajouter ->\n            if String.isEmpty (String.trim model.saisie) then\n                model\n\n            else\n                { model\n                    | taches = model.taches ++ [ Tache model.prochainId model.saisie Active ]\n                    , saisie = \"\"\n                    , prochainId = model.prochainId + 1\n                }\n```\n\n```elm\n        , Html.form [ onSubmit Ajouter ]\n```",
+   "voice": [
+    "[écran 2] Voici le point de départ. Le modèle contient les tâches, le texte saisi et le prochain identifiant, avec deux tâches de départ.",
+    "[geste : faire défiler jusqu'à Msg et update] Un seul message pour l'instant, SaisieModifiee, et la vue affiche le formulaire et la liste. On peut taper, mais rien ne s'ajoute encore.",
+    "[geste : ajouter « | Ajouter » au type Msg, enregistrer, compiler] Première étape : ajouter une tâche. Je commence par le message. J'ajoute Ajouter au type Msg, et je compile.",
+    "[geste : montrer le message d'erreur dans le terminal] Le compilateur refuse : dans le case de update, il manque une possibilité, Ajouter. C'est l'exhaustivité du chapitre 1.",
+    "[geste : écrire la branche Ajouter dans update] J'écris donc la branche. Si la saisie est vide, une fois les espaces retirés, je renvoie le modèle tel quel. Sinon, je renvoie un nouveau modèle : la liste avec une tâche de plus à la fin, la saisie vidée, et l'identifiant suivant.",
+    "[geste : ajouter onSubmit Ajouter au formulaire, compiler, recharger le navigateur] Il reste à envoyer le message. Sur le formulaire, onSubmit Ajouter. Je compile, je recharge.",
+    "[geste : ajouter « Préparer la vidéo » dans le navigateur] Je tape une tâche, j'appuie sur Entrée : elle s'ajoute, et le champ se vide."
+   ],
+   "words": 156,
+   "clicks": 0,
+   "gestes": [
+    "faire défiler jusqu'à Msg et update",
+    "ajouter « | Ajouter » au type Msg, enregistrer, compiler",
+    "montrer le message d'erreur dans le terminal",
+    "écrire la branche Ajouter dans update",
+    "ajouter onSubmit Ajouter au formulaire, compiler, recharger le navigateur",
+    "ajouter « Préparer la vidéo » dans le navigateur"
+   ],
+   "codes": 4,
+   "d": 125,
+   "start": 40
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "kind": "ecran",
+   "title": "Basculer et supprimer",
+   "screen": "Fichier d'arrivée : `etapes/Main-2.elm`.\n\n```elm\n    | Basculer Int\n    | Supprimer Int\n```\n\n```elm\n        Basculer id ->\n            { model | taches = List.map (basculerSi id) model.taches }\n\n        Supprimer id ->\n            { model | taches = List.filter (\\tache -> tache.id /= id) model.taches }\n```\n\n```elm\nbasculerSi : Int -> Tache -> Tache\nbasculerSi id tache =\n    if tache.id == id then\n        { tache | statut = basculer tache.statut }\n\n    else\n        tache\n\n\nbasculer : Statut -> Statut\nbasculer statut =\n    case statut of\n        Active ->\n            Faite\n\n        Faite ->\n            Active\n```\n\nDans `vueTache` : `onClick (Basculer tache.id)` sur le titre, et un bouton `×` avec `onClick (Supprimer tache.id)`.",
+   "voice": [
+    "[écran 3] Deuxième étape : marquer une tâche comme faite, et la supprimer. Toujours dans le même ordre : d'abord les messages.",
+    "[geste : ajouter Basculer Int et Supprimer Int au type Msg] Basculer et Supprimer transportent l'identifiant de la tâche concernée.",
+    "[geste : écrire les deux branches dans update] Pour basculer, je transforme la liste avec List.map : chaque tâche passe dans la fonction basculerSi. Pour supprimer, je garde avec List.filter toutes les tâches dont l'identifiant est différent. Aucune liste n'est modifiée : map et filter en renvoient une nouvelle.",
+    "[geste : écrire basculerSi et basculer sous update] basculerSi change le statut de la tâche qui a le bon identifiant, et laisse les autres intactes. basculer est un case sur le statut : Active devient Faite, Faite redevient Active. Deux fonctions pures, de trois lignes chacune.",
+    "[geste : ajouter onClick sur le titre et le bouton × dans vueTache, compiler, recharger] Dans la vue, un clic sur le titre envoie Basculer, et un petit bouton envoie Supprimer. Je compile, je recharge.",
+    "[geste : cliquer sur une tâche, puis sur ×] Un clic, la tâche est barrée et passe à Terminée. Un autre clic, elle revient. Et la croix la supprime."
+   ],
+   "words": 148,
+   "clicks": 0,
+   "gestes": [
+    "ajouter Basculer Int et Supprimer Int au type Msg",
+    "écrire les deux branches dans update",
+    "écrire basculerSi et basculer sous update",
+    "ajouter onClick sur le titre et le bouton × dans vueTache, compiler, recharger",
+    "cliquer sur une tâche, puis sur ×"
+   ],
+   "codes": 3,
+   "d": 110,
+   "start": 165
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "kind": "ecran",
+   "title": "Filtrer la liste",
+   "screen": "Fichier d'arrivée : `etapes/Main-3.elm`.\n\n```elm\ntype Filtre\n    = Toutes\n    | Actives\n    | Faites\n```\n\nUn champ `filtre : Filtre` dans `Model`. À la compilation, avant d'avoir touché à `init` :\n\n```\n-- TYPE MISMATCH -------------------------------------------------- src/Main.elm\n\nSomething is off with the body of the `init` definition:\n...\nHint: Looks like the filtre field is missing.\n```\n\nPuis `filtre = Toutes` dans `init`, un message `ChangerFiltre Filtre` et sa branche.\n\n```elm\nvisible : Filtre -> Tache -> Bool\nvisible filtre tache =\n    case filtre of\n        Toutes ->\n            True\n\n        Actives ->\n            tache.statut == Active\n\n        Faites ->\n            tache.statut == Faite\n```\n\nDans la vue, trois boutons (`boutonFiltre`, collés depuis `Main-3.elm`) et la liste filtrée :\n\n```elm\n        , ul [] (List.map vueTache (List.filter (visible model.filtre) model.taches))\n```",
+   "voice": [
+    "[écran 4] Troisième étape : filtrer. Un filtre a trois valeurs possibles : c'est un type somme.",
+    "[geste : écrire le type Filtre, ajouter le champ filtre au modèle, compiler] Je l'ajoute au modèle, et je compile tout de suite.",
+    "[geste : montrer l'erreur sur init] Nouvelle erreur, différente : init ne correspond plus au type Model, il lui manque le champ filtre. Le compilateur ne laisse pas un état incomplet passer.",
+    "[geste : ajouter filtre = Toutes dans init, puis ChangerFiltre Filtre dans Msg et sa branche] Au départ, on affiche toutes les tâches. Puis le message ChangerFiltre, qui transporte le filtre choisi, et sa branche dans update, qui remplace simplement le champ.",
+    "[geste : écrire visible] La fonction visible dit si une tâche passe le filtre. Encore un case, une branche par filtre.",
+    "[geste : coller les boutons de filtre dans la vue, filtrer la liste, compiler, recharger] Je colle les trois boutons de filtre. Chacun envoie ChangerFiltre avec sa valeur, et le bouton actif est mis en évidence. Enfin, la liste passe par List.filter avant d'être affichée. Je compile, je recharge.",
+    "[geste : cliquer sur Actives, Faites, puis Toutes] Actives, Faites, Toutes : la liste suit. Le modèle garde toutes les tâches ; le filtre ne change que l'affichage."
+   ],
+   "words": 148,
+   "clicks": 0,
+   "gestes": [
+    "écrire le type Filtre, ajouter le champ filtre au modèle, compiler",
+    "montrer l'erreur sur init",
+    "ajouter filtre = Toutes dans init, puis ChangerFiltre Filtre dans Msg et sa branche",
+    "écrire visible",
+    "coller les boutons de filtre dans la vue, filtrer la liste, compiler, recharger",
+    "cliquer sur Actives, Faites, puis Toutes"
+   ],
+   "codes": 4,
+   "d": 120,
+   "start": 275
+  },
+  {
+   "id": 5,
+   "seq": 5,
+   "kind": "ecran",
+   "title": "Ajouter Archivée",
+   "screen": "Fichier d'arrivée : `etapes/Main-4.elm`.\n\n```elm\ntype Statut\n    = Active\n    | Faite\n    | Archivee\n```\n\nLe compilateur répond par deux erreurs :\n\n```\n-- MISSING PATTERNS ----------------------------------------------- src/Main.elm\n\nThis `case` does not have branches for all possibilities:\n\n106|>    case statut of\n107|>        Active ->\n108|>            Faite\n...\nMissing possibilities include:\n\n    Archivee\n\n-- MISSING PATTERNS ----------------------------------------------- src/Main.elm\n\nThis `case` does not have branches for all possibilities:\n\n164|>    case statut of\n165|>        Active ->\n166|>            \"À faire\"\n...\nMissing possibilities include:\n\n    Archivee\n```\n\n(Les numéros de ligne peuvent varier de quelques lignes selon la mise en forme.)\n\nLes deux corrections :\n\n```elm\n        Archivee ->\n            Archivee\n```\n\n```elm\n        Archivee ->\n            \"Archivée\"\n```",
+   "voice": [
+    "[écran 5] Dernière étape, celle qu'on attendait depuis le chapitre 1. Le produit évolue : on veut pouvoir archiver une tâche. J'ajoute donc un troisième statut, Archivee.",
+    "[geste : ajouter « | Archivee » au type Statut, compiler] Une ligne. Je compile.",
+    "[geste : faire défiler les deux erreurs] Deux erreurs. La première est dans basculer : que devient une tâche archivée quand on clique dessus ? La seconde est dans libelle : quel texte afficher pour une tâche archivée ? Le compilateur a trouvé seul les deux endroits qui ne savent pas traiter ce nouveau cas.",
+    "[geste : regarder la fonction visible] Remarquez ce qu'il ne signale pas : la fonction visible. Elle compare les statuts avec un double égal, elle n'en fait pas la liste. Elle compile, et c'est voulu : une tâche archivée n'est ni active ni faite.",
+    "[geste : écrire la branche Archivee dans basculer] Je réponds aux deux questions. Une tâche archivée ne bascule pas : elle reste archivée.",
+    "[geste : écrire la branche Archivee dans libelle, compiler, recharger] Et son libellé, c'est « Archivée ». Je compile : plus aucune erreur.",
+    "Pour l'instant, aucun bouton ne permet d'archiver une tâche. Ce sera votre travail dans la partie 1 du cas pratique, en partant exactement de ce code."
+   ],
+   "words": 169,
+   "clicks": 0,
+   "gestes": [
+    "ajouter « | Archivee » au type Statut, compiler",
+    "faire défiler les deux erreurs",
+    "regarder la fonction visible",
+    "écrire la branche Archivee dans basculer",
+    "écrire la branche Archivee dans libelle, compiler, recharger"
+   ],
+   "codes": 4,
+   "d": 120,
+   "start": 395
+  },
+  {
+   "id": 6,
+   "seq": 6,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- On construit une application Elm message par message : le type `Msg`, puis la branche dans `update`, puis l'événement dans la vue.\n- Chaque cas ajouté à un type somme fait apparaître, à la compilation, toutes les fonctions qui ne le traitent pas.\n- Les fonctions pures (`basculer`, `visible`, `libelle`) restent courtes et se lisent seules.\n\nAu clic, bandeau charbon : « Chapitre suivant · 3.1 ReScript » et, en dessous, « Cas pratique · partie 1 : archiver et restaurer, en partant de ce code ».",
+   "voice": [
+    "[diapositive 6] À retenir. Une application Elm se construit message par message : on déclare le message, le compilateur réclame sa branche dans update, puis on le branche dans la vue. Chaque cas ajouté à un type somme fait apparaître toutes les fonctions qui ne le traitent pas, avant même d'ouvrir le navigateur. Et les fonctions pures restent courtes, et se lisent seules.",
+    "[clic] Le code de cette vidéo est le point de départ de la partie 1 du cas pratique. Dans le chapitre suivant, on retrouve la même Todo List en ReScript, avec React."
+   ],
+   "words": 92,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 45,
+   "start": 515
+  }
+ ],
+ "total": 560
+}

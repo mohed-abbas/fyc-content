@@ -1,0 +1,34 @@
+[0:00] Aujourd'hui nous allons présenter la programmation fonctionnelle appliquée au web avec ELM, RESTRIP et TAPSI.
+[0:07] La programmation fonctionnelle est simplement une façon d'écrire et d'organiser notre code.
+[0:14] Dans ma partie, je vais d'abord expliquer rapidement qu'est-ce que c'est la programmation fonctionnelle.
+[0:18] Ensuite, je vais présenter les trois technologies que nous allons utiliser comme ELM, RESTRIP et TAPSI.
+[0:24] Qu'est-ce que c'est la programmation fonctionnelle ?
+[0:26] C'est une façon de programmer en utilisant principalement des fonctions.
+[0:30] L'idée est simple, une fonction reçoit des données, fait un traitement et retourne un résultat.
+[0:36] Un concept important est la fonction pure.
+[0:39] Une fonction pure donne toujours le même résultat si on lui donne les mêmes données.
+[0:44] Elle ne va pas aussi non plus modifier des données en dehors de la fonction.
+[0:49] Un autre concept important est de garder le code simple et bien organisé.
+[0:54] Cela veut simplement dire qu'on évite de modifier directement une donnée.
+[1:01] A la place, on va tout simplement créer une nouvelle valeur.
+[1:06] Avec cette façon de programmer, le code peut être plus simple à comprendre, plus facile à tester et plus facile aussi à maintenir.
+[1:15] Maintenant, nous allons voir les trois technologies que nous allons utiliser.
+[1:20] Dans ce cours, nous allons travailler avec ELM, RESTRIP et TAPSI.
+[1:24] On commence par ELM.
+[1:26] Donc, ELM est un langage de programmation fonctionnel créé principalement pour développer des interfaces web.
+[1:34] Il vérifie le code avant de lancer l'application.
+[1:37] Cela permet de trouver énormément d'erreurs plus rapidement, ce qui permet de pouvoir les corriger assez rapidement.
+[1:45] Ensuite, nous avons RESTRIP.
+[1:47] RESTRIP est aussi un langage d'un système type.
+[1:50] Son code est ensuite transformé en JavaScript pour fonctionner sur du web.
+[1:56] Il peut aussi être utilisé pour des outils JavaScript comme React.
+[2:01] Et enfin, nous avons TAPSI.
+[2:04] Donc, TAPSI est basé sur du JavaScript.
+[2:07] Il ajoute surtout des types, ce qui nous aide à détecter certaines erreurs pendant le développement.
+[2:13] Avec TAPSI, on peut aussi utiliser des idées de la programmation fonctionnelle comme des fonctions pures,
+[2:21] l'immuabilité ou des fonctions comme Maps, Filter ou Reduce.
+[2:25] Donc, à retenir, pour résumer, la programmation fonctionnelle est une façon de programmation qui utilise beaucoup des fonctions
+[2:38] et qui évite de modifier directement les données.
+[2:42] Dans ce cours, nous allons voir comment utiliser ces idées dans le développement web avec ELM, RESTRIP et TIFIC.
+[2:48] Le but est de comprendre les concepts, mais aussi de voir comment utiliser dans des vraies applications web.
+[2:55] Merci.

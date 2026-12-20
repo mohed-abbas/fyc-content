@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure du cours et des vidéos · FYC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-l:#DCE3FB;--perv-xl:#EEF1FD;--esgi:#017AA4;--blanc:#fff;--gris:#6B645B;--trait:#E3D9CA;
+  --elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E;
+  --c1:#BCCBF3;--c5:#9FD3E6;--c6:#CFC6B8;--c7:#E9E1D4;--c0:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.55 Roboto,system-ui,sans-serif}
+code,.mono{font-family:"Roboto Mono",ui-monospace,monospace;font-size:.88em}
+a{color:var(--esgi)}
+/* header */
+header{position:relative;overflow:hidden;background:var(--perv);padding:44px 0 40px}
+header svg.deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;position:relative}
+.kicker{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 40px/1.12 Roboto;margin:0 0 12px;max-width:760px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.meta{margin-top:16px;font-size:14px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--charbon)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav a{color:var(--creme);text-decoration:none;font:500 14px/1 Roboto;padding:9px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:#3c3631;outline:none}
+/* sections */
+main{padding:8px 0 60px}
+section{margin-top:44px}
+h2{font:700 28px/1.2 Roboto;color:var(--esgi);margin:0 0 6px;display:flex;align-items:center;gap:12px}
+h2 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--perv);color:var(--charbon);font:700 16px/34px Roboto;text-align:center}
+.sub{color:var(--gris);margin:0 0 18px;max-width:780px}
+h3{font:700 18px/1.3 Roboto;margin:0 0 8px}
+.card{background:var(--blanc);border-radius:14px;padding:20px 22px;box-shadow:0 1px 0 var(--trait)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:1fr}h1{font-size:32px}}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin:3px 0}
+/* stats */
+.stat .big{font:700 40px/1 Roboto;color:var(--charbon)}
+.stat .lab{font-size:14px;color:var(--gris);margin-top:6px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:4px}
+.tl::before{content:"";position:absolute;left:12px;right:12px;top:15px;height:4px;background:var(--perv);border-radius:2px}
+.tl .step{position:relative;padding:0 12px}
+.tl .dot{width:34px;height:34px;border-radius:50%;background:var(--blanc);border:4px solid var(--perv);position:relative;z-index:1}
+.tl .step.key .dot{background:var(--charbon);border-color:var(--charbon)}
+.tl .d{font:700 15px/1.2 Roboto;margin-top:10px}
+.tl .t{font-size:14px;color:var(--gris);margin-top:4px}
+@media (max-width:900px){.tl{grid-template-columns:1fr 1fr;row-gap:24px}.tl::before{display:none}}
+/* chips & tags */
+.chip{display:inline-block;font:700 12px/1 Roboto;padding:5px 8px;border-radius:6px;color:var(--charbon);box-shadow:inset 0 0 0 1px var(--charbon);white-space:nowrap}
+.chip.elm{background:var(--elm)}.chip.res{background:var(--res)}.chip.ts{background:var(--ts)}
+.tag{display:inline-block;font:500 12px/1 Roboto;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.tag.new{background:var(--perv-l)}
+.tag.redo{background:#F6D9CF}
+.tag.reuse{background:#E4EFE7}
+.tag.late{background:var(--charbon);color:var(--creme)}
+/* moodle map */
+.mapsec{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;background:var(--blanc);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.mapsec .num{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font:700 18px Roboto}
+.mapsec h3{margin:2px 0 6px}
+.items{display:flex;flex-wrap:wrap;gap:6px}
+.it{font-size:13px;padding:5px 9px;border-radius:6px;background:var(--creme);white-space:nowrap}
+.it.v{background:var(--perv-xl);box-shadow:inset 0 0 0 1px var(--perv)}
+.it.v::before{content:"▶ ";font-size:10px;color:var(--esgi)}
+.it.q{background:#F7EBD0}
+.remove{border:2px dashed #C9BCA9;background:transparent}
+.remove .it{text-decoration:line-through;color:var(--gris)}
+/* duration bar */
+.barwrap{position:relative;margin:34px 0 10px}
+.bar{display:flex;height:54px;border-radius:10px;overflow:hidden;background:#EAE1D3}
+.seg{border-right:2px solid var(--blanc);display:flex;align-items:center;justify-content:center;font:700 12px/1.1 Roboto;color:var(--charbon);text-align:center;min-width:0}
+.seg.later{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 6px,transparent 6px 12px)}
+.mark{position:absolute;top:-30px;bottom:-8px;border-left:2px solid var(--charbon)}
+.mark span{position:absolute;top:0;left:6px;font:500 12px/1.2 Roboto;white-space:nowrap}
+.mark.end span{left:auto;right:6px;text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--gris);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--blanc);border-radius:14px;overflow:hidden}
+th{text-align:left;font:700 13px/1.2 Roboto;background:var(--charbon);color:var(--creme);padding:11px 12px}
+td{padding:10px 12px;border-top:1px solid var(--trait);vertical-align:top}
+td.num{font:700 14px "Roboto Mono",monospace;white-space:nowrap}
+td.min{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.grp td{background:var(--perv-xl);font:700 13px Roboto;color:var(--charbon);padding:7px 12px}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--esgi);font-size:13px}
+details p{margin:6px 0 0;font-size:13.5px;color:var(--charbon)}
+/* fil rouge */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.flow{grid-template-columns:1fr 1fr}}
+.flow .card{padding:16px}
+.flow pre{background:var(--charbon);color:#F5EDE1;border-radius:8px;padding:10px 12px;margin:10px 0 8px;font:12.5px/1.45 "Roboto Mono",monospace;overflow-x:auto}
+.flow .kw{color:#A9BBF5}.flow .st{color:#F3D27E}
+.msg{font:500 12.5px/1.35 "Roboto Mono",monospace;background:var(--perv-l);padding:6px 8px;border-radius:6px}
+/* practical */
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.parts{grid-template-columns:1fr}}
+.pts{font:700 32px/1 Roboto}
+.pts small{font-size:15px;color:var(--gris);font-weight:500}
+/* decisions */
+.dec{counter-reset:d;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.dec li{counter-increment:d;background:var(--blanc);border-radius:12px;padding:14px 16px 14px 58px;position:relative;margin:0}
+.dec li::before{content:counter(d);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--ts);box-shadow:inset 0 0 0 1px var(--charbon);font:700 14px/28px Roboto;text-align:center}
+.note{font-size:14px;color:var(--gris);margin-top:10px}
+footer{border-top:1px solid var(--trait);padding:22px 0 40px;font-size:13px;color:var(--gris)}
+.pd{display:none}
+@media print{
+  @page{size:A4 landscape;margin:9mm 0;background:#F5EDE1}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .flow{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .parts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .tl{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .tl::before{display:block!important}
+  h1{font-size:36px!important}
+  html,body{background:var(--creme);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:14px}
+  nav{display:none}
+  header{padding:28px 0 26px}
+  main{padding:0 28px 10mm}
+  section{margin-top:26px}
+  details{display:none}
+  .pd{display:block;margin:4px 0 0;font-size:12.5px;color:var(--gris)}
+  .card,.mapsec,tr,.flow .card,.dec li,.parts>div,.tl{break-inside:avoid}
+  h2,.sub,h3{break-after:avoid}
+  .sub,p,.keep{break-inside:avoid}
+  #videos .card,#planning table{break-inside:avoid}
+  footer{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="deco" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M760 -20 C 860 80, 760 160, 900 220 S 1120 210, 1240 320" fill="none" stroke="#BCCBF3" stroke-width="34" stroke-linecap="round"/>
+    <path d="M980 -40 C 1040 60, 1000 120, 1100 150 S 1220 120, 1260 60" fill="none" stroke="#BCCBF3" stroke-width="24" stroke-linecap="round"/>
+    <path d="M1080 70 Q1086 98 1112 104 Q1086 110 1080 138 Q1074 110 1048 104 Q1074 98 1080 70Z" fill="#F5EDE1"/>
+    <path d="M930 200 Q934 216 950 220 Q934 224 930 240 Q926 224 910 220 Q926 216 930 200Z" fill="#F5EDE1"/>
+  </svg>
+  <div class="wrap">
+    <p class="kicker">Projet FYC · 5IW2 · Proposition du 16 décembre 2026</p>
+    <h1>Structure du cours et des vidéos</h1>
+    <p class="lede">Programmation fonctionnelle appliquée au Web avec Elm, ReScript et TypeScript : ce qu'on publie sur Moodle, dans quel ordre, et ce qu'il reste à produire avant le 4 janvier.</p>
+    <p class="meta">Ilia Choumitzky · Wilson San · Mohed Abbas · Iles Asma — mentor : Amin Nairi</p>
+  </div>
+</header>
+
+<nav aria-label="Sommaire">
+  <div class="wrap">
+    <a href="#vue">Vue d'ensemble</a>
+    <a href="#principes">Principes</a>
+    <a href="#moodle">Moodle</a>
+    <a href="#videos">Vidéos</a>
+    <a href="#fil">Fil rouge</a>
+    <a href="#cas">Cas pratique</a>
+    <a href="#gabarit">Gabarit</a>
+    <a href="#eval">Évaluation</a>
+    <a href="#planning">Planning</a>
+    <a href="#decisions">À trancher</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="vue">
+  <h2><span class="n">1</span>Vue d'ensemble</h2>
+  <p class="sub">Le cours en quatre chiffres, et les trois dates qui comptent.</p>
+  <div class="grid g4">
+    <div class="card stat"><div class="big">1 h 48</div><div class="lab">de vidéo au rendu final (plafond : 2 h)</div></div>
+    <div class="card stat"><div class="big">14</div><div class="lab">vidéos de cours de 5 à 10 min, plus la vidéo d'équipe</div></div>
+    <div class="card stat"><div class="big">5</div><div class="lab">chapitres, chacun avec page, vidéos et quiz</div></div>
+    <div class="card stat"><div class="big">40</div><div class="lab">questions à l'examen final, tirées d'une banque de 50</div></div>
+  </div>
+  <div class="card" style="margin-top:14px;padding:26px 22px 22px">
+    <div class="tl">
+      <div class="step"><div class="dot"></div><div class="d">16 – 21 déc.</div><div class="t">Scripts, code de la Todo List, énoncé du cas pratique, vidéo d'équipe</div></div>
+      <div class="step key"><div class="dot"></div><div class="d">4 janvier · séance 4</div><div class="t">1 h 37 de vidéo (exigé : 1 h 30), corrigé vidéo, poster, résumé</div></div>
+      <div class="step key"><div class="dot"></div><div class="d">15 janvier, 18 h</div><div class="t">Rendu final : 1 h 48, examen de 40 questions, résumé sur Compilatio</div></div>
+      <div class="step key"><div class="dot"></div><div class="d">3 février</div><div class="t">Soutenance devant le poster</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="principes">
+  <h2><span class="n">2</span>Principes</h2>
+  <p class="sub">Six règles qui rendent le cours cohérent d'un support à l'autre.</p>
+  <div class="grid g3">
+    <div class="card"><h3>Un fil rouge : la Todo List</h3>Chaque langage code la même application. On y ajoute un statut « Archivée » qu'on oublie de traiter, pour voir comment chaque compilateur réagit.<br><span style="font-size:14px;color:var(--gris)">Noms communs : <code>Tache</code> (<code>id</code>, <code>titre</code>, <code>statut</code>) et <code>Statut = Active | Faite | Archivee</code> ; en TypeScript <code>"active" | "faite" | "archivee"</code>.</span></div>
+    <div class="card"><h3>Six critères partout</h3>Typage · Immuabilité · Gestion des erreurs · Apprentissage · Écosystème · Interopérabilité JS / React. Mêmes notes dans le cours, la vidéo, le livre et le poster.</div>
+    <div class="card"><h3>Un chapitre, un format</h3>Une page de cours, 2 ou 3 vidéos, un quiz de 5 questions. Les quiz puisent dans la banque de l'examen final.</div>
+    <div class="card"><h3>Niveau Bac+3</h3>On ne réexplique pas ce qu'est une fonction. On part du JavaScript que l'apprenant connaît déjà.</div>
+    <div class="card"><h3>Un seul gabarit</h3>Toutes les vidéos reprennent le style du poster : pervenche, crème, charbon, Roboto.</div>
+    <div class="card"><h3>Tout sur Moodle</h3>Aucun lien YouTube, drive ou GitHub : la consigne l'interdit. Les vidéos sont déposées en fichiers.</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="moodle">
+  <h2><span class="n">3</span>Arborescence Moodle</h2>
+  <p class="sub">Dix sections, dans l'ordre où l'apprenant les suit. <span class="it v" style="display:inline-block">vidéo</span> <span class="it q" style="display:inline-block">activité notée ou quiz</span> <span class="it" style="display:inline-block">page ou fichier</span></p>
+  <div id="map"></div>
+  <div class="mapsec remove">
+    <div class="num" style="background:transparent;color:var(--gris)">✕</div>
+    <div><h3>À retirer de l'existant</h3>
+      <div class="items"><span class="it">Lien YouTube « Cours 1 – vidéo »</span><span class="it">« Petit quiz » d'une question</span><span class="it">Section « Présentation du plan »</span><span class="it">Section « TP noté »</span></div>
+      <p class="note" style="margin-top:8px">Le livre de comparaison passe dans le chapitre 5, corrigé. Le TP noté devient le cas pratique.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="videos">
+  <h2><span class="n">4</span>Les vidéos</h2>
+  <p class="sub">Chaque bloc a la largeur de sa durée. Les blocs hachurés sont pour le 15 janvier ; tout le reste est pour le 4 janvier.</p>
+  <div class="card">
+    <div class="barwrap">
+      <div class="bar" id="bar"></div>
+      <div class="mark" style="left:75%"><span>1 h 30 exigée<br>au 4 janvier</span></div>
+      <div class="mark end" style="left:calc(100% - 2px)"><span>2 h<br>maximum</span></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="note">Au 4 janvier : 1 h 37 (12 vidéos). Au 15 janvier : 1 h 48 (14 vidéos). La vidéo d'équipe (4 min) est comptée à part.</p>
+  </div>
+  <div style="margin-top:14px;overflow-x:auto">
+    <table id="vt">
+      <thead><tr><th>N°</th><th>Titre et contenu</th><th>Type</th><th style="text-align:right">Durée</th><th>Point de départ</th><th>Pour le</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">À supprimer : <code>fyc.mp4</code> (montage de 15 min 30), <code>ELM/2.mp4</code> (doublon), <code>0909.mp4</code> (prise ratée).</p>
+</section>
+
+<!-- 5 -->
+<section id="fil">
+  <h2><span class="n">5</span>Le fil rouge : le statut « Archivée »</h2>
+  <p class="sub">Le même oubli traverse tout le cours. Il est introduit au chapitre 1, codé aux chapitres 2 à 4, comparé au chapitre 5 et repris dans le cas pratique et sur le poster.</p>
+  <div class="flow">
+    <div class="card"><span class="chip" style="background:var(--c1)">Chapitre 1</span>
+      <pre>type Statut =
+  Active | Faite
+  <span class="st">| Archivee</span></pre>
+      <div style="font-size:14px">On ajoute un cas au type somme. Qui nous prévient s'il n'est pas traité ?</div></div>
+    <div class="card"><span class="chip elm">Elm</span>
+      <pre><span class="kw">case</span> statut <span class="kw">of</span>
+  Active -> <span class="st">"À faire"</span>
+  Faite  -> <span class="st">"Faite"</span></pre>
+      <div class="msg">✗ Missing possibilities include: Archivee</div>
+      <div style="font-size:14px;margin-top:6px">Refuse de compiler.</div></div>
+    <div class="card"><span class="chip res">ReScript</span>
+      <pre><span class="kw">switch</span> statut {
+| Active => <span class="st">"À faire"</span>
+| Faite  => <span class="st">"Faite"</span> }</pre>
+      <div class="msg">⚠ Warning 8 … for example: Archivee</div>
+      <div style="font-size:14px;margin-top:6px">Avertit ; bloquant seulement si configuré en erreur.</div></div>
+    <div class="card"><span class="chip ts">TypeScript</span>
+      <pre><span class="kw">switch</span> (statut) {
+  <span class="kw">case</span> <span class="st">"active"</span>: …
+  <span class="kw">case</span> <span class="st">"faite"</span>: … }</pre>
+      <div class="msg">✗ TS2366, en mode strict seulement</div>
+      <div style="font-size:14px;margin-top:6px">Sinon, l'interface affiche « undefined ».</div></div>
+  </div>
+  <p class="note">À vérifier en enregistrant : les trois extraits doivent être exécutés pour de vrai, et les messages recopiés tels que le compilateur les affiche.</p>
+</section>
+
+<!-- 6 -->
+<section id="cas">
+  <h2><span class="n">6</span>Cas pratique en trois parties</h2>
+  <p class="sub">Le « TP noté » actuel (un bloc de 3 h) devient trois parties progressives sur la Todo List, une par langage. Le barème sur 20 est conservé.</p>
+  <div class="parts">
+    <div class="card"><span class="chip elm">Partie 1 · Elm</span><h3 style="margin-top:12px">Modéliser</h3>
+      <ul><li>Types <code>Tache</code> et <code>Statut</code> (Active, Faite, Archivée)</li><li>Fonctions pures : ajouter, supprimer, basculer</li><li>Affichage</li><li>Lire et corriger l'erreur du cas oublié</li></ul>
+      <p class="pts" style="margin:14px 0 0">7 <small>points</small></p></div>
+    <div class="card"><span class="chip res">Partie 2 · ReScript + React</span><h3 style="margin-top:12px">Porter</h3>
+      <ul><li>Même modèle en ReScript</li><li>Composant React</li><li>Traiter l'avertissement 8</li><li>Appeler une fonction JavaScript existante</li></ul>
+      <p class="pts" style="margin:14px 0 0">6 <small>points</small></p></div>
+    <div class="card"><span class="chip ts">Partie 3 · TypeScript</span><h3 style="margin-top:12px">Comparer</h3>
+      <ul><li>Version en mode strict</li><li>Exhaustivité avec <code>never</code>, données <code>readonly</code></li><li>Remplir la grille des six critères</li><li>Recommander un langage pour un scénario (10 lignes)</li></ul>
+      <p class="pts" style="margin:14px 0 0">7 <small>points</small></p></div>
+  </div>
+  <p class="note">Dépôt : une archive par partie dans une activité Devoir. Le code corrigé et les vidéos 6.1 et 6.2 s'ouvrent après la date de dépôt (restriction d'accès Moodle).</p>
+</section>
+
+<!-- 7 -->
+<section id="gabarit">
+  <h2><span class="n">7</span>Gabarit des vidéos</h2>
+  <p class="sub">Les mêmes règles pour les quatre intervenants, pour que le cours ait l'air d'un seul bloc.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>À l'écran</h3>
+      <ul>
+        <li><b>Carton de titre (5 s)</b> : fond pervenche, vagues et étoiles, chip du langage, numéro, titre, intervenant, logo ESGI.</li>
+        <li><b>Diapositives</b> : fond crème, cartes blanches, titres bleu ESGI, texte charbon, code sur panneau charbon.</li>
+        <li><b>Animation</b> : les éléments apparaissent au fil du discours, jamais plus de 40 s sans changement.</li>
+        <li><b>Live coding</b> : éditeur plein écran, police 20 pt minimum, notifications coupées, résultat montré dans le navigateur.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Déroulé et technique</h3>
+      <ul>
+        <li><b>Structure fixe</b> : objectif en une phrase → 3 ou 4 parties → « À retenir » (3 points) → vidéo suivante.</li>
+        <li><b>Voix</b> : script lu, phrases courtes, sans « du coup », « ben », « voilà ».</li>
+        <li><b>Fichier</b> : 1920 × 1080, 30 i/s, MP4 H.264, environ 3 Mbit/s, nommé <code>FYC-2.2-todo-elm.mp4</code>.</li>
+        <li><b>Sous-titres</b> : un <code>.vtt</code> français par vidéo, transcrit puis relu.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section id="eval">
+  <h2><span class="n">8</span>Évaluation et ressources</h2>
+  <p class="sub">Ce que l'apprenant fait en plus des vidéos.</p>
+  <div class="grid g4">
+    <div class="card"><h3>Quiz de chapitre</h3>5 questions au hasard, tentatives illimitées, non noté.</div>
+    <div class="card"><h3>Banque de questions</h3>10 par chapitre, 50 au total, partagées avec l'examen.</div>
+    <div class="card"><h3>Examen final</h3>40 questions (8 par chapitre), 45 min, une tentative.</div>
+    <div class="card"><h3>Glossaire</h3>Environ 25 termes, liés automatiquement dans les pages.</div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Résumé de 30 000 signes (environ 5 pages)</h3>
+    <div class="bar" style="height:40px;margin-top:10px" id="rbar"></div>
+    <p class="note">Déposé sur Compilatio en PDF avant le 15 janvier, 18 h.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section id="planning">
+  <h2><span class="n">9</span>Planning et répartition</h2>
+  <p class="sub">Trois semaines jusqu'à la séance 4, puis dix jours de finition.</p>
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th style="width:150px">Période</th><th>Travail</th></tr></thead>
+    <tbody>
+      <tr><td><b>16 – 21 déc.</b></td><td>Scripts de toutes les vidéos · gabarit PowerPoint · code de la Todo List dans les trois langages · énoncé du cas pratique · vidéo d'équipe</td></tr>
+      <tr><td><b>22 – 28 déc.</b></td><td>Enregistrement des chapitres 1 à 4 · pages de cours 2, 3 et 4 · glossaire</td></tr>
+      <tr><td><b>29 déc. – 3 jan.</b></td><td>Vidéos 5.1, 6.1, 6.2 · montage et sous-titres · dépôt sur Moodle · nouvelle arborescence · poster · résumé</td></tr>
+      <tr><td><span class="tag late">4 janvier</span></td><td><b>Séance 4</b> : 1 h 37 de vidéo, corrigé, poster, résumé, activité avec le mentor</td></tr>
+      <tr><td><b>5 – 14 jan.</b></td><td>Vidéos 5.2 et 7 · banque de 50 questions et examen · relecture complète · Compilatio</td></tr>
+      <tr><td><span class="tag late">15 janvier, 18 h</span></td><td><b>Rendu final</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="keep">
+  <h3 style="margin-top:22px">Répartition</h3>
+  <div class="grid g4" id="split"></div>
+  <div class="card" style="margin-top:10px"><b>Tous ensemble</b> · vidéos 0, 5.2 et 7 · 15 min</div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="decisions">
+  <h2><span class="n">10</span>À trancher en équipe</h2>
+  <p class="sub">Rien de tout cela n'est encore appliqué sur Moodle.</p>
+  <ol class="dec">
+    <li><b>Le résumé de 30 000 signes</b> : un pour le groupe ou un par étudiant ? La consigne parle d'un « texte personnel » ; à confirmer avec Amin Nairi.</li>
+    <li><b>Le TP noté</b> devient-il le cas pratique en trois parties (recommandé), ou reste-t-il un examen à part ?</li>
+    <li><b>Deux notes du poster</b> : Immuabilité 5 / 4 / 2 et Gestion des erreurs 5 / 4 / 3 sont des propositions à valider.</li>
+  </ol>
+</section>
+
+</main>
+
+<footer><div class="wrap">Document de travail du groupe FYC 5IW2 · version détaillée : <code>structure/structure-cours-et-videos.md</code></div></footer>
+
+<script>
+const CH = {
+  0:{l:"Présentation",c:"var(--c0)"},
+  1:{l:"Ch. 1 · Bases",c:"var(--c1)"},
+  2:{l:"Ch. 2 · Elm",c:"var(--elm)"},
+  3:{l:"Ch. 3 · ReScript",c:"var(--res)"},
+  4:{l:"Ch. 4 · TypeScript",c:"var(--ts)"},
+  5:{l:"Ch. 5 · Comparaison",c:"var(--c5)"},
+  6:{l:"Cas pratique",c:"var(--c6)"},
+  7:{l:"Conclusion",c:"var(--c7)"}
+};
+const ST = {new:["Nouveau","new"],redo:["À refaire","redo"],reuse:["Reprise","reuse"]};
+const V = [
+ {n:"0",ch:0,t:"L'équipe et le thème",type:"Face caméra, les 4 membres",m:4,s:"redo",base:"présentation.mp4 (1 min 48, 2 membres sur 4)",due:"4 jan.",d:"Présentation de l'équipe, du thème et de l'état de l'art. Exigée à la séance 2 : 3 à 4 minutes, tous les membres à l'écran.",solo:true},
+ {n:"1.1",ch:1,t:"Pourquoi la programmation fonctionnelle sur le Web",type:"Diapositives",m:6,s:"redo",base:"ELM/1.mp4 (trop débutant)",due:"4 jan.",d:"Les bugs que JavaScript laisse passer (null, mutation, cas oublié), ce que le typage fonctionnel change, le spectre Elm / ReScript / TypeScript, le plan du cours."},
+ {n:"1.2",ch:1,t:"Fonctions pures, immuabilité, effets de bord",type:"Diapositives + code",m:8,s:"reuse",base:"Page Moodle d'introduction",due:"4 jan.",d:"Transparence référentielle, contre-exemple impur, copie au lieu de mutation, isoler les effets, ordre supérieur et composition. Exemples en JavaScript."},
+ {n:"1.3",ch:1,t:"Types somme et pattern matching",type:"Diapositives + code",m:8,s:"new",base:"—",due:"4 jan.",d:"Type somme et type produit, Maybe / option à la place de null, pattern matching, exhaustivité. Introduit le statut « Archivée »."},
+ {n:"2.1",ch:2,t:"L'architecture Elm : Model, Update, View",type:"Diapositives + code",m:8,s:"reuse",base:"Passage Msg de ELM/3.mp4",due:"4 jan.",d:"The Elm Architecture, le type Msg, update qui traite chaque message, Html msg, « pratiquement aucune » exception à l'exécution (pas « jamais »). Lien avec Redux."},
+ {n:"2.2",ch:2,t:"La Todo List en Elm",type:"Live coding",m:9,s:"redo",base:"Remplace ELM/3.mp4 (compteur)",due:"4 jan.",d:"Ajouter, supprimer, basculer, filtrer ; ajout de Archivee et erreur « Missing possibilities ». Code en 20 pt, plein écran, résultat dans le navigateur."},
+ {n:"3.1",ch:3,t:"ReScript : le typage d'OCaml pour le Web",type:"Diapositives + code",m:7,s:"new",base:"—",due:"4 jan.",d:"Origine (BuckleScript, ReasonML, OCaml), variants, option, pipe ->, inférence, JavaScript généré lisible, bindings vers du JavaScript existant."},
+ {n:"3.2",ch:3,t:"La Todo List en ReScript et React",type:"Live coding",m:9,s:"new",base:"—",due:"4 jan.",d:"Même Todo List en composant React, avertissement 8 sur le cas oublié, interopérabilité avec un composant JavaScript existant."},
+ {n:"4.1",ch:4,t:"TypeScript en style fonctionnel",type:"Diapositives + code",m:7,s:"new",base:"—",due:"4 jan.",d:"Mode strict, unions discriminées, readonly et as const, exhaustivité avec never, limites : immuabilité par discipline, any."},
+ {n:"4.2",ch:4,t:"La Todo List en TypeScript",type:"Live coding",m:9,s:"new",base:"—",due:"4 jan.",d:"Même Todo List en TypeScript + React, TS2366 en mode strict, et ce qui se passe sans mode strict (« undefined » affiché)."},
+ {n:"5.1",ch:5,t:"Comparaison sur six critères",type:"Diapositives",m:10,s:"redo",base:"comparaison.mp4 + PowerPoint",due:"4 jan.",d:"Les six critères un par un, une diapositive et une note chacun. On lit l'encadré « la pureté apporte la fiabilité, pas la vitesse ». Plus de note de performance."},
+ {n:"6.1",ch:6,t:"Corrigé du cas pratique : parties 1 et 2",type:"Live coding",m:9,s:"new",base:"—",due:"4 jan.",d:"Correction pas à pas des parties Elm et ReScript, erreurs fréquentes."},
+ {n:"6.2",ch:6,t:"Corrigé du cas pratique : partie 3",type:"Live coding + grille",m:7,s:"new",base:"—",due:"4 jan.",d:"Correction de la partie TypeScript et grille des six critères remplie."},
+ {n:"5.2",ch:5,t:"Quel langage pour quel projet ?",type:"Diapositives",m:6,s:"reuse",base:"Fin de comparaison.mp4, TypeScript 7",due:"15 jan.",later:true,d:"Trois profils de projet, le choix argumenté, TypeScript 7 (source à citer), le risque Elm (gouvernance)."},
+ {n:"7",ch:7,t:"Conclusion et pour aller plus loin",type:"Diapositives",m:5,s:"new",base:"—",due:"15 jan.",later:true,d:"Les trois idées à retenir, ce qu'on n'a pas traité (Gleam, PureScript, Effect, pattern matching TC39), sources pour continuer."}
+];
+const MAP = [
+ {k:0,t:"Présentation",i:[["Annonces"],["Mode d'emploi du cours"],["Vidéo 0 · l'équipe et le thème","v"],["Fiche scientifique ✓ à jour"],["Glossaire","q"]]},
+ {k:1,t:"Chapitre 1 · Les bases fonctionnelles",i:[["Page de cours (existante, à compléter)"],["1.1","v"],["1.2","v"],["1.3","v"],["Quiz","q"]]},
+ {k:2,t:"Chapitre 2 · Elm",chip:"elm",i:[["Page de cours"],["2.1","v"],["2.2","v"],["Code source (zip)"],["Quiz","q"]]},
+ {k:3,t:"Chapitre 3 · ReScript",chip:"res",i:[["Page de cours"],["3.1","v"],["3.2","v"],["Code source (zip)"],["Quiz","q"]]},
+ {k:4,t:"Chapitre 4 · TypeScript fonctionnel",chip:"ts",i:[["Page de cours"],["4.1","v"],["4.2","v"],["Code source (zip)"],["Quiz","q"]]},
+ {k:5,t:"Chapitre 5 · Comparaison",i:[["Page de cours (reprend le livre, corrigé)"],["5.1","v"],["5.2","v"],["Quiz","q"]]},
+ {k:6,t:"Cas pratique · La Todo List en trois parties",i:[["Énoncé PDF"],["Dépôt (Devoir)","q"],["6.1","v"],["6.2","v"],["Code corrigé"]]},
+ {k:7,t:"Conclusion",i:[["Page « À retenir »"],["7","v"],["Pour aller plus loin"]]},
+ {k:8,t:"Évaluation finale",i:[["Examen de 40 questions","q"]]},
+ {k:9,t:"Ressources",i:[["Bibliographie (APA)"],["Webographie"],["Outils utilisés"],["Poster (PDF)"],["Résumé du cours (PDF)"]]}
+];
+const fmt=m=>m>=60?`${Math.floor(m/60)} h ${String(m%60).padStart(2,"0")}`:`${m} min`;
+// map
+const vt=n=>{const v=V.find(x=>x.n===n);return v?`${n} · ${v.t} (${v.m} min)`:n};
+document.getElementById("map").innerHTML=MAP.map(s=>{
+  const col=s.k<=7?CH[s.k].c:(s.k===8?"#F7EBD0":"var(--c7)");
+  return `<div class="mapsec"><div class="num" style="background:${col};box-shadow:inset 0 0 0 1px var(--charbon)">${s.k}</div><div><h3>${s.t}</h3><div class="items">${s.i.map(([l,c])=>`<span class="it ${c||""}">${c==="v"?vt(l):l}</span>`).join("")}</div></div></div>`}).join("");
+// bar
+const course=V.filter(v=>!v.solo), total=120;
+document.getElementById("bar").innerHTML=course.map(v=>`<div class="seg${v.later?" later":""}" style="flex:0 0 ${v.m/total*100}%;background-color:${CH[v.ch].c}" title="${v.n} · ${v.t} · ${v.m} min">${v.n}</div>`).join("");
+document.getElementById("legend").innerHTML=[1,2,3,4,5,6,7].map(k=>`<span><i style="background:${CH[k].c};box-shadow:inset 0 0 0 1px var(--charbon)"></i>${CH[k].l} · ${course.filter(v=>v.ch===k).reduce((a,v)=>a+v.m,0)} min</span>`).join("");
+// table
+let last=null, rows="";
+for(const v of [...V].sort((x,y)=>x.ch-y.ch)){
+  if(v.ch!==last){rows+=`<tr class="grp"><td colspan="6" style="background:${CH[v.ch].c}">${CH[v.ch].l}</td></tr>`;last=v.ch}
+  rows+=`<tr><td class="num">${v.n}</td><td><b>${v.t}</b><details><summary>Contenu</summary><p>${v.d}</p></details><p class="pd">${v.d}</p></td><td>${v.type}</td><td class="min">${v.m} min</td><td><span class="tag ${ST[v.s][1]}">${ST[v.s][0]}</span><div style="font-size:13px;color:var(--gris);margin-top:4px">${v.base}</div></td><td>${v.later?'<span class="tag late">15 jan.</span>':"4 jan."}</td></tr>`;
+}
+document.querySelector("#vt tbody").innerHTML=rows;
+// résumé
+const R=[["Intro",3000,"var(--c7)"],["Bases fonctionnelles",6000,"var(--c1)"],["Elm",5000,"var(--elm)"],["ReScript",5000,"var(--res)"],["TypeScript",5000,"var(--ts)"],["Comparaison + cas",4500,"var(--c5)"],["Concl.",1500,"var(--c6)"]];
+document.getElementById("rbar").innerHTML=R.map(([l,n,c])=>`<div class="seg" style="flex:0 0 ${n/300}%;background:${c}" title="${l} · ${n.toLocaleString('fr-FR')} signes">${l}<br>${(n/1000).toLocaleString('fr-FR')} k</div>`).join("");
+// split
+const SPLIT=[["A",["1.1","1.2","1.3"],"Ilia Choumitzky"],["B",["2.1","2.2","6.1"],"Iles Asma"],["C",["3.1","3.2","5.1"],"Mohed Abbas"],["D",["4.1","4.2","6.2"],"Wilson San"]];
+document.getElementById("split").innerHTML=SPLIT.map(([p,ns,who])=>{const vs=ns.map(n=>V.find(v=>v.n===n));return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3 style="margin:0">${who?`Membre ${p} · ${who}`:`Membre ${p} · à attribuer`}</h3><b>${vs.reduce((a,v)=>a+v.m,0)} min</b></div><ul>${vs.map(v=>`<li><span class="mono">${v.n}</span> ${v.t}</li>`).join("")}</ul></div>`}).join("");
+</script>
+</body>
+</html>

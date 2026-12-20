@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard · Vidéo 5.1 Comparaison sur six critères</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-m:#BCCBF3;--perv-l:#DCE3FB;--perv-xl:#EEF1FD;--esgi:#017AA4;--gris:#6B645B;--trait:#E3D9CA;--elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.55 Roboto,system-ui,sans-serif}
+code{font-family:"Roboto Mono",monospace;font-size:.9em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+/* page header */
+.ph{background:var(--perv);padding:34px 0 30px;position:relative;overflow:hidden}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .wrap{position:relative}
+.ph .k{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+.ph h1{font:700 36px/1.15 Roboto;margin:0 0 8px}
+.ph p{margin:0;max-width:760px}
+h2{font:700 26px/1.2 Roboto;color:var(--esgi);margin:40px 0 6px}
+.sub{color:var(--gris);margin:0 0 16px}
+.card{background:#fff;border-radius:14px;padding:20px 22px}
+/* reuse */
+.reuse{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:22px}
+.reuse h3{margin:0 0 8px;font:700 18px Roboto}
+.reuse ul{margin:0;padding-left:20px}.reuse li{margin:4px 0}
+.ans{font:700 20px/1.3 Roboto;margin:0 0 10px}
+.vtable{width:100%;border-collapse:collapse;font-size:14px}
+.vtable td{padding:7px 8px;border-top:1px solid var(--trait);vertical-align:top}
+.vtable td:first-child{font-family:"Roboto Mono",monospace;white-space:nowrap}
+.pill{display:inline-block;font:500 12px/1 Roboto;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.p-keep{background:#E4EFE7}.p-redo{background:#F6D9CF}.p-del{background:#E6DED2;color:var(--gris)}
+@media(max-width:900px){.reuse{grid-template-columns:1fr}}
+/* timeline */
+.tlbar{display:flex;height:46px;border-radius:10px;overflow:hidden;margin-top:6px;background:#fff}
+.tlbar a{display:flex;align-items:center;justify-content:center;font:700 12px Roboto;color:var(--charbon);text-decoration:none;border-right:2px solid var(--creme)}
+.tlbar a:hover{filter:brightness(.95)}
+.tlticks{font:12px "Roboto Mono",monospace;color:var(--gris);margin-top:4px}
+.seqleg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--gris);margin-top:10px}
+.seqleg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;box-shadow:inset 0 0 0 1px var(--charbon)}
+/* rows */
+.row{display:grid;grid-template-columns:576px 1fr;gap:24px;background:#fff;border-radius:16px;padding:18px;margin-top:14px;scroll-margin-top:16px}
+@media(max-width:1100px){.row{grid-template-columns:1fr}}
+.thumb{width:576px;height:324px;border-radius:10px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:0 0 0 1px var(--trait)}
+.thumb>.sl{transform:scale(.45);transform-origin:0 0;position:absolute;left:0;top:0}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tc{font:700 14px "Roboto Mono",monospace;background:var(--charbon);color:var(--creme);padding:5px 9px;border-radius:6px}
+.seqn{font:500 13px Roboto;padding:5px 9px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--charbon)}
+.row h3{font:700 20px/1.25 Roboto;margin:10px 0 8px}
+.clicks{margin:0 0 10px;padding:0;list-style:none;font-size:14px}
+.clicks li{margin:3px 0;padding-left:22px;position:relative}
+.clicks li::before{content:attr(data-n);position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;background:var(--perv-l);font:700 10px/16px Roboto;text-align:center}
+.voice{border-left:3px solid var(--perv);padding:2px 0 2px 14px;font-size:14.5px;color:#3b3530}
+.voice p{margin:0 0 7px}
+.voice .clk{display:inline-block;font:700 10.5px/1 Roboto;background:var(--perv-l);color:var(--charbon);padding:3px 6px;border-radius:4px;margin-right:4px;vertical-align:1px}
+.voice .clk.scr{background:var(--charbon);color:var(--creme)}
+.voice .clk.act{background:#FBEFCB;font-family:"Roboto Mono",monospace;font-weight:500}
+.row.live{background:#FBF8F3;box-shadow:inset 0 0 0 2px var(--charbon)}
+.livep{font:700 12px/1 Roboto;background:var(--charbon);color:var(--creme);padding:6px 9px;border-radius:6px;letter-spacing:.04em}
+.tlbar a.lv{color:var(--creme)}
+.tlticks{position:relative;height:18px}.tlticks span{position:absolute;transform:translateX(-50%)}.tlticks span:first-child{transform:none}
+.lab{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:6px 0 4px}
+footer{color:var(--gris);font-size:13px;padding:30px 0 40px}
+/* overlay */
+#ov{position:fixed;inset:0;background:rgba(41,37,33,.92);display:none;z-index:20;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+#ov.on{display:flex}
+#ovs{position:relative;border-radius:10px;overflow:hidden}
+#ovs>.sl{transform-origin:0 0;position:absolute;left:0;top:0}
+#ovbar{display:flex;gap:10px;align-items:center;color:var(--creme);font:14px Roboto}
+#ovbar button{font:500 14px Roboto;background:var(--creme);color:var(--charbon);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+
+/* ================= SLIDES (1280 × 720) ================= */
+.sl{width:1280px;height:720px;background:var(--creme);color:var(--charbon);font-family:Roboto,sans-serif;padding:52px 72px 0;overflow:hidden}
+.sl .kick{font:700 17px/1 Roboto;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);display:flex;align-items:center;gap:14px}
+.sl h1{font:700 48px/1.1 Roboto;color:var(--esgi);margin:14px 0 30px;max-width:900px}
+.sl .prog{position:absolute;right:72px;top:48px;display:flex;gap:8px}
+.sl .prog i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--perv)}
+.sl .prog i.d{background:var(--perv-m);box-shadow:none}.sl .prog i.a{background:var(--perv);box-shadow:none}
+.sl .foot{position:absolute;left:72px;bottom:30px;display:flex;align-items:center;gap:14px;font:500 15px Roboto;color:var(--gris)}
+.sl .foot img{height:30px}
+.sl .score{position:absolute;right:72px;bottom:26px;display:flex;gap:10px;align-items:center}
+.sl .score span.l{font:700 15px Roboto;color:var(--gris);text-transform:uppercase;letter-spacing:.08em;margin-right:4px}
+.lc{display:inline-block;font:700 19px/1 Roboto;padding:8px 13px;border-radius:9px;color:var(--charbon);box-shadow:inset 0 0 0 1.5px var(--charbon);white-space:nowrap}
+.lc.elm{background:var(--elm)}.lc.res{background:var(--res)}.lc.ts{background:var(--ts)}
+.lc b{font-size:22px;margin-left:6px}
+.sl .cards{display:grid;gap:22px}
+.sl .c3{grid-template-columns:repeat(3,1fr)}
+.sl .scard{background:#fff;border-radius:18px;padding:28px 30px;min-height:330px}
+.sl .scard h4{font:700 26px/1.2 Roboto;margin:16px 0 10px}
+.sl .scard p{font:400 23px/1.5 Roboto;margin:0}
+.code{background:var(--charbon);color:var(--creme);border-radius:16px;padding:36px 28px 24px;font:500 21px/1.55 "Roboto Mono",monospace;white-space:pre;position:relative}
+.code .k{color:#A9BBF5}.code .s{color:var(--ts)}.code .c{color:#A39A8E}.code .t{color:var(--elm)}.code .x{color:#F6B8A6}
+.code .tag{position:absolute;top:-14px;left:20px}
+.code .lc{box-shadow:none}
+.sm{font-size:18px;padding:34px 22px 22px;line-height:1.6}
+.big-code{font-size:25px;line-height:1.6}
+.tallc .code{min-height:400px}
+.state{position:absolute;left:72px;bottom:84px;font:400 19px Roboto;color:var(--gris)}
+/* title slide */
+.sl.tt{background:var(--perv);padding:0}
+.sl.tt svg{position:absolute;inset:0}
+.sl.tt .in{position:absolute;left:80px;top:150px;width:760px}
+.sl.tt .chap{display:inline-block;font:700 18px/1 Roboto;background:var(--creme);padding:10px 16px;border-radius:999px}
+.sl.tt .no{font:700 96px/1 Roboto;margin:34px 0 8px}
+.sl.tt h1{color:var(--charbon);font-size:62px;margin:0 0 26px}
+.sl.tt .who{font:500 24px Roboto}
+.sl.tt .lg{position:absolute;right:70px;top:56px;background:#fff;border-radius:16px;padding:16px 20px}
+.sl.tt .lg img{height:70px;display:block}
+.sl.tt .langs{position:absolute;left:80px;bottom:70px;display:flex;gap:12px}
+/* six criteria */
+.crit{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.crit div{background:#fff;border-radius:18px;padding:36px 26px;display:grid;grid-template-columns:52px 1fr;gap:0 16px;align-items:center}
+.crit b{grid-row:span 2;width:52px;height:52px;border-radius:50%;background:var(--perv);font:700 22px/52px Roboto;text-align:center}
+.crit strong{font:700 27px/1.2 Roboto}
+.crit span{font:400 19px/1.35 Roboto;color:var(--gris)}
+/* rows of three */
+.r3{display:grid;grid-template-columns:150px 1fr 330px;gap:18px;align-items:center;margin-bottom:30px}
+.r3 .code{padding:22px 26px;font-size:24px}
+.verdict{font:500 20px/1.3 Roboto;background:#fff;border-radius:12px;padding:14px 18px}
+.verdict small{display:block;font-size:16px;color:var(--gris);margin-top:4px}
+.term{background:var(--charbon);border-radius:12px;padding:20px 22px;font:500 19px/1.5 "Roboto Mono",monospace;color:var(--creme);white-space:normal}
+.term .bad{color:#F6B8A6}.term .warn{color:var(--ts)}
+.capt{position:absolute;right:72px;top:112px;font:500 14px Roboto;color:var(--gris);border:1.5px dashed #BDB1A0;border-radius:8px;padding:6px 10px}
+/* forgotten case */
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
+.scen div{background:#fff;border-radius:14px;padding:16px 22px;font:400 23px/1.3 Roboto;display:flex;gap:14px;align-items:center}
+.scen b{flex:0 0 40px;height:40px;border-radius:50%;background:var(--perv);font:700 19px/40px Roboto;text-align:center}
+.ask{background:var(--perv-l);border-radius:24px;padding:60px 64px;font:700 50px/1.2 Roboto}
+.ask span{display:block;font:400 24px/1.4 Roboto;color:#3b3530;margin-top:14px}
+.r3.v{grid-template-columns:150px 1fr 290px;margin-bottom:20px}
+.r3.v .term{padding:16px 20px;font-size:19px}
+/* live screen mock-ups */
+.sl.scr{background:var(--charbon);padding:0}
+.livetag{position:absolute;left:40px;top:22px;font:700 17px/1 Roboto;color:var(--creme);letter-spacing:.06em;text-transform:uppercase}
+.livetag i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#E5533D;margin-right:10px}
+.livenote{position:absolute;right:40px;top:16px;font:500 15px Roboto;color:#BDB1A0;border:1.5px dashed #6B645B;border-radius:8px;padding:5px 10px}
+.win{position:absolute;left:40px;right:40px;top:62px;bottom:34px;background:#1E1E1E;border-radius:12px;overflow:hidden;font-family:"Roboto Mono",monospace;color:#D4D4D4}
+.wbar{height:44px;background:#2D2D2D;display:flex;align-items:center;gap:8px;padding:0 16px;font:500 16px Roboto;color:#CCC}
+.wbar i{width:12px;height:12px;border-radius:50%;background:#5A5A5A}
+.wbar span{margin-left:14px}.wbar em{margin-left:auto;font-style:normal;background:#3178C6;color:#fff;padding:6px 16px;border-radius:6px;font-weight:700}
+.pg{display:grid;grid-template-columns:1.35fr 1fr;height:calc(100% - 44px)}
+.ed{padding:24px 18px;font-size:20px;line-height:1.75;white-space:pre;position:relative}
+.ed u{text-decoration:none;color:#858585;display:inline-block;width:34px}
+.ed .k{color:#569CD6}.ed .t{color:#4EC9B0}.ed .s{color:#CE9178}.ed .c{color:#6A9955}.ed .n{color:#B5CEA8}
+.tip{position:absolute;left:150px;top:196px;background:#252526;border:1px solid #454545;padding:8px 12px;font-size:17px;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.logs{border-left:1px solid #333}
+.logs .lt{font:500 15px Roboto;color:#CCC;padding:12px 16px;border-bottom:1px solid #333;display:flex;gap:18px}
+.logs .lt b{color:#fff;border-bottom:2px solid #3178C6;padding-bottom:4px}
+.err{color:#F48771;padding:16px;font-size:17px;line-height:1.5;white-space:normal}
+.tri{position:absolute;left:40px;right:40px;top:62px;bottom:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri .win{position:static;display:flex;flex-direction:column}
+.tri .wbar{gap:10px}.tri .wbar .lc{font-size:15px;padding:6px 10px;box-shadow:none}
+.tri .ed{font-size:16px;padding:16px 14px;line-height:1.6;flex:0 0 auto}
+.ed .add{background:rgba(87,166,74,.28);display:block;margin:0 -14px;padding:0 14px}
+.trm{flex:1;border-top:1px solid #333;background:#181818;padding:12px 14px;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
+.trm .p{color:#9CDCFE}.trm .r{color:#F48771}.trm .y{color:#DCDCAA}.trm .g{color:#858585}
+.trm hr{border:0;border-top:1px dashed #444;margin:8px 0}
+/* statement */
+.big{background:var(--perv-l);border-radius:24px;padding:56px 64px;margin-top:40px}
+.big p{font:700 50px/1.2 Roboto;margin:0 0 22px;color:var(--charbon)}
+.big span{font:400 26px/1.45 Roboto;color:#3b3530}
+/* easy/hard */
+.eh h5{font:700 16px Roboto;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 6px;color:var(--gris)}
+.eh ul{margin:0;padding-left:22px;font:400 21px/1.5 Roboto}
+.eh li{margin:2px 0}
+.eh .plus li::marker{content:"+  ";font-weight:700;color:#2f7a5b}
+.eh .minus li::marker{content:"–  ";font-weight:700;color:#B4492F}
+/* table */
+.ht{border-collapse:separate;border-spacing:6px;font:500 23px Roboto;margin-left:-6px}
+.ht th{font:700 20px Roboto;text-align:center;padding:0 0 6px}
+.ht td{padding:12px 18px;border-radius:10px}
+.ht td.n{width:140px;text-align:center;font:700 26px Roboto}
+.ht td.rl{background:#fff;width:390px}
+.ht td.gc{border-left:4px solid var(--charbon);border-radius:0;padding:0 0 0 18px;width:240px;background:transparent}
+.ht td.gc b{display:block;font:700 25px Roboto}.ht td.gc span{font:400 19px Roboto;color:var(--gris)}
+.h5{background:#809AEF}.h4{background:#A9BBF5}.h3{background:#C9D4F8}.h2{background:#E6EBFB}
+.grp{position:absolute;right:72px;width:230px;border-left:4px solid var(--charbon);padding:8px 0 8px 16px}
+.grp b{display:block;font:700 24px Roboto}.grp span{font:400 18px/1.35 Roboto;color:var(--gris)}
+.colhi{position:absolute;border:4px solid var(--charbon);border-radius:14px}
+/* takeaways */
+.tk{display:grid;gap:16px}
+.tk div{background:#fff;border-radius:16px;padding:28px 30px;display:flex;gap:22px;align-items:center;font:500 31px/1.3 Roboto}
+.next{position:absolute;left:72px;right:72px;bottom:96px;background:var(--charbon);color:var(--creme);border-radius:16px;padding:20px 26px;display:flex;justify-content:space-between;align-items:center;font:500 22px Roboto}
+.next b{font-size:26px}
+</style>
+</head>
+<body>
+
+<div class="ph">
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M780 -20 C 880 70, 800 140, 930 190 S 1130 180, 1240 260" fill="none" stroke="#BCCBF3" stroke-width="30" stroke-linecap="round"/>
+    <path d="M1080 50 Q1086 76 1110 82 Q1086 88 1080 114 Q1074 88 1050 82 Q1074 76 1080 50Z" fill="#F5EDE1"/>
+  </svg>
+  <div class="wrap">
+    <p class="k">Storyboard · Chapitre 5 · Mohed Abbas</p>
+    <h1>Vidéo 5.1 · Comparaison sur six critères</h1>
+    <p>Le déroulé complet de la vidéo, environ 10 minutes : chaque diapositive, les deux inserts en direct, ce qui apparaît à chaque clic et le texte lu. Cliquez sur une vignette pour l'afficher en grand, puis utilisez les flèches.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section>
+  <h2>Ancienne vidéo ou nouvelle ?</h2>
+  <div class="reuse">
+    <div class="card">
+      <p class="ans">On réenregistre. On reprend le contenu, pas les images.</p>
+      <ul>
+        <li><b>Les critères changent.</b> L'ancienne vidéo en traite trois sur six annoncés, avec « performances » au lieu d'immuabilité et de gestion des erreurs. On ne peut pas recoller des morceaux autour.</li>
+        <li><b>Le style change.</b> Noir et ambre, contre crème et pervenche partout ailleurs. Mélanger les deux se verrait à chaque coupe.</li>
+        <li><b>Le texte change.</b> Les passages improvisés (6:17 à 7:05) et les contradictions (« 6 ans », « sortira ») ne se corrigent pas au montage.</li>
+        <li><b>Ce qu'on garde :</b> le plan général, les cartes du typage et de l'écosystème, l'exemple du <code>push</code>, l'encadré sur la vitesse, et la conclusion, qui part en 5.2.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Et les autres vidéos existantes ?</h3>
+      <table class="vtable">
+        <tr><td>comparaison.mp4</td><td>Réenregistrée en 5.1 ; sa fin nourrit 5.2</td><td><span class="pill p-redo">Contenu repris</span></td></tr>
+        <tr><td>ELM/1.mp4</td><td>Refaite en 1.1, niveau trop débutant</td><td><span class="pill p-redo">Contenu repris</span></td></tr>
+        <tr><td>ELM/3.mp4</td><td>Refaite en 2.2 sur la Todo List ; l'explication de <code>Msg</code> passe en 2.1</td><td><span class="pill p-redo">Contenu repris</span></td></tr>
+        <tr><td>présentation.mp4</td><td>Refaite : 3 à 4 min, les 4 membres à l'écran</td><td><span class="pill p-redo">À refaire</span></td></tr>
+        <tr><td>fyc.mp4 · ELM/2.mp4 · 0909.mp4</td><td>Montage, doublon, prise ratée</td><td><span class="pill p-del">À supprimer</span></td></tr>
+      </table>
+      <p style="font-size:14px;color:var(--gris);margin:10px 0 0">Aucune séquence filmée existante n'est gardée telle quelle : elles n'ont ni le gabarit commun, ni un code lisible à l'écran.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Le déroulé en un coup d'œil</h2>
+  <p class="sub">Chaque bloc a la largeur de sa durée. Cliquez sur un bloc pour aller à la diapositive.</p>
+  <div class="tlbar" id="tlbar"></div>
+  <div class="tlticks"><span>0:00</span><span>2:00</span><span>4:00</span><span>6:00</span><span>8:00</span><span>10:00</span></div>
+  <div class="seqleg" id="seqleg"></div>
+</section>
+
+<section>
+  <h2>Diapositive par diapositive</h2>
+  <p class="sub">Les lignes encadrées de sombre sont les deux inserts en direct, filmés à l'écran et montés entre les diapositives : leurs vignettes sont des maquettes. Code et pas-à-pas : <code>scripts/5.1-demos/README.md</code>.</p>
+  <div id="rows"></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Script complet : <code>scripts/5.1-comparaison-six-criteres.md</code> · Gabarit : crème, pervenche, charbon, bleu ESGI, Roboto.</div></footer>
+
+<div id="ov" role="dialog" aria-label="Diapositive en grand">
+  <div id="ovs"></div>
+  <div id="ovbar"><button id="ovp">← Précédente</button><span id="ovn"></span><button id="ovx">Fermer</button><button id="ovnx">Suivante →</button></div>
+</div>
+
+<script>
+const VOICE = {"1": ["Vous avez vu Elm, ReScript et TypeScript un par un, et vous avez codé la même Todo List dans les trois. Il est temps de les mettre côte à côte.", "L'objectif n'est pas de désigner un gagnant. C'est de savoir lequel choisir selon le projet.", "[clic] On les compare sur six critères : le typage, l'immuabilité, la gestion des erreurs, l'apprentissage, l'écosystème et l'interopérabilité avec JavaScript et React.", "[clic] Chaque critère reçoit une note sur cinq. Ces notes sont une appréciation de notre équipe, pas une mesure. Ce qui compte, ce sont les arguments derrière."], "2": ["Premier critère, le typage : ce que le compilateur attrape avant l'exécution.", "[clic] Elm est le plus strict. La valeur null n'existe pas dans le langage. Une valeur qui peut manquer a le type Maybe, et le compilateur vous oblige à traiter le cas où elle manque.", "[clic] ReScript hérite du système de types d'OCaml. Pas de null non plus : l'absence passe par le type option. Et l'inférence est si poussée que vous n'écrivez presque aucune annotation.", "[clic] TypeScript part d'un autre principe. Il ajoute des types par-dessus JavaScript, et ce typage est volontairement incomplet."], "3": ["[diapositive 3] Regardez ce code. Le tableau est vide. On lit sa première case, et TypeScript la considère comme une Tache."], "A": ["[écran A] Vérifions. Voici le même code dans le Playground TypeScript, en mode strict : rien n'est souligné. [Run] Je l'exécute… TypeError : impossible de lire titre sur undefined. Ça compile, et ça plante."], "3b": ["[retour diapositive 3] [clic] En Elm, la même opération renvoie un Maybe. En ReScript, une option. Le cas du tableau vide est traité, ou le code ne compile pas.", "[clic] D'où les notes. Cinq pour Elm et ReScript, où la sécurité est imposée par le compilateur. Quatre pour TypeScript. En mode strict, il attrape l'essentiel, mais sa sécurité dépend aussi de la configuration et de la discipline de l'équipe. Un seul any, et le contrôle disparaît."], "4": ["Deuxième critère, l'immuabilité : peut-on modifier une donnée après l'avoir créée ?", "[clic] En Elm, non. Il n'existe aucune syntaxe pour modifier une valeur. Pour marquer une tâche comme faite, on construit une nouvelle tâche, et l'ancienne reste intacte.", "[clic] En ReScript, les données sont immuables par défaut, et on écrit la même fonction. Mais le langage garde des portes ouvertes. Les tableaux sont ceux de JavaScript, donc modifiables, et un champ peut être déclaré mutable.", "[clic] En TypeScript, rien n'empêche un push, même sur une constante. Le mot-clé const interdit de réaffecter la variable, pas de modifier son contenu. Le mot-clé readonly aide, mais seulement à la compilation. Ici, l'immuabilité est une discipline, pas une règle."], "5": ["[diapositive 5] Une précision, car la confusion est fréquente. L'immuabilité ne rend pas Elm plus rapide. Elle le rend plus fiable : aucune fonction ne peut modifier vos données dans votre dos.", "[clic] Notes : cinq, quatre, deux."], "6": ["Troisième critère, la gestion des erreurs. Deux questions : comment le langage représente-t-il un échec, et que se passe-t-il quand on oublie un cas ?", "[clic] Prenons une saisie à convertir en nombre. En Elm, String.toInt renvoie un Maybe : réussite ou échec, et vous devez traiter les deux.", "[clic] En ReScript, Int.fromString renvoie une option. Même principe.", "[clic] En TypeScript, parseInt renvoie toujours un number. Si la saisie est invalide, vous obtenez NaN, sans aucun avertissement. Et pour les vraies erreurs, TypeScript s'appuie sur les exceptions de JavaScript, que le type d'une fonction n'annonce jamais."], "7": ["[diapositive 7] Deuxième question : le cas oublié. On ajoute un statut Archivée, mais on oublie de le traiter dans l'affichage. Que dit le compilateur ?"], "B": ["[écran B] Elm d'abord. J'ajoute Archivée au type, et je compile. [elm make] Refusé. Elm nomme le cas manquant et explique comment corriger.", "[ReScript] Même ajout en ReScript. [npx rescript] Ça compile, mais avec l'avertissement 8, et le même exemple : Archivée.", "[TypeScript] En TypeScript, j'ajoute archivée à l'union. [npx tsc] Aucun message. À l'exécution, l'écran afficherait undefined. [strict: true] J'active le mode strict et je relance. [npx tsc] Cette fois, l'erreur TS2366 apparaît, parce que la fonction déclare son type de retour."], "7b": ["[retour diapositive 7] [clic] En résumé : Elm bloque. [clic] ReScript prévient. [clic] TypeScript dépend de sa configuration.", "[clic] Cinq pour Elm. Quatre pour ReScript : il a option et result, mais garde les exceptions, et son avertissement ne bloque pas par défaut. Trois pour TypeScript."], "8": ["Quatrième critère, l'apprentissage : le coût d'entrée pour un développeur JavaScript.", "[clic] Elm est un petit langage, avec des messages d'erreur parmi les plus clairs qui existent. Mais tout est nouveau : la syntaxe, l'architecture Model, Update, View, les décodeurs JSON, les ports. Il n'y a aucune échappatoire vers le JavaScript habituel. Les premières semaines sont lentes.", "[clic] ReScript a une syntaxe proche de JavaScript, ce qui rassure. La difficulté est ailleurs. Les variants, l'inférence et le pattern matching viennent d'OCaml, et il faut écrire des bindings pour chaque bibliothèque JavaScript. Les ressources pour apprendre sont aussi moins nombreuses.", "[clic] TypeScript se prend en main le premier jour : un fichier JavaScript est déjà presque du TypeScript. La profondeur vient plus tard, avec les génériques et les unions discriminées. Et le style fonctionnel s'apprend à part, car le compilateur ne vous y pousse pas.", "[clic] Notes : deux, trois, quatre. C'est le premier critère où l'ordre s'inverse."], "9": ["Cinquième critère, l'écosystème : bibliothèques, outils, communauté, recrutement. En entreprise, c'est souvent lui qui décide.", "[clic] Elm a un catalogue de paquets réduit, mais cohérent, et une documentation excellente. Ses outils sont solides : elm-format pour la mise en forme, elm-test pour les tests, elm-review pour l'analyse du code. Le problème apparaît quand une bibliothèque manque : il faut alors passer par JavaScript. Nous reviendrons sur la gouvernance du langage dans la vidéo suivante.", "[clic] ReScript peut utiliser tout npm, à condition d'écrire les bindings. Ceux de React sont officiels et bien maintenus. Sa communauté est plus petite, mais active.", "[clic] TypeScript n'a pas de concurrent sur ce terrain. Presque tous les paquets npm ont des types, fournis par leurs auteurs ou par la communauté. Angular, React, Vue et Node le prennent en charge. Les éditeurs le comprennent nativement. Et c'est le profil le plus simple à recruter.", "[clic] Notes : deux, quatre, cinq. Retenez une chose : un écosystème ne se rattrape pas par la qualité du langage. Il se construit avec le temps et le nombre d'utilisateurs."], "10": ["Sixième critère, l'interopérabilité : intégrer le langage dans un projet JavaScript ou React existant.", "[clic] Elm vit dans son propre monde. Pour parler à JavaScript, il passe par des ports : des messages envoyés et reçus, jamais un appel direct. On peut monter une application Elm dans une page React, mais on maintient alors deux mondes séparés.", "[clic] ReScript est conçu pour ça. Une déclaration suffit pour appeler une fonction JavaScript existante. Le code compilé est un module JavaScript lisible, qu'on importe depuis n'importe quel fichier. Un composant React écrit en ReScript s'utilise comme les autres.", "[clic] TypeScript, lui, reste du JavaScript avec des types. On migre un projet fichier par fichier, et les deux langages cohabitent dans le même dossier.", "[clic] Notes : deux, cinq, cinq. Pour une équipe déjà sur React, c'est le critère qui rend ReScript intéressant : plus de garanties, sans tout réécrire."], "11": ["Voici les six notes réunies.", "[clic] Lisez ce tableau par tendance plutôt que ligne par ligne. Sur les trois premiers critères, ceux des garanties, Elm est en tête.", "[clic] Sur les trois derniers, ceux de l'adoption, TypeScript passe devant.", "[clic] ReScript n'est jamais dernier. C'est le compromis : presque les garanties d'Elm, presque l'intégration de TypeScript."], "12": ["[diapositive 12] Aucun langage ne gagne partout. Le bon choix dépend donc de ce que le projet valorise. [clic] C'est le sujet de la prochaine vidéo : trois profils de projet, et le langage qui convient à chacun."]};
+const LOGO = "assets/esgi-logo.png";
+const chips = (e,r,t) => `<div class="score"><span class="l">Notes</span><span class="lc elm">Elm<b>${e}</b></span><span class="lc res">ReScript<b>${r}</b></span><span class="lc ts">TypeScript<b>${t}</b></span></div>`;
+const prog = n => `<div class="prog">${[1,2,3,4,5,6].map(i=>`<i class="${i<n?'d':i===n?'a':''}"></i>`).join("")}</div>`;
+const foot = `<div class="foot"><img src="${LOGO}" alt="">5.1 · Comparaison sur six critères</div>`;
+const head = (k,h,n) => `<div class="kick">${k}</div>${n?prog(n):""}<h1>${h}</h1>`;
+const CRIT = ["Typage","Immuabilité","Gestion des erreurs","Apprentissage","Écosystème","Interopérabilité JS / React"];
+const kc = n => `Critère ${n} · ${CRIT[n-1]}`;
+const s3 = full => `<div class="sl">${head(kc(1),"Ça compile, et ça plante",1)}
+  <div class="code big-code"><span class="tag lc ts">TypeScript · mode strict</span><span class="k">const</span> taches: <span class="t">Tache</span>[] = [];
+<span class="k">const</span> premiere = taches[<span class="s">0</span>];     <span class="c">// type : Tache</span>
+premiere.titre.toUpperCase();   <span class="x">// compile… puis plante</span></div>
+  ${full?`<div class="cards" style="grid-template-columns:1fr 1fr;margin-top:40px">
+   <div class="code sm"><span class="tag lc elm">Elm</span>List.head taches   <span class="c">-- Maybe Tache</span></div>
+   <div class="code sm"><span class="tag lc res">ReScript</span>taches->Array.get(<span class="s">0</span>)  <span class="c">// option&lt;tache&gt;</span></div>
+  </div>${chips(5,5,4)}`:""}${foot}</div>`;
+const s7 = full => `<div class="sl">${head(kc(3),"Le statut « Archivée » oublié",3)}
+  <div class="scen"><div><b>1</b><span>On ajoute <code>Archivee</code> au type <code>Statut</code></span></div><div><b>2</b><span>On oublie de le traiter dans <code>libelle</code></span></div></div>
+  ${full?`  <div class="r3 v"><span class="lc elm">Elm</span><div class="term"><span class="bad">Missing possibilities include:</span> Archivee</div><div class="verdict">Bloque<small>Refuse de compiler</small></div></div>
+  <div class="r3 v"><span class="lc res">ReScript</span><div class="term"><span class="warn">Warning number 8</span> · for example: | Archivee</div><div class="verdict">Prévient<small>Compile quand même</small></div></div>
+  <div class="r3 v"><span class="lc ts">TypeScript</span><div class="term"><span class="bad">TS2366</span> · en mode strict seulement</div><div class="verdict">Dépend de la configuration<small>Sinon : « undefined » à l'écran</small></div></div>
+  ${chips(5,4,3)}`:`<div class="ask">Que dit le compilateur&nbsp;?<span>La même modification, dans les trois langages, en direct.</span></div>`}${foot}</div>`;
+
+const SLIDES = [
+{id:0, seq:0, d:5, title:"Carton de titre",
+ clicks:["Carton fixe, 5 secondes, sans voix"],
+ html:`<div class="sl tt">
+  <svg viewBox="0 0 1280 720" aria-hidden="true">
+   <path d="M760 -40 C 900 120, 760 260, 960 360 S 1240 380, 1340 560" fill="none" stroke="#BCCBF3" stroke-width="56" stroke-linecap="round"/>
+   <path d="M1040 -60 C 1120 80, 1080 170, 1220 210 S 1340 180, 1380 100" fill="none" stroke="#BCCBF3" stroke-width="40" stroke-linecap="round"/>
+   <path d="M1010 430 Q1020 472 1062 482 Q1020 492 1010 534 Q1000 492 958 482 Q1000 472 1010 430Z" fill="#F5EDE1"/>
+   <path d="M1150 560 Q1155 580 1175 585 Q1155 590 1150 610 Q1145 590 1125 585 Q1145 580 1150 560Z" fill="#F5EDE1"/>
+  </svg>
+  <div class="lg"><img src="${LOGO}" alt="ESGI"></div>
+  <div class="in"><span class="chap">Chapitre 5 · Comparaison</span><div class="no">5.1</div><h1>Comparaison sur six critères</h1><div class="who">Mohed Abbas · ESGI Paris</div></div>
+  <div class="langs"><span class="lc elm">Elm</span><span class="lc res">ReScript</span><span class="lc ts">TypeScript</span></div>
+ </div>`},
+{id:1, seq:1, d:40, title:"Six critères, une note sur 5",
+ clicks:["Titre seul pendant la première phrase","Les six cartes apparaissent une à une pendant l'énumération","La mention « notes d'équipe, pas une mesure »"],
+ html:`<div class="sl">${head("5.1 · Méthode","Six critères, une note sur 5")}
+  <div class="crit">${[["Typage","Que détecte le compilateur&nbsp;?"],["Immuabilité","Peut-on modifier une donnée&nbsp;?"],["Gestion des erreurs","Comment un échec est-il représenté&nbsp;?"],["Apprentissage","Quel coût d'entrée&nbsp;?"],["Écosystème","Bibliothèques, outils, recrutement"],["Interopérabilité","S'intégrer à JavaScript et React"]].map((c,i)=>`<div><b>${i+1}</b><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join("")}</div>
+  <div class="state">Notes d'équipe, pas une mesure : ce sont les arguments qui comptent.</div>${foot}</div>`},
+{id:2, seq:2, d:40, title:"Trois approches du typage",
+ clicks:["Carte Elm","Carte ReScript","Carte TypeScript"],
+ html:`<div class="sl">${head(kc(1),"Trois approches du typage",1)}
+  <div class="cards c3">
+   <div class="scard"><span class="lc elm">Elm</span><h4>Le plus strict</h4><p>Pas de null. Une valeur absente s'écrit <code>Maybe</code>, et le compilateur oblige à traiter le cas.</p></div>
+   <div class="scard"><span class="lc res">ReScript</span><h4>Strict, hérité d'OCaml</h4><p>Pas de null : <code>option</code>. Inférence presque totale, très peu d'annotations.</p></div>
+   <div class="scard"><span class="lc ts">TypeScript</span><h4>Graduel</h4><p>Des types par-dessus JavaScript, volontairement incomplets. <code>any</code> coupe le contrôle.</p></div>
+  </div>${foot}</div>`},
+{id:3, seq:2, d:12, title:"Ça compile, et ça plante",
+ clicks:["Le code TypeScript, seul à l'écran","Coupe vers l'écran réel (insert A)"],
+ html:s3(false)},
+{id:"A", seq:2, live:true, d:20, title:"Insert A · Playground TypeScript",
+ clicks:["Le même code dans le Playground, mode strict : rien n'est souligné","Survol de premiere : const premiere: Tache","Clic sur Run : l'erreur s'affiche dans Logs","2 secondes sur l'erreur, puis retour à la diapositive 3"],
+ html:`<div class="sl scr"><div class="livetag"><i></i>Insert A · écran réel</div><div class="livenote">Maquette · résultat réel, testé le 17/12</div>
+  <div class="win"><div class="wbar"><i></i><i></i><i></i><span>TypeScript Playground · strict</span><em>▶ Run</em></div>
+  <div class="pg"><div class="ed"><u>1</u><span class="k">type</span> <span class="t">Tache</span> = { titre: <span class="t">string</span>; faite: <span class="t">boolean</span> };
+<u>2</u>
+<u>3</u><span class="k">const</span> taches: <span class="t">Tache</span>[] = [];
+<u>4</u><span class="k">const</span> premiere = taches[<span class="n">0</span>];
+<u>5</u>console.log(premiere.titre.toUpperCase());<div class="tip"><span class="k">const</span> premiere: <span class="t">Tache</span></div></div>
+  <div class="logs"><div class="lt"><span>.JS</span><span>.D.TS</span><span>Errors (0)</span><b>Logs</b></div><div class="err">[ERR]: "Executed JavaScript Failed:"</div><div class="err" style="border-top:1px dashed #444">[ERR]: Cannot read properties of undefined (reading 'titre')</div></div></div></div></div>`},
+{id:"3b", seq:2, d:35, title:"Ça compile, et ça plante · suite",
+ clicks:["Retour à la diapositive 3","Les équivalents Elm et ReScript","Les notes : 5 · 5 · 4"],
+ html:s3(true)},
+{id:4, seq:3, d:55, title:"Marquer une tâche comme faite",
+ clicks:["Elm : une nouvelle tâche","ReScript : même fonction, mais le push compile","TypeScript : le push compile, même avec const"],
+ html:`<div class="sl">${head(kc(2),"Marquer une tâche comme faite",2)}
+  <div class="cards c3 tallc" style="gap:18px;margin-top:10px">
+   <div class="code sm"><span class="tag lc elm">Elm</span>basculer : <span class="t">Tache</span> -> <span class="t">Tache</span>
+basculer t =
+  { t | statut = <span class="t">Faite</span> }
+
+<span class="c">-- aucune syntaxe
+-- pour modifier</span></div>
+   <div class="code sm"><span class="tag lc res">ReScript</span><span class="k">let</span> basculer = t =>
+  {...t, statut: <span class="t">Faite</span>}
+
+taches->Array.push(t)
+<span class="x">// compile :
+// tableau JavaScript</span></div>
+   <div class="code sm"><span class="tag lc ts">TypeScript</span><span class="k">const</span> basculer = (t: <span class="t">Tache</span>) =>
+  ({ ...t, statut: <span class="s">"faite"</span> });
+
+taches.push(t);
+<span class="x">// compile, même
+// avec const</span></div>
+  </div>${foot}</div>`},
+{id:5, seq:3, d:20, title:"Fiabilité, pas vitesse",
+ clicks:["L'encadré (repris de l'ancienne présentation)","Les notes : 5 · 4 · 2"],
+ html:`<div class="sl">${head(kc(2),"Une confusion fréquente",2)}
+  <div class="big" style="margin-top:0"><p>L'immuabilité apporte la fiabilité, pas la vitesse.</p><span>Aucune fonction ne peut modifier vos données dans votre dos. La vitesse, elle, vient du code généré.</span></div>
+  ${chips(5,4,2)}${foot}</div>`},
+{id:6, seq:4, d:40, title:"Convertir une saisie en nombre",
+ clicks:["Ligne Elm","Ligne ReScript","Ligne TypeScript, avec NaN"],
+ html:`<div class="sl">${head(kc(3),"Convertir une saisie en nombre",3)}
+  <div class="r3"><span class="lc elm">Elm</span><div class="code">String.toInt saisie</div><div class="verdict"><code>Maybe Int</code><small>Échec explicite, à traiter</small></div></div>
+  <div class="r3"><span class="lc res">ReScript</span><div class="code">Int.fromString(saisie)</div><div class="verdict"><code>option&lt;int&gt;</code><small>Échec explicite, à traiter</small></div></div>
+  <div class="r3"><span class="lc ts">TypeScript</span><div class="code">parseInt(saisie)</div><div class="verdict"><code>number</code><small>NaN si invalide, sans avertissement</small></div></div>
+  <div class="state" style="bottom:90px">Et les exceptions de JavaScript n'apparaissent jamais dans le type d'une fonction.</div>${foot}</div>`},
+{id:7, seq:4, d:12, title:"Le statut « Archivée » oublié",
+ clicks:["La situation en deux lignes","La question « Que dit le compilateur ? »","Coupe vers l'écran réel (insert B)"],
+ html:s7(false)},
+{id:"B", seq:4, live:true, d:45, title:"Insert B · Les trois compilateurs",
+ clicks:["Elm : décommenter | Archivee, lancer elm make → MISSING PATTERNS","ReScript : décommenter | Archivee, lancer npx rescript → compile, Warning number 8","TypeScript : ajouter | \"archivee\", lancer npx tsc → rien","Passer \"strict\" à true dans tsconfig.json, relancer npx tsc → TS2366","Trois prises courtes, montées bout à bout"],
+ html:`<div class="sl scr"><div class="livetag"><i></i>Insert B · écran réel · trois prises</div><div class="livenote">Maquette · messages réels, testés le 17/12</div>
+  <div class="tri">
+   <div class="win"><div class="wbar"><span class="lc elm">Elm</span>Statut.elm</div><div class="ed"><span class="k">type</span> <span class="t">Statut</span>
+    = <span class="t">Active</span>
+    | <span class="t">Faite</span>
+<span class="add">    | <span class="t">Archivee</span></span></div>
+    <div class="trm"><span class="p">$ npx elm make src/Statut.elm</span>
+<span class="r">-- MISSING PATTERNS ----------</span>
+This \`case\` does not have branches for all possibilities:
+<span class="g">…</span>
+Missing possibilities include:
+    <span class="y">Archivee</span></div></div>
+   <div class="win"><div class="wbar"><span class="lc res">ReScript</span>Statut.res</div><div class="ed"><span class="k">type</span> statut =
+  | <span class="t">Active</span>
+  | <span class="t">Faite</span>
+<span class="add">  | <span class="t">Archivee</span></span></div>
+    <div class="trm"><span class="p">$ npx rescript</span>
+<span class="y">Warning number 8</span>
+<span class="g">src/Statut.res:7:3-10:3</span>
+You forgot to handle a possible case here, for example:
+  <span class="y">| Archivee</span></div></div>
+   <div class="win"><div class="wbar"><span class="lc ts">TypeScript</span>statut.ts</div><div class="ed"><span class="k">type</span> <span class="t">Statut</span> =
+  | <span class="s">"active"</span>
+  | <span class="s">"faite"</span>
+<span class="add">  | <span class="s">"archivee"</span>;</span></div>
+    <div class="trm"><span class="p">$ npx tsc</span>
+<span class="g">(aucun message)</span>
+<hr><span class="g">tsconfig.json →</span> "strict": <span class="y">true</span>
+<span class="p">$ npx tsc</span>
+<span class="r">error TS2366:</span> Function lacks ending return statement and return type does not include 'undefined'.</div></div>
+  </div></div>`},
+{id:"7b", seq:4, d:20, title:"Le statut « Archivée » oublié · suite",
+ clicks:["Retour à la diapositive 7 : la question disparaît","Ligne Elm : bloque","Ligne ReScript : prévient","Ligne TypeScript : dépend de la configuration","Les notes : 5 · 4 · 3"],
+ html:s7(true)},
+{id:8, seq:5, d:70, title:"Le coût d'entrée",
+ clicks:["Colonne Elm","Colonne ReScript","Colonne TypeScript","Les notes : 2 · 3 · 4"],
+ html:`<div class="sl">${head(kc(4),"Le coût d'entrée pour un développeur JavaScript",4)}
+  <div class="cards c3 eh">
+   <div class="scard"><span class="lc elm">Elm</span><h5>Facile</h5><ul class="plus"><li>Petit langage</li><li>Messages d'erreur très clairs</li></ul><h5>Difficile</h5><ul class="minus"><li>Tout est nouveau</li><li>Décodeurs JSON, ports</li><li>Aucune échappatoire</li></ul></div>
+   <div class="scard"><span class="lc res">ReScript</span><h5>Facile</h5><ul class="plus"><li>Syntaxe proche de JavaScript</li></ul><h5>Difficile</h5><ul class="minus"><li>Concepts d'OCaml</li><li>Bindings à écrire</li><li>Moins de ressources</li></ul></div>
+   <div class="scard"><span class="lc ts">TypeScript</span><h5>Facile</h5><ul class="plus"><li>Opérationnel le premier jour</li></ul><h5>Difficile</h5><ul class="minus"><li>Génériques avancés</li><li>Style fonctionnel non imposé</li></ul></div>
+  </div>${chips(2,3,4)}${foot}</div>`},
+{id:9, seq:6, d:80, title:"Trois situations très différentes",
+ clicks:["Carte Elm","Carte ReScript","Carte TypeScript","Les notes : 2 · 4 · 5, et la phrase du bas"],
+ html:`<div class="sl">${head(kc(5),"Trois situations très différentes",5)}
+  <div class="cards c3 eh">
+   <div class="scard"><span class="lc elm">Elm</span><ul style="margin-top:14px"><li>Catalogue réduit, cohérent</li><li>Documentation excellente</li><li>elm-format, elm-test, elm-review</li><li>Sinon : passer par JavaScript</li></ul></div>
+   <div class="scard"><span class="lc res">ReScript</span><ul style="margin-top:14px"><li>Tout npm, via des bindings</li><li>Bindings React officiels</li><li>Communauté plus petite</li><li>Mais active</li></ul></div>
+   <div class="scard"><span class="lc ts">TypeScript</span><ul style="margin-top:14px"><li>Types pour presque tout npm</li><li>Angular, React, Vue, Node</li><li>Support natif des éditeurs</li><li>Le plus simple à recruter</li></ul></div>
+  </div>
+  <div class="state" style="bottom:92px;color:var(--charbon);font-weight:500">Un écosystème ne se rattrape pas par la qualité du langage.</div>${chips(2,4,5)}${foot}</div>`},
+{id:10, seq:7, d:70, title:"Parler à JavaScript",
+ clicks:["Elm : un port","ReScript : une déclaration external","TypeScript : allowJs","Les notes : 2 · 5 · 5"],
+ html:`<div class="sl">${head(kc(6),"Parler à JavaScript",6)}
+  <div class="code sm" style="margin-bottom:36px;font-size:21px"><span class="tag lc elm">Elm</span><span class="k">port</span> sauvegarder : <span class="t">String</span> -> <span class="t">Cmd</span> msg   <span class="c">-- un message, jamais un appel direct</span></div>
+  <div class="code sm" style="margin-bottom:36px;font-size:21px"><span class="tag lc res">ReScript</span>@module(<span class="s">"date-fns"</span>)
+<span class="k">external</span> format: (<span class="t">Date.t</span>, <span class="t">string</span>) => <span class="t">string</span> = <span class="s">"format"</span></div>
+  <div class="code sm" style="font-size:21px"><span class="tag lc ts">TypeScript</span><span class="c">// tsconfig.json : "allowJs": true</span>
+<span class="c">// .js et .ts cohabitent : migration fichier par fichier</span></div>
+  ${chips(2,5,5)}${foot}</div>`},
+{id:11, seq:8, d:30, title:"Les six notes réunies",
+ clicks:["Le tableau","Encadré « Garanties » sur les trois premières lignes","Encadré « Adoption » sur les trois dernières","La colonne ReScript s'encadre"],
+ html:`<div class="sl">${head("5.1 · Synthèse","Les six notes réunies")}
+  <table class="ht"><tr><th></th><th><span class="lc elm">Elm</span></th><th><span class="lc res">ReScript</span></th><th><span class="lc ts">TypeScript</span></th></tr>
+  ${[["Typage",5,5,4],["Immuabilité",5,4,2],["Gestion des erreurs",5,4,3],["Apprentissage",2,3,4],["Écosystème",2,4,5],["Interopérabilité JS / React",2,5,5]].map((r,i)=>`<tr><td class="rl">${r[0]}</td>${r.slice(1).map(v=>`<td class="n h${v}">${v}</td>`).join("")}${i===0?'<td class="gc" rowspan="3"><b>Garanties</b><span>Elm en tête</span></td>':i===3?'<td class="gc" rowspan="3"><b>Adoption</b><span>TypeScript devant</span></td>':""}</tr>`).join("")}
+  </table>
+  ${foot}</div>`},
+{id:12, seq:8, d:20, title:"À retenir",
+ clicks:["Les trois idées","Le bandeau de la vidéo suivante"],
+ html:`<div class="sl">${head("5.1 · À retenir","Aucun langage ne gagne partout")}
+  <div class="tk">
+   <div><span class="lc elm">Elm</span>mène sur les garanties.</div>
+   <div><span class="lc ts">TypeScript</span>mène sur l'adoption.</div>
+   <div><span class="lc res">ReScript</span>n'est jamais dernier : c'est le compromis.</div>
+  </div>
+  <div class="next"><span>Vidéo suivante</span><b>5.2 · Quel langage pour quel projet ?</b></div>${foot}</div>`}
+];
+const SEQ = [["Titre","#FFFFFF"],["Introduction","#E6EBFB"],["Typage","#C9D4F8"],["Immuabilité","#A9DCC4"],["Gestion des erreurs","#F6B8A6"],["Apprentissage","#F3D27E"],["Écosystème","#BCCBF3"],["Interopérabilité","#D9EDE3"],["Synthèse","#E3D9CA"]];
+
+// start times from durations
+const mmss = x => `${Math.floor(x/60)}:${String(x%60).padStart(2,"0")}`;
+let acc = 0; SLIDES.forEach(s=>{ s.start = acc; s.t = mmss(acc); acc += s.d; });
+const TOTAL = acc;
+// timeline
+document.getElementById("tlbar").innerHTML = SLIDES.map(s=>`<a href="#s${s.id}" class="${s.live?"lv":""}" style="flex:0 0 ${s.d/TOTAL*100}%;background:${s.live?"var(--charbon)":SEQ[s.seq][1]}" title="${s.t} · ${s.title}">${s.live?"▶ "+s.id:String(s.id||"").replace("b","")}</a>`).join("");
+document.querySelector(".tlticks").innerHTML = [0,120,240,360,480].map(x=>`<span style="left:${x/TOTAL*100}%">${mmss(x)}</span>`).join("") + `<span style="left:100%;transform:translateX(-100%)">${mmss(TOTAL)}</span>`;
+document.getElementById("seqleg").innerHTML = SEQ.slice(1).map((q,i)=>`<span><i style="background:${q[1]}"></i>${i+1} · ${q[0]}</span>`).join("") + `<span><i style="background:var(--charbon)"></i>Insert en direct (écran réel)</span>`;
+
+// rows
+const badge = (m, x) => x==="clic" ? '<span class="clk">clic</span>'
+  : /^diapositive/.test(x) ? '<span class="clk">diapo</span>'
+  : /^retour/.test(x) ? '<span class="clk scr">retour aux diapos</span>'
+  : /^écran/.test(x) ? `<span class="clk scr">▶ ${x}</span>`
+  : `<span class="clk act">${x}</span>`;
+const fmtVoice = id => (VOICE[id]||[]).map(p=>`<p>${p.replace(/\[([^\]]+)\]/g, badge)}</p>`).join("") || '<p><i>Pas de voix.</i></p>';
+const end = s => mmss(s.start + s.d);
+const lab = s => s.live ? '<span class="livep">▶ INSERT EN DIRECT</span>' : `<span style="color:var(--gris);font-size:14px">${s.id===0?"Diapositive titre":/b$/.test(s.id)?`Diapositive ${parseInt(s.id)} · après l'insert`:`Diapositive ${s.id}`}</span>`;
+document.getElementById("rows").innerHTML = SLIDES.map((s,i)=>`
+ <div class="row${s.live?" live":""}" id="s${s.id}">
+  <div class="thumb" data-i="${i}">${s.html}</div>
+  <div>
+   <div class="meta"><span class="tc">${s.t} – ${end(s)}</span><span class="seqn" style="background:${SEQ[s.seq][1]}">${s.seq?`Séquence ${s.seq} · ${SEQ[s.seq][0]}`:"Ouverture"}</span>${lab(s)}</div>
+   <h3>${s.title}</h3>
+   <div class="lab">À l'écran</div>
+   <ul class="clicks">${s.clicks.map((c,i)=>`<li data-n="${i+1}">${c}</li>`).join("")}</ul>
+   <div class="lab">Voix</div>
+   <div class="voice">${fmtVoice(s.id)}</div>
+  </div>
+ </div>`).join("");
+
+// overlay
+const ov=document.getElementById("ov"), ovs=document.getElementById("ovs"); let cur=0;
+function show(i){ cur=(i+SLIDES.length)%SLIDES.length; const k=Math.min((innerWidth-60)/1280,(innerHeight-110)/720); ovs.style.width=1280*k+"px"; ovs.style.height=720*k+"px"; ovs.innerHTML=SLIDES[cur].html; ovs.firstElementChild.style.transform=`scale(${k})`; document.getElementById("ovn").textContent=`${cur+1} / ${SLIDES.length} · ${SLIDES[cur].title}`; ov.classList.add("on"); }
+document.querySelectorAll(".thumb").forEach(t=>t.onclick=()=>show(+t.dataset.i));
+document.getElementById("ovx").onclick=()=>ov.classList.remove("on");
+document.getElementById("ovp").onclick=()=>show(cur-1);
+document.getElementById("ovnx").onclick=()=>show(cur+1);
+addEventListener("keydown",e=>{ if(!ov.classList.contains("on")) return; if(e.key==="Escape") ov.classList.remove("on"); if(e.key==="ArrowRight") show(cur+1); if(e.key==="ArrowLeft") show(cur-1); });
+addEventListener("resize",()=>{ if(ov.classList.contains("on")) show(cur); });
+</script>
+</body>
+</html>

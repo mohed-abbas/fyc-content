@@ -1,0 +1,171 @@
+<!-- Chapitre 1 · Les bases fonctionnelles : à coller dans l'éditeur Moodle, vue « code source » (bouton </>). -->
+<div style="background:#809AEF;border-radius:14px;padding:22px 26px;margin-bottom:18px;color:#292521">
+<p style="margin:0 0 6px;font-weight:bold;letter-spacing:.08em;font-size:0.85em">CHAPITRE 1</p>
+<p style="margin:0 0 8px;font-size:1.7em;font-weight:bold;line-height:1.2">Les bases fonctionnelles</p>
+<p style="margin:0">Ce chapitre pose les notions que les chapitres Elm, ReScript et TypeScript utilisent ensuite sans les réexpliquer : fonctions pures, immuabilité, effets de bord, fonctions d'ordre supérieur, types somme et pattern matching. Les exemples sont en JavaScript, que vous connaissez déjà ; la dernière partie montre la même idée dans les trois langages du cours.</p>
+</div>
+
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>À la fin de ce chapitre, vous savez :</b>
+<ul style="margin:6px 0 6px">
+<li>reconnaître une fonction pure et expliquer pourquoi elle est simple à tester ;</li>
+<li>mettre à jour une donnée sans la modifier ;</li>
+<li>placer les effets de bord à la périphérie d'une application ;</li>
+<li>modéliser un état avec un type somme, et dire ce qu'est l'exhaustivité.</li>
+</ul>
+<b>Durée :</b> environ 1 heure, dont 20 minutes de vidéo. <b>Prérequis :</b> JavaScript (fonctions fléchées, tableaux, objets).</div>
+
+<h3 style="color:#017AA4;margin-top:32px">1 · Pourquoi la programmation fonctionnelle sur le Web</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49653">Vidéo 1.1 · Pourquoi la programmation fonctionnelle sur le Web</a></b> <span style="color:#6B645B">(vidéo à venir · environ 5 min 35)</span><br><span style="color:#6B645B;font-size:0.9em">La partie 1 de cette fiche couvre le même contenu.</span></div>
+<p>Trois bugs reviennent sans cesse dans les applications JavaScript. Le langage les accepte tous : on les découvre à l'exécution, parfois chez l'utilisateur.</p>
+<p><b>La valeur absente.</b> Si la liste est vide, <code>taches[0]</code> vaut <code>undefined</code>, et l'application s'arrête.</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>const taches = await chargerTaches();   // [] si la liste est vide
+afficher(taches[0].titre);
+// TypeError: Cannot read properties of undefined</code></pre></div>
+<p><b>La donnée modifiée ailleurs.</b> <code>sort</code> ne crée pas de copie : il trie le tableau qu'on lui passe. La liste affichée ailleurs change d'ordre sans que personne ne l'ait demandé.</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>function troisPremieres(taches) {
+  // sort trie aussi le tableau d'origine
+  return taches.sort(parEcheance).slice(0, 3);
+}</code></pre></div>
+<p><b>Le cas oublié.</b> On ajoute un statut « archivée » ; la fonction n'a pas de branche pour lui et renvoie <code>undefined</code>, sans erreur ni avertissement.</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>function libelle(statut) {
+  switch (statut) {
+    case "active": return "À faire";
+    case "faite":  return "Terminée";
+  }
+}
+libelle("archivee");   // undefined</code></pre></div>
+<p>La programmation fonctionnelle typée répond à chacun de ces bugs par une règle, toutes construites sur les fonctions pures :</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Bug</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Règle</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Dans ce chapitre</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Lire une propriété d'une valeur absente</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">L'absence est un type : <code>Maybe</code>, <code>option</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Partie 6</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Une donnée modifiée par une autre fonction</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Immuabilité : on crée une nouvelle valeur</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Partie 3</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Un cas oublié dans un <code>switch</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Types somme : le compilateur vérifie que chaque cas est traité</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">Partie 6</td></tr></table>
+<p>L'idée commune : <b>déplacer les erreurs de l'exécution vers la compilation</b>. Ce n'est pas une garantie absolue (un programme qui compile peut encore calculer un mauvais total), mais toute une famille d'erreurs disparaît avant même qu'on lance l'application.</p>
+<p>Les trois langages du cours appliquent ces idées à des degrés différents. <span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span> est purement fonctionnel et conçu uniquement pour les interfaces web : pas de <code>null</code>, pas de mutation, une seule architecture. <span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span> reprend le système de types d'OCaml avec une syntaxe proche de JavaScript, et produit du JavaScript lisible qui s'utilise avec React. <span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span> ajoute des types à JavaScript : le typage est graduel et le style fonctionnel y est un choix, pas une obligation. Plus on va vers Elm, plus le compilateur protège ; plus on va vers TypeScript, plus l'intégration à un projet existant est simple. Le chapitre 5 les compare sur six critères.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">2 · Les fonctions pures</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49652">Vidéo 1.2 · Fonctions pures, immuabilité, effets de bord</a></b> <span style="color:#6B645B">(vidéo à venir · environ 7 min 30)</span><br><span style="color:#6B645B;font-size:0.9em">Les parties 2 à 5 de cette fiche couvrent le même contenu.</span></div>
+<p>Une fonction est <b>pure</b> si elle respecte deux règles :</p>
+<ol><li>pour les mêmes entrées, elle renvoie toujours le même résultat ;</li><li>elle ne modifie rien en dehors d'elle-même.</li></ol>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>const restantes = (taches) =&gt;
+  taches.filter((t) =&gt; !t.faite).length;
+
+restantes([{ titre: "Courses", faite: false }]);   // 1, à chaque fois</code></pre></div>
+<p>Cette propriété s'appelle la <b>transparence référentielle</b> : partout où le programme appelle <code>restantes</code> avec cette liste, on peut remplacer l'appel par son résultat, ici <code>1</code>, sans rien changer au comportement.</p>
+<p>Une fonction pure se teste sans rien préparer : une entrée, une sortie attendue. Elle se lit aussi sans connaître le reste du programme, puisque tout ce qu'elle utilise est dans ses paramètres. Voici trois façons, très courantes, d'être impure :</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>// 1. Elle dépend de l'heure
+const enRetard = (t) =&gt; t.echeance &lt; Date.now();
+
+// 2. Elle lit une variable que n'importe qui peut changer
+let seuil = 3;
+const urgente = (t) =&gt; t.priorite &gt;= seuil;
+
+// 3. Elle modifie son argument
+function basculer(t) {
+  t.faite = !t.faite;
+  return t;
+}</code></pre></div>
+<p>La correction est souvent simple : <b>passer en paramètre ce que la fonction allait chercher dehors</b>.</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>// pure : l'heure arrive en paramètre
+const enRetard = (t, maintenant) =&gt; t.echeance &lt; maintenant;</code></pre></div>
+
+<h3 style="color:#017AA4;margin-top:32px">3 · L'immuabilité</h3>
+<p>Une donnée <b>immuable</b> ne change plus après sa création. Pour la « modifier », on crée une nouvelle valeur ; l'ancienne reste intacte.</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Mutation</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Nouvelle valeur</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>tache.faite = true</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>{ ...tache, faite: true }</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>taches.push(nouvelle)</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>[...taches, nouvelle]</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>taches.sort(parEcheance)</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>taches.toSorted(parEcheance)</code> <span style='color:#6B645B'>(ES2023)</span></td></tr></table>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>// pure : renvoie une nouvelle tâche
+const basculer = (tache) =&gt; ({ ...tache, faite: !tache.faite });</code></pre></div>
+<p>JavaScript aide peu à tenir cette règle :</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>const taches = Object.freeze([
+  { titre: "Courses", faite: false },
+]);
+
+// TypeError : le tableau est gelé
+taches.push({ titre: "Sport" });
+
+// Accepté : l'objet intérieur, lui, n'est pas gelé
+taches[0].faite = true;</code></pre></div>
+<ul>
+<li><code>const</code> interdit de réaffecter la variable, pas de modifier son contenu ;</li>
+<li><code>Object.freeze</code> ne gèle que le premier niveau.</li>
+</ul>
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0">En JavaScript, l'immuabilité est une <b>discipline</b>. En <span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span>, c'est une <b>règle du langage</b> : aucune syntaxe ne permet de modifier une valeur. En <span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span>, les enregistrements sont immuables par défaut, mais les tableaux restent ceux de JavaScript. En <span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span>, <code>readonly</code> et <code>ReadonlyArray</code> font vérifier la règle par le compilateur, sans effet à l'exécution.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">4 · Isoler les effets de bord</h3>
+<p>Un <b>effet de bord</b> est tout ce qu'une fonction fait d'autre que calculer son résultat, ou tout ce dont elle dépend en dehors de ses paramètres : appel réseau, modification du DOM, stockage local, lecture de l'heure, nombre aléatoire. Une application sans effets ne servirait à rien : il faut bien afficher et enregistrer. L'idée n'est donc pas de les supprimer, mais de <b>les isoler</b>.</p>
+<p>Au centre, un <b>noyau pur</b> : des fonctions qui reçoivent l'état actuel et renvoient le nouvel état. Toute la logique est là, et elle se teste sans navigateur ni serveur. Autour, une <b>coquille</b> aussi fine que possible fait les effets.</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>// Noyau pur : la logique, testable seule
+const ajouter = (etat, tache) =&gt;
+  ({ ...etat, taches: [...etat.taches, tache] });
+
+// Coquille : les effets, et rien d'autre
+let etat = { taches: [] };
+function surAjout(tache) {
+  etat = ajouter(etat, tache);   // calcul pur
+  afficher(etat);                // effet : DOM
+  enregistrer(etat.taches);      // effet : localStorage
+}</code></pre></div>
+<p>C'est le principe de Redux, et c'est exactement ce qu'impose l'architecture Elm, présentée au chapitre 2.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">5 · Fonctions d'ordre supérieur et composition</h3>
+<p>Une <b>fonction d'ordre supérieur</b> prend une fonction en paramètre, ou en renvoie une. Les plus utiles travaillent sur les listes, sans jamais modifier la liste d'origine :</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>// garder
+const restantes = taches.filter((t) =&gt; !t.faite);
+// transformer
+const titres = restantes.map((t) =&gt; t.titre);
+// résumer
+const nbFaites = taches.reduce((n, t) =&gt; (t.faite ? n + 1 : n), 0);</code></pre></div>
+<p>Une fois qu'on a de petites fonctions pures, on les assemble : c'est la <b>composition</b>. La fonction <code>pipe</code> passe le résultat de chaque fonction à la suivante :</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>const pipe = (...fonctions) =&gt; (valeur) =&gt;
+  fonctions.reduce((v, f) =&gt; f(v), valeur);
+
+const titresRestants = pipe(
+  (taches) =&gt; taches.filter((t) =&gt; !t.faite),
+  (taches) =&gt; taches.map((t) =&gt; t.titre),
+);</code></pre></div>
+<p>Chaque étape se teste séparément, et l'ensemble se lit de haut en bas. <span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span> et <span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span> ont un opérateur pour l'écrire directement (<code>|&gt;</code> en Elm, <code>-&gt;</code> en ReScript) ; en JavaScript, un opérateur équivalent est encore à l'étude.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">6 · Types somme et pattern matching</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49651">Vidéo 1.3 · Types somme et pattern matching</a></b> <span style="color:#6B645B">(vidéo à venir · environ 7 min 15)</span><br><span style="color:#6B645B;font-size:0.9em">La partie 6 de cette fiche couvre le même contenu.</span></div>
+<p>On combine des types de deux façons. Un <b>type produit</b> réunit plusieurs champs : une tâche a un identifiant <i>et</i> un titre <i>et</i> un statut. Un <b>type somme</b> liste des cas : un statut est <code>Active</code> <i>ou</i> <code>Faite</code> <i>ou</i> <code>Archivee</code>, et rien d'autre.</p>
+<p>Pour un statut, un booléen ne sait dire que deux choses, et une chaîne de caractères accepte n'importe quoi (<code>"Faite "</code> avec un espace, <code>"fini"</code>). Un type somme ne laisse passer que les valeurs prévues :</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type Statut = Active | Faite | Archivee</code></pre></div>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type statut = Active | Faite | Archivee</code></pre></div>
+<div style="margin:12px 0"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type Statut = "active" | "faite" | "archivee";</code></pre></div>
+<div style="background:#FBEFCB;border-radius:10px;padding:12px 16px;margin:14px 0">Ces noms sont ceux de la Todo List utilisée dans tout le cours : <code>Tache</code> (<code>id</code>, <code>titre</code>, <code>statut</code>) et <code>Statut = Active | Faite | Archivee</code>.</div>
+<p><b>Remplacer <code>null</code>.</b> Le type somme règle aussi le problème de la valeur absente : l'absence devient un cas, écrit dans le type.</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Langage</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Premier élément d'une liste</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Type obtenu</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>List.head taches</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Maybe Tache</code> : <code>Just tache</code> ou <code>Nothing</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>taches-&gt;Array.get(0)</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>option&lt;tache&gt;</code> : <code>Some(tache)</code> ou <code>None</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>taches.at(0)</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Tache | undefined</code></td></tr></table>
+<p><code>Maybe</code> n'a rien de magique : c'est un type somme ordinaire, <code>type Maybe a = Just a | Nothing</code>. En TypeScript, attention : l'accès par crochets <code>taches[0]</code> reste typé <code>Tache</code>, sauf avec l'option <code>noUncheckedIndexedAccess</code> (chapitre 4).</p>
+<p><b>Le pattern matching</b> examine une valeur et choisit une branche selon sa forme :</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>libelle statut =
+    case statut of
+        Active -&gt;
+            "À faire"
+
+        Faite -&gt;
+            "Terminée"
+
+        Archivee -&gt;
+            "Archivée"</code></pre></div>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>let libelle = statut =&gt;
+  switch statut {
+  | Active =&gt; "À faire"
+  | Faite =&gt; "Terminée"
+  | Archivee =&gt; "Archivée"
+  }</code></pre></div>
+<p>Sur un <code>Maybe</code>, il ouvre aussi la valeur : impossible d'utiliser la tâche sans avoir traité le cas où elle n'existe pas.</p>
+<div style="margin:12px 0"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>case List.head taches of
+    Just tache -&gt;
+        tache.titre
+
+    Nothing -&gt;
+        "Aucune tâche"</code></pre></div>
+<p><b>L'exhaustivité.</b> Comme le type liste tous les cas, le compilateur peut vérifier que chaque <code>case</code> ou <code>switch</code> les traite tous. Ajouter <code>Archivee</code> au type fait alors apparaître chaque fonction qui l'oublie. Les trois langages ne réagissent pas de la même façon : vous le verrez en direct dans les chapitres 2, 3 et 4, puis dans la comparaison (vidéo 5.1).</p>
+<div style="background:#F6D9CF;border-radius:10px;padding:12px 16px;margin:14px 0"><b>Évitez la branche par défaut</b> (<code>_</code> en Elm et ReScript, <code>default</code> en TypeScript) quand vous traitez un type somme. Elle attrape aussi les cas ajoutés plus tard : une tâche archivée s'afficherait comme terminée, et le compilateur ne dirait rien. Une branche par cas, c'est ce qui permet au compilateur de vous prévenir.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">7 · À retenir</h3>
+<ul>
+<li>Une <b>fonction pure</b> ne dépend que de ses paramètres et ne modifie rien : on peut remplacer son appel par son résultat.</li>
+<li>On ne modifie pas une donnée, on en crée une nouvelle : c'est l'<b>immuabilité</b>.</li>
+<li>Les <b>effets de bord</b> se regroupent dans une coquille fine, autour d'un noyau pur.</li>
+<li><b>map</b>, <b>filter</b> et <b>reduce</b> remplacent la plupart des boucles ; la <b>composition</b> assemble de petites fonctions.</li>
+<li>Un <b>type somme</b> liste tous les cas possibles ; l'absence s'écrit dans le type (<code>Maybe</code>, <code>option</code>).</li>
+<li>Le <b>pattern matching</b> traite chaque cas ; sans branche par défaut, le compilateur vérifie qu'aucun n'est oublié.</li>
+</ul>
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>Testez-vous.</b> Le quiz du chapitre compte 10 questions ; tentatives illimitées, sans note. Ces questions reviennent dans l'examen final.</div>
+<p style="color:#6B645B;font-size:0.9em"><b>Pour aller plus loin.</b> Le guide officiel d'Elm (guide.elm-lang.org) · la documentation de ReScript, partie « Pattern Matching / Destructuring » (rescript-lang.org) · le manuel de TypeScript, chapitre « Narrowing », section « Exhaustiveness checking » (typescriptlang.org) · la conférence de Richard Feldman « Making Impossible States Impossible » (elm-conf 2016).</p>

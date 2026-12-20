@@ -1,0 +1,234 @@
+{
+ "video": "6.2",
+ "title": "Corrigé du cas pratique : partie 3",
+ "meta": {
+  "Chapitre": "6 · Cas pratique",
+  "Intervenant": "Wilson San",
+  "Durée visée": "environ 7:30 (≈ 670 mots de voix, plus le temps de frappe et de compilation)",
+  "Type": "Live coding et grille, encadrés par cinq diapositives",
+  "Vient après": "6.1 Corrigé du cas pratique : parties 1 et 2 (Iles Asma)",
+  "Annonce": "7 · Conclusion du cours",
+  "Objectif pour l'apprenant": "Comparer sa partie 3 à une solution commentée, voir la vérification `never` en action, et savoir ce qu'on attendait dans la grille et la recommandation."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "Ce qu'on corrige"
+  },
+  {
+   "n": 2,
+   "title": "Question 1 : le modèle"
+  },
+  {
+   "n": 3,
+   "title": "Question 2 : never"
+  },
+  {
+   "n": 4,
+   "title": "Question 3 : le composant"
+  },
+  {
+   "n": 5,
+   "title": "Les erreurs fréquentes"
+  },
+  {
+   "n": 6,
+   "title": "Question 4 : la grille"
+  },
+  {
+   "n": 7,
+   "title": "Question 4 : la recommandation"
+  },
+  {
+   "n": 8,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "La partie 3, en quatre questions",
+   "screen": "Quatre cartes numérotées, une par clic, avec leurs points :\n1. Un modèle en lecture seule · 2 pts\n2. L'exhaustivité avec `never` · 2 pts\n3. Le composant · 1 pt\n4. La grille et la recommandation · 2 pts\n\nEn bas à droite, une chip « Partie 3 · TypeScript · 7 pts ».",
+   "voice": [
+    "[diapositive 1] Voici le corrigé de la partie 3. Si vous n'avez pas encore rendu votre travail, arrêtez la vidéo ici. Quatre questions.",
+    "[clic] Un modèle en lecture seule.",
+    "[clic] L'exhaustivité avec never.",
+    "[clic] Le composant React.",
+    "[clic] Et la grille, avec la recommandation : deux points, autant que le code."
+   ],
+   "words": 45,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 30,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "ecran",
+   "title": "Un modèle en lecture seule",
+   "screen": "Dossier : `cas-pratique/corrige/partie3-typescript`. On ouvre `src/taches.ts` et on le parcourt de haut en bas :\n\n```ts\nexport type Statut = \"active\" | \"faite\" | \"archivee\";\n\nexport type Tache = {\n  readonly id: number;\n  readonly titre: string;\n  readonly statut: Statut;\n};\n\nexport type Filtre = \"toutes\" | \"actives\" | \"faites\" | \"archivees\";\n```\n\n```ts\nexport function modifierStatut(\n  taches: ReadonlyArray<Tache>,\n  id: number,\n  changer: (statut: Statut) => Statut,\n): ReadonlyArray<Tache> {\n  return taches.map(tache => (tache.id === id ? { ...tache, statut: changer(tache.statut) } : tache));\n}\n```\n\n```ts\nexport function peutAjouter(titre: string, taches: ReadonlyArray<Tache>): boolean {\n  const propre = titre.trim().toLowerCase();\n  return propre !== \"\" && !taches.some(tache => tache.titre.toLowerCase() === propre);\n}\n```",
+   "voice": [
+    "[écran 2] Question 1. Les types d'abord : le statut en union de chaînes, chaque champ de la tâche en readonly, et le filtre avec sa quatrième valeur, archivees.",
+    "[geste : faire défiler jusqu'à modifierStatut] Toutes les listes sont des ReadonlyArray, en paramètre comme en retour. modifierStatut est celle de la 6.1 : elle applique une fonction au statut d'une tâche, et renvoie une nouvelle liste.",
+    "[geste : faire défiler jusqu'à visible] visible applique la règle 3 : Toutes exclut les archivées, Archivées n'affiche qu'elles.",
+    "[geste : faire défiler jusqu'à peutAjouter et resume] peutAjouter nettoie le titre avant de chercher un doublon, sans tenir compte des majuscules. Et resume fait un switch sur le nombre de tâches actives : zéro, une, ou plusieurs.",
+    "[geste : montrer que le fichier ne contient aucun import de React] Aucune ligne de React dans ce fichier : ces fonctions se testent seules."
+   ],
+   "words": 114,
+   "clicks": 0,
+   "gestes": [
+    "faire défiler jusqu'à modifierStatut",
+    "faire défiler jusqu'à visible",
+    "faire défiler jusqu'à peutAjouter et resume",
+    "montrer que le fichier ne contient aucun import de React"
+   ],
+   "codes": 3,
+   "d": 90,
+   "start": 35
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "kind": "ecran",
+   "title": "L'exhaustivité avec never",
+   "screen": "On montre `libelle` et `archiver` :\n\n```ts\nexport function libelle(statut: Statut): string {\n  switch (statut) {\n    case \"active\":\n      return \"À faire\";\n    case \"faite\":\n      return \"Terminée\";\n    case \"archivee\":\n      return \"Archivée\";\n    default: {\n      const reste: never = statut;\n      return reste;\n    }\n  }\n}\n```\n\nOn retire `case \"archivee\"` de `libelle`, puis `npx tsc` :\n\n```\nsrc/taches.ts:22:13 - error TS2322: Type '\"archivee\"' is not assignable to type 'never'.\n\n22       const reste: never = statut;\n               ~~~~~\n```\n\nOn remet la branche, `npx tsc` : aucune erreur.",
+   "voice": [
+    "[écran 3] Question 2. libelle et archiver ont une branche par statut, puis un default.",
+    "[geste : sélectionner les deux lignes du default] C'est le seul default qu'on accepte : celui qui vérifie qu'on n'y arrive jamais. Après les trois case, statut ne peut plus rien valoir : son type est never, et l'affectation passe.",
+    "[geste : supprimer la branche \"archivee\" de libelle, lancer npx tsc] Je retire la branche archivee, et je lance tsc.",
+    "[geste : montrer l'erreur TS2322] TS2322 : \"archivee\" ne peut pas être affecté à never. Le compilateur nomme le cas oublié. C'est le message attendu dans le compte rendu, avec une explication : dans le default, il reste une valeur possible.",
+    "[geste : remettre la branche, lancer npx tsc] Je remets la branche. Cette vérification fonctionne même sans le mode strict, contrairement au simple type de retour de la 4.2."
+   ],
+   "words": 111,
+   "clicks": 0,
+   "gestes": [
+    "sélectionner les deux lignes du default",
+    "supprimer la branche \"archivee\" de libelle, lancer npx tsc",
+    "montrer l'erreur TS2322",
+    "remettre la branche, lancer npx tsc"
+   ],
+   "codes": 2,
+   "d": 85,
+   "start": 125
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "kind": "ecran",
+   "title": "Le composant",
+   "screen": "On ouvre `src/App.tsx` :\n\n```ts\ntype Action =\n  | { type: \"ajouter\"; titre: string }\n  | { type: \"basculer\"; id: number }\n  | { type: \"supprimer\"; id: number }\n  | { type: \"archiver\"; id: number }\n  | { type: \"restaurer\"; id: number };\n```\n\n```ts\n    case \"archiver\":\n      return { ...etat, taches: modifierStatut(etat.taches, action.id, archiver) };\n```\n\nPuis, dans le navigateur, le scénario : ajouter « Lire le cours », essayer « lire le COURS » (refusé), archiver « Réviser TypeScript », filtre Archivées, Restaurer, filtre Toutes, et le résumé.",
+   "voice": [
+    "[écran 4] Question 3. Cinq actions, en union discriminée : chacune porte ce dont elle a besoin.",
+    "[geste : faire défiler le reducteur] Le reducteur a un type de retour explicite : en mode strict, une action oubliée serait signalée. Basculer, archiver et restaurer passent toutes par modifierStatut.",
+    "[geste : montrer le composant Ligne] Dans la ligne, le bouton Archiver n'apparaît que sur une tâche faite, et Restaurer que sur une tâche archivée.",
+    "[geste : ajouter « Lire le cours », puis « lire le COURS » avec des espaces] Dans le navigateur, le scénario de la 6.1. J'ajoute une tâche. Le même titre, en majuscules et avec des espaces : refusé.",
+    "[geste : archiver « Réviser TypeScript », cliquer sur Archivées, puis Restaurer, puis Toutes] J'archive une tâche faite : elle quitte la liste. Elle est dans Archivées. Je la restaure : elle revient, en active. Et le résumé suit."
+   ],
+   "words": 106,
+   "clicks": 0,
+   "gestes": [
+    "faire défiler le reducteur",
+    "montrer le composant Ligne",
+    "ajouter « Lire le cours », puis « lire le COURS » avec des espaces",
+    "archiver « Réviser TypeScript », cliquer sur Archivées, puis Restaurer, puis Toutes"
+   ],
+   "codes": 2,
+   "d": 85,
+   "start": 210
+  },
+  {
+   "id": 5,
+   "seq": 5,
+   "kind": "slide",
+   "title": "Les erreurs fréquentes",
+   "screen": "Quatre lignes « erreur → correction », une par clic :\n- `default: return \"\"` dans `libelle` → `const reste: never = statut` : le cas oublié reste visible.\n- `etat.taches.push(…)`, ou `as any` pour faire taire `readonly` → `[...etat.taches, nouvelle]` et `{ ...tache, statut }`.\n- `taches: Tache[]` en paramètre : `TS4104` dès qu'on passe une `ReadonlyArray` → `ReadonlyArray<Tache>` partout.\n- `action.titre` lu hors de son `case` → `switch (action.type)`, une branche par action.",
+   "voice": [
+    "[diapositive 5] Les erreurs les plus fréquentes.",
+    "[clic] Un default qui renvoie une chaîne vide : ça compile, et le cas oublié affiche une pastille vide.",
+    "[clic] Un push, ou un as any pour faire taire readonly : la question 1 est perdue.",
+    "[clic] Un paramètre de type tableau simple : on ne peut plus lui passer une liste en lecture seule.",
+    "[clic] Et des champs lus hors de leur case : c'est le switch qui affine le type."
+   ],
+   "words": 73,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 40,
+   "start": 295
+  },
+  {
+   "id": 6,
+   "seq": 6,
+   "kind": "slide",
+   "title": "La grille des six critères",
+   "screen": "Un tableau à trois colonnes de notes (Elm, ReScript, TypeScript), deux lignes par clic :\n\n| Critère | Elm | ReScript | TypeScript |\n|---|---|---|---|\n| Typage | 5 | 5 | 4 |\n| Immuabilité | 5 | 4 | 2 |\n| Gestion des erreurs | 5 | 4 | 3 |\n| Apprentissage | 2 | 3 | 4 |\n| Écosystème | 2 | 4 | 5 |\n| Interopérabilité JS / React | 2 | 5 | 5 |\n\nÀ droite, une carte : « La note compte moins que la phrase : elle doit venir de ce que vous avez vécu dans les trois parties. »",
+   "voice": [
+    "[diapositive 6] Question 4, la grille. Voici les notes du chapitre 5.",
+    "[clic] Typage et immuabilité : Elm et ReScript devant, TypeScript limité par any et un readonly qui s'efface à l'exécution.",
+    "[clic] Gestion des erreurs et apprentissage : la tendance s'inverse, TypeScript se prend en main avec ce qu'on sait de JavaScript.",
+    "[clic] Écosystème et interopérabilité : TypeScript et ReScript utilisent React directement. Une note différente est acceptée, si la phrase qui l'accompagne s'appuie sur votre expérience."
+   ],
+   "words": 73,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 0,
+   "d": 40,
+   "start": 335
+  },
+  {
+   "id": 7,
+   "seq": 7,
+   "kind": "slide",
+   "title": "Le scénario",
+   "screen": "En haut, le rappel : « Trois développeurs JavaScript, un back-office React, moins de bugs, sans arrêter les livraisons ni réécrire. »\n\nTrois cartes, une par clic :\n- **La recommandation** : TypeScript en mode strict pour les nouveaux écrans.\n- **Les arguments** : l'équipe connaît déjà JavaScript et React ; TypeScript cohabite fichier par fichier ; mode strict, `never` et `readonly` couvrent les bugs visés.\n- **Une limite et une parade** : `any` et `as` contournent tout → une règle de lint, et les données d'API vérifiées.",
+   "voice": [
+    "[diapositive 7] Le scénario : trois développeurs JavaScript, un back-office React, moins de bugs, sans tout arrêter.",
+    "[clic] La réponse attendue : TypeScript en mode strict, pour les nouveaux écrans.",
+    "[clic] Parce que l'équipe le prend en main tout de suite, qu'il cohabite avec le code existant, et que le mode strict, never et readonly couvrent les bugs du cours.",
+    "[clic] Et une copie complète cite au moins une limite, avec sa parade : any, interdit par une règle de lint. ReScript se défend aussi, si le coût d'apprentissage est discuté. Elm, qui oblige à réécrire hors de React, ne répond pas aux contraintes."
+   ],
+   "words": 99,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 0,
+   "d": 50,
+   "start": 375
+  },
+  {
+   "id": 8,
+   "seq": 8,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- En TypeScript, `readonly` et `ReadonlyArray` remplacent l'immuabilité qu'Elm impose.\n- Le seul `default` utile est celui qui vérifie, avec `never`, qu'il n'est jamais atteint.\n- Une recommandation se juge sur le contexte : le meilleur langage n'est pas toujours le plus strict.\n\nAu clic, bandeau charbon : « Vidéo suivante · 7 Conclusion du cours ».",
+   "voice": [
+    "[diapositive 8] À retenir. En TypeScript, readonly et ReadonlyArray remplacent l'immuabilité qu'Elm impose. Le seul default utile est celui qui vérifie, avec never, qu'on ne l'atteint jamais. Et une recommandation se juge sur le contexte : le meilleur langage n'est pas toujours le plus strict.",
+    "[clic] La dernière vidéo du cours en tire les idées principales."
+   ],
+   "words": 53,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 25,
+   "start": 425
+  }
+ ],
+ "total": 450
+}

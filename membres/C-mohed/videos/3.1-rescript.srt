@@ -1,0 +1,459 @@
+1
+00:00:05,000 --> 00:00:10,200
+Après Elm, le deuxième
+langage du cours : ReScript.
+
+2
+00:00:10,280 --> 00:00:11,980
+Pour le comprendre,
+
+3
+00:00:12,580 --> 00:00:14,180
+il faut partir de son ancêtre.
+
+4
+00:00:15,160 --> 00:00:20,380
+OCaml, un langage fonctionnel
+créé en France, à l'Inria.
+
+5
+00:00:21,060 --> 00:00:24,460
+Son système de types
+est réputé pour sa rigueur.
+
+6
+00:00:25,120 --> 00:00:26,240
+En 2016,
+
+7
+00:00:26,700 --> 00:00:31,820
+un compilateur, BuckleScript,
+transforme le code OCaml en JavaScript,
+
+8
+00:00:31,900 --> 00:00:33,960
+et en JavaScript lisible.
+
+9
+00:00:34,040 --> 00:00:39,220
+La même année, Reason propose
+une syntaxe plus proche de JavaScript,
+
+10
+00:00:39,300 --> 00:00:42,320
+pour attirer les développeurs Web.
+
+11
+00:00:42,660 --> 00:00:44,040
+En 2020,
+
+12
+00:00:44,600 --> 00:00:50,800
+BuckleScript devient ReScript,
+avec sa propre syntaxe, inspirée de Reason.
+
+13
+00:00:51,340 --> 00:00:56,980
+Le système de types d'OCaml,
+une syntaxe familière, et un seul objectif :
+
+14
+00:00:57,140 --> 00:00:58,140
+le Web.
+
+15
+00:00:58,300 --> 00:01:00,860
+Un type somme s'appelle ici un variant.
+
+16
+00:01:00,940 --> 00:01:02,800
+Le statut vaut Active,
+
+17
+00:01:03,220 --> 00:01:05,620
+Faite ou Archivee, rien d'autre.
+
+18
+00:01:05,920 --> 00:01:11,420
+Et on le lit avec switch, l'équivalent
+du case of d'Elm : une branche par cas.
+
+19
+00:01:12,000 --> 00:01:13,980
+Un constructeur peut porter une valeur.
+
+20
+00:01:14,320 --> 00:01:18,840
+Ajouter porte un titre, Basculer
+et Supprimer un identifiant.
+
+21
+00:01:19,220 --> 00:01:24,400
+Si vous vous souvenez du type Msg en Elm,
+c'est exactement la même idée.
+
+22
+00:01:24,860 --> 00:01:28,440
+Et vous allez vite le retrouver :
+dans la prochaine vidéo,
+
+23
+00:01:28,560 --> 00:01:31,880
+ce sont ces messages qui feront
+vivre notre Todo List en React.
+
+24
+00:01:32,680 --> 00:01:36,580
+Comme en Elm, le compilateur
+connaît la liste complète des cas.
+
+25
+00:01:36,940 --> 00:01:39,980
+Si on en oublie un, il nous
+prévient tout de suite.
+
+26
+00:01:40,340 --> 00:01:45,360
+Et ça, je vous le montrerai en direct
+quand on codera la Todo List ensemble.
+
+27
+00:01:45,860 --> 00:01:49,120
+ReScript n'a pas de null dans son langage.
+
+28
+00:01:49,280 --> 00:01:53,600
+Array point find cherche une tâche,
+et ne renvoie pas une tâche :
+
+29
+00:01:53,980 --> 00:01:56,200
+il renvoie une option de tâche.
+
+30
+00:01:56,280 --> 00:01:57,300
+Elle existe
+
+31
+00:01:58,080 --> 00:01:59,080
+peut-être, peut-être pas.
+
+32
+00:01:59,660 --> 00:02:04,800
+Lire directement le titre est donc
+refusé : le type option de tache n'est
+
+33
+00:02:04,880 --> 00:02:05,900
+pas le type tache.
+
+34
+00:02:05,980 --> 00:02:10,300
+Pour s'en servir,
+on ouvre la boîte avec switch.
+
+35
+00:02:10,740 --> 00:02:12,560
+Some, la tâche existe ;
+
+36
+00:02:13,000 --> 00:02:14,440
+None, elle n'existe pas.
+
+37
+00:02:14,520 --> 00:02:17,180
+Les deux cas sont obligatoires.
+
+38
+00:02:18,060 --> 00:02:21,060
+C'est le Maybe d'Elm, sous un autre nom.
+
+39
+00:02:21,300 --> 00:02:24,740
+Le risque du null
+de JavaScript disparaît :
+
+40
+00:02:25,220 --> 00:02:27,700
+l'absence de valeur
+est écrite dans le type.
+
+41
+00:02:29,450 --> 00:02:32,450
+Dans ce code, aucun type n'est écrit.
+
+42
+00:02:32,790 --> 00:02:37,250
+Pourtant, ReScript sait que restantes
+prend une liste de tâches et renvoie
+
+43
+00:02:37,330 --> 00:02:38,330
+un entier :
+
+44
+00:02:38,650 --> 00:02:42,370
+il le déduit de la façon
+dont la fonction est écrite.
+
+45
+00:02:42,970 --> 00:02:44,450
+C'est l'inférence de types.
+
+46
+00:02:44,530 --> 00:02:45,950
+On garde la sécurité,
+
+47
+00:02:46,710 --> 00:02:48,010
+sans les annotations.
+
+48
+00:02:48,890 --> 00:02:49,950
+En JavaScript,
+
+49
+00:02:50,410 --> 00:02:55,010
+un nombre plus une chaîne donne
+une chaîne, sans prévenir.
+
+50
+00:02:55,570 --> 00:02:58,230
+En ReScript, on concatène
+les chaînes avec deux plus,
+
+51
+00:02:58,310 --> 00:03:01,570
+et un entier n'est
+pas une chaîne : refusé.
+
+52
+00:03:02,170 --> 00:03:04,230
+Le message propose même la solution.
+
+53
+00:03:04,910 --> 00:03:06,330
+Int point toString.
+
+54
+00:03:06,470 --> 00:03:11,350
+Il n'y a aucune conversion implicite :
+quand on change de type, on l'écrit.
+
+55
+00:03:14,740 --> 00:03:17,480
+Cette petite flèche,
+au début de chaque ligne,
+
+56
+00:03:17,760 --> 00:03:22,680
+elle passe la valeur de gauche en premier
+argument de la fonction de droite.
+
+57
+00:03:23,220 --> 00:03:26,840
+On lit le traitement dans l'ordre :
+on part des tâches,
+
+58
+00:03:27,220 --> 00:03:29,840
+on garde celles qui ne sont pas archivées,
+
+59
+00:03:30,300 --> 00:03:32,200
+puis on prend leurs titres.
+
+60
+00:03:32,940 --> 00:03:38,220
+Vous l'avez peut-être reconnu : c'est
+l'opérateur dont on parlait au chapitre 1.
+
+61
+00:03:38,300 --> 00:03:40,220
+Les records,
+
+62
+00:03:41,800 --> 00:03:45,100
+les objets de ReScript,
+sont immuables par défaut.
+
+63
+00:03:45,760 --> 00:03:48,900
+Changer le statut d'une tâche est refusé.
+
+64
+00:03:49,400 --> 00:03:55,280
+On crée une nouvelle tâche, avec trois
+points et le champ qui change, comme en Elm.
+
+65
+00:03:55,360 --> 00:04:00,020
+Une nuance : un tableau ReScript
+est un tableau JavaScript,
+
+66
+00:04:00,620 --> 00:04:02,460
+et il peut être modifié.
+
+67
+00:04:03,100 --> 00:04:05,100
+Le langage ne l'interdit pas ;
+
+68
+00:04:05,540 --> 00:04:08,100
+le style fonctionnel
+conseille de ne pas le faire.
+
+69
+00:04:08,470 --> 00:04:10,990
+Que devient ce code dans le navigateur ?
+
+70
+00:04:11,650 --> 00:04:16,650
+Le compilateur écrit un fichier JavaScript
+à côté de chaque fichier ReScript.
+
+71
+00:04:16,990 --> 00:04:20,350
+restantes devient un filter,
+suivi de length.
+
+72
+00:04:21,030 --> 00:04:24,930
+Le variant Active devient
+simplement la chaîne "Active".
+
+73
+00:04:26,110 --> 00:04:28,090
+Et l'option disparaît :
+
+74
+00:04:28,870 --> 00:04:32,670
+Some et None deviennent une simple
+comparaison avec undefined.
+
+75
+00:04:32,750 --> 00:04:36,270
+La sécurité est vérifiée à la compilation,
+
+76
+00:04:36,350 --> 00:04:39,310
+et elle ne coûte rien à l'exécution.
+
+77
+00:04:40,270 --> 00:04:42,210
+Ce JavaScript est lisible.
+
+78
+00:04:42,570 --> 00:04:43,790
+On peut le relire,
+
+79
+00:04:44,290 --> 00:04:48,370
+le déboguer, et une équipe peut
+l'adopter fichier par fichier.
+
+80
+00:04:48,740 --> 00:04:50,100
+Dernier point,
+
+81
+00:04:50,700 --> 00:04:52,060
+l'interopérabilité.
+
+82
+00:04:52,460 --> 00:04:55,520
+Une application réelle
+contient déjà du JavaScript,
+
+83
+00:04:55,600 --> 00:04:58,800
+et on ne va pas tout réécrire.
+
+84
+00:04:59,460 --> 00:05:02,760
+Ici, une fonction existante, capitaliser.
+
+85
+00:05:03,540 --> 00:05:09,620
+Pour l'appeler, on écrit un binding :
+external, le nom, et le type de la fonction.
+
+86
+00:05:10,480 --> 00:05:14,120
+L'attribut module dit
+dans quel fichier la trouver.
+
+87
+00:05:14,480 --> 00:05:17,760
+Ensuite, on l'appelle comme
+une fonction ReScript.
+
+88
+00:05:18,280 --> 00:05:20,780
+Le JavaScript produit est un simple
+
+89
+00:05:21,540 --> 00:05:22,900
+import. Attention :
+
+90
+00:05:23,340 --> 00:05:25,840
+ReScript ne peut pas lire le JavaScript.
+
+91
+00:05:26,840 --> 00:05:29,180
+Si le type annoncé est faux,
+
+92
+00:05:29,640 --> 00:05:32,940
+il le croit, et l'erreur
+arrivera à l'exécution.
+
+93
+00:05:33,580 --> 00:05:39,380
+Un binding est une promesse :
+on l'écrit avec soin, et on le garde court.
+
+94
+00:05:40,870 --> 00:05:45,070
+À retenir. ReScript reprend
+le système de types d'OCaml,
+
+95
+00:05:45,150 --> 00:05:47,950
+avec une syntaxe proche de JavaScript.
+
+96
+00:05:48,690 --> 00:05:54,430
+On y retrouve les idées d'Elm :
+variants, option à la place de null,
+
+97
+00:05:54,510 --> 00:05:58,530
+records immuables, et le pipe
+pour enchaîner les traitements.
+
+98
+00:05:58,690 --> 00:06:03,670
+Le JavaScript produit est lisible,
+et les bindings permettent d'appeler le code
+
+99
+00:06:03,750 --> 00:06:04,550
+qui existe déjà.
+
+100
+00:06:04,630 --> 00:06:08,510
+Dans la vidéo suivante,
+on passe à la pratique :
+
+101
+00:06:09,330 --> 00:06:12,250
+on reprend la Todo List
+qu'on a construite en Elm,
+
+102
+00:06:12,330 --> 00:06:16,330
+et on la réécrit ensemble
+en ReScript, avec React.

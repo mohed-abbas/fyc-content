@@ -1,0 +1,188 @@
+{
+ "video": "1.2",
+ "title": "Fonctions pures, immuabilité, effets de bord",
+ "meta": {
+  "Chapitre": "1 · Les bases fonctionnelles",
+  "Intervenant": "Ilia Choumitzky",
+  "Durée visée": "environ 7:25 (≈ 830 mots de voix à 130 mots par minute, plus les pauses sur le code et les clics)",
+  "Type": "Diapositives animées + code JavaScript (un insert en direct facultatif)",
+  "Vient après": "1.1 Pourquoi la programmation fonctionnelle sur le Web",
+  "Annonce": "1.3 Types somme et pattern matching",
+  "Objectif pour l'apprenant": "Reconnaître une fonction pure, écrire une mise à jour sans mutation, et savoir où placer les effets de bord dans une application."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "La fonction pure"
+  },
+  {
+   "n": 2,
+   "title": "Trois fonctions impures"
+  },
+  {
+   "n": 3,
+   "title": "L'immuabilité"
+  },
+  {
+   "n": 4,
+   "title": "Isoler les effets de bord"
+  },
+  {
+   "n": 5,
+   "title": "Ordre supérieur et composition"
+  },
+  {
+   "n": 6,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "title": "Une fonction pure",
+   "screen": "Définition en deux lignes : « Mêmes entrées → même résultat » et « Rien de modifié autour d'elle ».\nAu clic, panneau de code :\n\n```js\nconst restantes = (taches) =>\n  taches.filter((t) => !t.faite).length;\n\nrestantes([{ titre: \"Courses\", faite: false }]);   // 1, à chaque fois\n```\n\nAu clic suivant, encadré : « Transparence référentielle : on peut remplacer l'appel par son résultat. »",
+   "voice": [
+    "[diapositive 1] Une fonction est pure si elle respecte deux règles. Pour les mêmes entrées, elle renvoie toujours le même résultat. Et elle ne modifie rien en dehors d'elle-même.",
+    "[clic] Voici un exemple. Cette fonction compte les tâches qui restent à faire. Elle ne lit que son argument, elle ne modifie pas la liste, elle renvoie un nombre. Appelez-la cent fois avec la même liste, vous obtiendrez cent fois le même résultat.",
+    "[clic] Cette propriété a un nom : la transparence référentielle. Partout où le programme appelle restantes avec cette liste, on peut remplacer l'appel par son résultat, ici 1, sans rien changer au comportement.",
+    "C'est ce qui rend une fonction pure si simple à tester : pas de contexte à préparer, pas d'état à remettre à zéro. Une entrée, une sortie attendue, et c'est tout. C'est aussi ce qui la rend facile à lire : tout ce qu'elle utilise est sous vos yeux, dans ses paramètres."
+   ],
+   "words": 153,
+   "clicks": 2,
+   "codes": 1,
+   "d": 75,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "title": "Trois façons d'être impure",
+   "screen": "Trois panneaux de code côte à côte, un par clic, chacun avec son étiquette :\n\n```js\n// Dépend de l'heure\nconst enRetard = (t) =>\n  t.echeance < Date.now();\n```\n```js\n// Lit une variable extérieure\nlet seuil = 3;\n\nconst urgente = (t) =>\n  t.priorite >= seuil;\n```\n```js\n// Modifie son argument\nfunction basculer(t) {\n  t.faite = !t.faite;\n  return t;\n}\n```\n\nAu dernier clic, sous le premier panneau, la correction, et une phrase sous les deux autres : « Passer en paramètre ce que la fonction allait chercher dehors. »\n\n```js\nconst enRetard =\n  (t, maintenant) =>\n    t.echeance < maintenant;\n```",
+   "voice": [
+    "[diapositive 2] Voyons maintenant trois façons d'être impure.",
+    "[clic] La première dépend de l'heure. Le même appel renvoie faux aujourd'hui et vrai demain. Pour la tester, il faudrait contrôler l'horloge.",
+    "[clic] La deuxième lit une variable déclarée ailleurs. Son résultat dépend d'un état caché, que n'importe quelle autre partie du programme peut changer.",
+    "[clic] La troisième modifie la tâche qu'on lui passe. Celui qui l'appelle voit sa donnée changer, même s'il ne s'y attendait pas. C'est exactement le bug du tri de la vidéo précédente.",
+    "[clic] La correction est souvent simple : passer en paramètre ce que la fonction allait chercher dehors. Ici, l'heure devient un argument, et la fonction redevient pure."
+   ],
+   "words": 106,
+   "clicks": 4,
+   "codes": 4,
+   "d": 70,
+   "start": 80
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "title": "Copier au lieu de modifier",
+   "screen": "Deux colonnes « Mutation » / « Nouvelle valeur », trois lignes qui apparaissent une par clic :\n\n| Mutation | Nouvelle valeur |\n|---|---|\n| `tache.faite = true` | `{ ...tache, faite: true }` |\n| `taches.push(nouvelle)` | `[...taches, nouvelle]` |\n| `taches.sort(parEcheance)` | `taches.toSorted(parEcheance)` |\n\nAu dernier clic, en dessous :\n\n```js\nconst basculer = (tache) => ({ ...tache, faite: !tache.faite });\n```",
+   "voice": [
+    "[diapositive 3] Troisième idée : l'immuabilité. Une donnée immuable ne change plus après sa création. Pour la « modifier », on crée une nouvelle valeur.",
+    "[clic] Pour une tâche : au lieu de changer le champ faite, on construit une copie avec la décomposition, et on remplace seulement ce champ.",
+    "[clic] Pour une liste : au lieu de push, on crée une nouvelle liste qui contient les anciennes tâches plus la nouvelle.",
+    "[clic] Pour un tri : sort modifie le tableau, toSorted en renvoie une copie triée. Cette méthode existe depuis ES2023.",
+    "[clic] Et la fonction basculer devient pure : elle renvoie une nouvelle tâche, l'ancienne reste intacte."
+   ],
+   "words": 102,
+   "clicks": 4,
+   "codes": 1,
+   "d": 55,
+   "start": 150
+  },
+  {
+   "id": 4,
+   "seq": 3,
+   "title": "Les pièges de JavaScript",
+   "screen": "```js\nconst taches = Object.freeze([\n  { titre: \"Courses\", faite: false },\n]);\n\ntaches.push({ titre: \"Sport\" }); // TypeError\ntaches[0].faite = true;          // accepté !\n```\n\nDeux notes à droite, une par clic : « `const` interdit de réaffecter la variable, pas de modifier son contenu » et « `Object.freeze` ne gèle que le premier niveau ».\n\nInsert facultatif (~20 s) juste après cette diapositive : le même code dans la console du navigateur (voir « Avant d'enregistrer »). Une diapositive masquée sert de repère de montage.",
+   "voice": [
+    "[diapositive 4] JavaScript ne vous aide pas beaucoup à tenir cette règle.",
+    "[clic] Le mot-clé const empêche de réaffecter la variable, mais pas de modifier son contenu. Un push sur un tableau déclaré avec const fonctionne très bien.",
+    "[clic] Object.freeze va plus loin : le push lève une erreur. Mais il ne gèle que le premier niveau. Les objets à l'intérieur du tableau restent modifiables, et la dernière ligne passe sans erreur.",
+    "En JavaScript, l'immuabilité est une discipline. Dans Elm, c'est une règle du langage : il n'existe tout simplement aucune syntaxe pour modifier une valeur."
+   ],
+   "words": 92,
+   "clicks": 2,
+   "codes": 1,
+   "d": 50,
+   "start": 205
+  },
+  {
+   "id": 5,
+   "seq": 4,
+   "title": "Un noyau pur, une coquille fine",
+   "screen": "Liste des effets de bord à gauche : appel réseau · modification du DOM · stockage local · lecture de l'heure · nombre aléatoire.\nAu clic, schéma : un grand cercle « Noyau pur » contenant `mettreAJour(etat, action) → nouvelEtat`, entouré d'un anneau fin « Coquille » avec trois flèches vers « affichage », « réseau », « stockage ».\nAu clic suivant, mention : « Le principe de l'architecture Elm (chapitre 2), et de Redux ».",
+   "voice": [
+    "[diapositive 5] Un programme sans aucun effet de bord ne servirait à rien. Il faut bien afficher, appeler un serveur, enregistrer. Ce sont des effets de bord : tout ce qui touche au monde extérieur, ou qui en dépend, comme l'heure ou le hasard.",
+    "[clic] L'idée n'est donc pas de les supprimer, mais de les isoler. Au centre, un noyau pur : une fonction reçoit l'état actuel et une action, et renvoie le nouvel état. Toute la logique de l'application est là, et elle se teste sans navigateur ni serveur. Autour, une coquille aussi fine que possible fait les effets : elle affiche le nouvel état, envoie la requête, écrit dans le stockage.",
+    "[clic] Si cela vous rappelle Redux, c'est normal. Et c'est exactement ce qu'impose l'architecture Elm, que l'on verra au chapitre 2."
+   ],
+   "words": 130,
+   "clicks": 2,
+   "codes": 0,
+   "d": 65,
+   "start": 255
+  },
+  {
+   "id": 6,
+   "seq": 5,
+   "title": "Des fonctions qui prennent des fonctions",
+   "screen": "```js\nconst restantes = taches.filter((t) => !t.faite);\nconst titres    = restantes.map((t) => t.titre);\nconst nbFaites  = taches.reduce((n, t) => (t.faite ? n + 1 : n), 0);\n```\n\nUne ligne par clic. Chacune avec un mot à droite : « garder », « transformer », « résumer ».",
+   "voice": [
+    "[diapositive 6] Dernière idée : les fonctions d'ordre supérieur. Ce sont des fonctions qui prennent une autre fonction en paramètre, ou qui en renvoient une. Vous en utilisez déjà.",
+    "[clic] filter garde les éléments qui respectent une condition. Ici, les tâches qui ne sont pas faites.",
+    "[clic] map transforme chaque élément. Ici, chaque tâche devient son titre.",
+    "[clic] reduce résume toute la liste en une seule valeur. Ici, le nombre de tâches faites. Aucune de ces trois lignes ne modifie la liste d'origine : chacune renvoie une nouvelle valeur."
+   ],
+   "words": 84,
+   "clicks": 3,
+   "codes": 1,
+   "d": 45,
+   "start": 320
+  },
+  {
+   "id": 7,
+   "seq": 5,
+   "title": "Composer",
+   "screen": "```js\nconst pipe = (...fonctions) => (valeur) =>\n  fonctions.reduce((v, f) => f(v), valeur);\n\nconst titresRestants = pipe(\n  (taches) => taches.filter((t) => !t.faite),\n  (taches) => taches.map((t) => t.titre),\n);\n```\n\nAu clic, sous le code, trois chips : Elm `|>` · ReScript `->` · JavaScript : opérateur encore à l'étude.",
+   "voice": [
+    "[diapositive 7] Une fois qu'on a de petites fonctions pures, on les assemble. C'est la composition. Cette fonction pipe prend une suite de fonctions, et passe le résultat de chacune à la suivante.",
+    "On obtient titresRestants, une nouvelle fonction construite à partir de deux autres. Chaque étape se teste séparément, et l'ensemble se lit de haut en bas.",
+    "[clic] Elm et ReScript ont un opérateur pour écrire cela directement : la barre suivie d'un chevron en Elm, la flèche en ReScript. En JavaScript, un opérateur équivalent est encore à l'étude. Vous le retrouverez dans les chapitres suivants."
+   ],
+   "words": 94,
+   "clicks": 1,
+   "codes": 1,
+   "d": 50,
+   "start": 365
+  },
+  {
+   "id": 8,
+   "seq": 6,
+   "title": "À retenir",
+   "screen": "- Une fonction pure dépend seulement de ses paramètres et ne modifie rien.\n- On ne modifie pas une donnée : on en crée une nouvelle.\n- Les effets de bord se regroupent dans une coquille fine autour d'un noyau pur.\n\nAu clic, bandeau charbon : « Vidéo suivante · 1.3 Types somme et pattern matching ».",
+   "voice": [
+    "[diapositive 8] À retenir. Une fonction pure ne dépend que de ses paramètres et ne modifie rien. On ne modifie pas une donnée, on en crée une nouvelle. Et les effets de bord se regroupent dans une coquille fine, autour d'un noyau pur.",
+    "[clic] Dans la prochaine vidéo, on remplace le champ faite par un vrai type, et on voit comment le compilateur peut vérifier qu'aucun cas n'est oublié."
+   ],
+   "words": 66,
+   "clicks": 1,
+   "codes": 0,
+   "d": 35,
+   "start": 415
+  }
+ ],
+ "total": 450
+}

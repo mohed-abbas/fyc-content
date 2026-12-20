@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GLOSSARY>
+  <INFO>
+    <NAME>Glossaire</NAME>
+    <INTRO></INTRO>
+    <INTROFORMAT>1</INTROFORMAT>
+    <ALLOWDUPLICATEDENTRIES>0</ALLOWDUPLICATEDENTRIES>
+    <DISPLAYFORMAT>dictionary</DISPLAYFORMAT>
+    <SHOWSPECIAL>1</SHOWSPECIAL>
+    <SHOWALPHABET>1</SHOWALPHABET>
+    <SHOWALL>1</SHOWALL>
+    <ALLOWCOMMENTS>0</ALLOWCOMMENTS>
+    <USEDYNALINK>1</USEDYNALINK>
+    <DEFAULTAPPROVAL>1</DEFAULTAPPROVAL>
+    <GLOBALGLOSSARY>0</GLOBALGLOSSARY>
+    <ENTBYPAGE>10</ENTBYPAGE>
+    <ENTRIES>
+    <ENTRY>
+      <CONCEPT>The Elm Architecture</CONCEPT>
+      <DEFINITION>&lt;p&gt;Structure commune à toutes les applications Elm : un modèle (&lt;code&gt;Model&lt;/code&gt;), des messages (&lt;code&gt;Msg&lt;/code&gt;), une fonction &lt;code&gt;update&lt;/code&gt; qui calcule le nouveau modèle et une fonction &lt;code&gt;view&lt;/code&gt; qui décrit la page. Le runtime fait tourner la boucle. Redux en est directement inspiré.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>TEA</NAME></ALIAS><ALIAS><NAME>architecture Elm</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Model</CONCEPT>
+      <DEFINITION>&lt;p&gt;En Elm, l&#x27;état complet de l&#x27;application à un instant donné, en général un enregistrement. Il ne contient ni fonctions ni éléments du DOM : tout ce qui s&#x27;affiche en vient. On ne le modifie pas : &lt;code&gt;update&lt;/code&gt; en renvoie un nouveau.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Msg</CONCEPT>
+      <DEFINITION>&lt;p&gt;En Elm, le type somme qui liste tout ce qui peut arriver dans l&#x27;application : &lt;code&gt;type Msg = SaisieModifiee String | Ajouter&lt;/code&gt;. Un message peut transporter une donnée. L&#x27;équivalent d&#x27;une action en Redux.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Message</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>update</CONCEPT>
+      <DEFINITION>&lt;p&gt;Fonction pure d&#x27;une application Elm qui reçoit un message et le modèle actuel, et renvoie le nouveau modèle (&lt;code&gt;Msg -&amp;gt; Model -&amp;gt; Model&lt;/code&gt;). Le compilateur vérifie qu&#x27;elle traite chaque message. L&#x27;équivalent d&#x27;un reducer en Redux.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>view</CONCEPT>
+      <DEFINITION>&lt;p&gt;Fonction pure d&#x27;une application Elm qui décrit la page à partir du modèle (&lt;code&gt;Model -&amp;gt; Html Msg&lt;/code&gt;). Elle déclare quels messages envoyer sur les événements (&lt;code&gt;onClick&lt;/code&gt;, &lt;code&gt;onInput&lt;/code&gt;) ; le runtime met à jour le DOM.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Html msg</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type Elm du HTML produit par une vue : &lt;code&gt;Html Msg&lt;/code&gt; se lit « du HTML qui peut produire des messages de type Msg ». Il garantit que la page n&#x27;envoie que des messages que &lt;code&gt;update&lt;/code&gt; sait traiter.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Html Msg</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Cmd</CONCEPT>
+      <DEFINITION>&lt;p&gt;En Elm, la description d&#x27;un effet de bord (requête HTTP, nombre aléatoire, envoi sur un port) renvoyée par &lt;code&gt;update&lt;/code&gt; avec &lt;code&gt;Browser.element&lt;/code&gt;. Le runtime l&#x27;exécute et renvoie le résultat sous forme de message ; &lt;code&gt;update&lt;/code&gt; reste pure.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Commande</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Port</CONCEPT>
+      <DEFINITION>&lt;p&gt;Canal typé entre une application Elm et du code JavaScript : &lt;code&gt;port sauvegarder : List String -&amp;gt; Cmd msg&lt;/code&gt;. Le JavaScript s&#x27;abonne aux ports de sortie et envoie des valeurs dans les ports d&#x27;entrée ; Elm vérifie le type de ce qui arrive.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>Ports</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Runtime Elm</CONCEPT>
+      <DEFINITION>&lt;p&gt;La partie du programme compilé, fournie par Elm, qui fait tourner l&#x27;application : elle appelle &lt;code&gt;view&lt;/code&gt;, met à jour le DOM, transforme les événements en messages, appelle &lt;code&gt;update&lt;/code&gt; et exécute les commandes. Le code écrit par le développeur reste pur.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>runtime</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Mise à jour d&#x27;enregistrement</CONCEPT>
+      <DEFINITION>&lt;p&gt;Syntaxe Elm qui crée un nouvel enregistrement identique à un autre, sauf les champs nommés : &lt;code&gt;{ model | saisie = texte }&lt;/code&gt;. L&#x27;original ne change pas. Équivalent de &lt;code&gt;{ ...model, saisie: texte }&lt;/code&gt; en JavaScript.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    </ENTRIES>
+  </INFO>
+</GLOSSARY>

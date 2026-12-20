@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membre D · Wilson San · Ce qu'il faut pour le chapitre 4 et le corrigé 6.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-m:#BCCBF3;--perv-l:#DCE3FB;--esgi:#017AA4;--gris:#6B645B;--trait:#E3D9CA;--elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.55 Roboto,system-ui,sans-serif}
+code,.mono{font-family:"Roboto Mono",monospace;font-size:.88em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{background:var(--perv);position:relative;overflow:hidden;padding:36px 0 32px}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative}
+.kick{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 38px/1.15 Roboto;margin:0 0 10px}
+header p{margin:0;max-width:720px;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:var(--creme);border-bottom:1px solid var(--trait)}
+nav .wrap{display:flex;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:14px}
+nav a{color:var(--charbon);text-decoration:none;font-weight:500}nav a:hover{color:var(--esgi)}
+h2{font:700 26px/1.2 Roboto;color:var(--esgi);margin:44px 0 6px;scroll-margin-top:56px}
+h3{font:700 19px/1.3 Roboto;margin:0 0 8px}
+.sub{color:var(--gris);margin:0 0 16px}
+.card{background:#fff;border-radius:14px;padding:20px 22px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.stat b{display:block;font:700 34px/1.1 Roboto}.stat span{color:var(--gris);font-size:14px}
+.pill{display:inline-block;font:500 12px/1 Roboto;padding:5px 9px;border-radius:999px;white-space:nowrap;vertical-align:2px}
+.p-me{background:var(--perv-l)}.p-il{background:var(--charbon);color:var(--creme)}.p-all{background:#E6DED2}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);text-align:left;padding:6px 8px;border-bottom:2px solid var(--trait)}
+td{padding:9px 8px;border-top:1px solid var(--trait);vertical-align:top}
+td.t{font-family:"Roboto Mono",monospace;font-size:13px;white-space:nowrap;color:var(--gris)}
+.vid{background:#fff;border-radius:16px;padding:22px 24px;margin-top:16px}
+.vhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.vn{font:700 15px "Roboto Mono",monospace;background:var(--charbon);color:var(--creme);padding:5px 10px;border-radius:7px}
+.tag{font:500 13px Roboto;padding:5px 9px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--charbon)}
+.vid h3{font-size:22px;margin:8px 0 4px}
+.obj{margin:0 0 14px;color:#3b3530}
+.lab{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:16px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+ul.tight{margin:0;padding-left:20px}ul.tight li{margin:3px 0}
+.warn{background:#FBEFCB;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:15px}
+.note{background:var(--perv-l);border-radius:12px;padding:14px 18px;font-size:15px}
+.check li{list-style:none;position:relative;padding-left:26px;margin:7px 0}
+.check{padding-left:0;margin:0}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border:2px solid var(--charbon);border-radius:4px}
+.tl{display:grid;grid-template-columns:170px 1fr;gap:0;background:#fff;border-radius:14px;overflow:hidden}
+.tl div{padding:12px 16px;border-top:1px solid var(--trait)}
+.tl div:nth-child(-n+2){border-top:0}
+.tl .d{font:700 14px "Roboto Mono",monospace;background:#FBF8F3}
+.tl .hl{background:var(--perv-l)}
+.code{background:var(--charbon);color:var(--creme);border-radius:10px;padding:12px 16px;font:14px/1.55 "Roboto Mono",monospace;white-space:pre;overflow-x:auto;margin:8px 0 0}
+.code .c{color:#A39A8E}.code .k{color:#A9BBF5}.code .s{color:#F3D27E}.code .t{color:#A9DCC4}
+footer{color:var(--gris);font-size:13px;padding:36px 0 44px}
+@media print{nav{display:none}.vid,.card,.warn,.note{break-inside:avoid}h2{break-after:avoid}@page{size:A4;margin:12mm 0;background:#F5EDE1}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M760 -20 C 860 70, 790 140, 920 190 S 1120 180, 1240 260" fill="none" stroke="#BCCBF3" stroke-width="30" stroke-linecap="round"/>
+    <path d="M1070 46 Q1076 74 1102 80 Q1076 86 1070 114 Q1064 86 1038 80 Q1064 74 1070 46Z" fill="#F5EDE1"/>
+  </svg>
+  <div class="wrap">
+    <p class="kick">Membre D · Wilson San · Chapitre 4 et corrigé 6.2</p>
+    <h1>TypeScript et le corrigé de la partie 3 : ce qu'il faut pour terminer</h1>
+    <p>Tout ce que la part D demande d'ici au 4 janvier : les trois vidéos (dont deux en live coding), la page de cours du chapitre 4, le quiz, les termes du glossaire, le code de la Todo List en TypeScript, la partie 3 du cas pratique, et ce qui est fait en commun avec le reste du groupe.</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#bref">En bref</a><a href="#livrables">Livrables</a><a href="#videos">Les trois vidéos</a><a href="#cas">Cas pratique</a><a href="#moodle">Page, quiz, glossaire</a><a href="#commun">En commun</a><a href="#outils">Matériel</a><a href="#planning">Planning</a><a href="#decider">À décider</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= EN BREF ================= -->
+<section id="bref">
+  <h2>En bref</h2>
+  <p class="sub">Le chapitre 4 est le dernier chapitre de langage : il montre ce que TypeScript peut garantir quand on le lui demande, et ce qu'il laisse passer sinon. La vidéo 6.2 corrige la partie 3 du cas pratique (TypeScript, grille et recommandation).</p>
+  <div class="grid g4">
+    <div class="card stat"><b>3 vidéos</b><span>4.1, 4.2 et 6.2</span></div>
+    <div class="card stat"><b>≈ 24 min</b><span>7 min 45 + 9 min + 7 min 30, d'après les scripts</span></div>
+    <div class="card stat"><b>4 janv.</b><span>Tout en ligne sur Moodle (séance 4)</span></div>
+    <div class="card stat"><b>+ 3</b><span>Vidéos en commun : 0, 5.2 et 7</span></div>
+  </div>
+  <div class="note" style="margin-top:14px"><b>Qui fait quoi.</b> Les scripts, les diapositives, le code (testé), la partie 3 du cas pratique, le texte de la page, les questions du quiz et les définitions du glossaire sont <span class="pill p-me">préparés</span> pour Wilson, sur le modèle des parts A et B. Wilson <span class="pill p-il">relit, enregistre et monte</span> les trois vidéos, puis les envoie à Mohed, qui prépare les sous-titres et s'occupe de la mise en ligne.</div>
+</section>
+
+<!-- ================= LIVRABLES ================= -->
+<section id="livrables">
+  <h2>Les livrables de la part D</h2>
+  <p class="sub">Onze éléments. Les huit premiers sont propres à la part D.</p>
+  <table>
+    <tr><th>Livrable</th><th>Détail</th><th>Préparé</th><th>Wilson</th></tr>
+    <tr><td><b>Vidéo 4.1</b></td><td>TypeScript en style fonctionnel · ≈ 7 min 45 · diapositives + code</td><td>Script, storyboard, diapositives</td><td>Relire, enregistrer, monter</td></tr>
+    <tr><td><b>Vidéo 4.2</b></td><td>La Todo List en TypeScript · ≈ 9 min · live coding entre deux diapositives</td><td>Script, storyboard, diapositives, code des quatre étapes</td><td>Relire, répéter, enregistrer, monter</td></tr>
+    <tr><td><b>Vidéo 6.2</b></td><td>Corrigé du cas pratique, partie 3 · ≈ 7 min 30 · diapositives + live coding</td><td>Script, storyboard, diapositives, code de départ et corrigé</td><td>Relire, enregistrer, monter</td></tr>
+    <tr><td><b>Code de la Todo List</b></td><td>Le projet TypeScript + React de la 4.2, déposé en zip dans le chapitre 4</td><td>Projet complet, testé avec TypeScript 7.1.2, React 19 et Vite 8</td><td>Le faire tourner une fois</td></tr>
+    <tr><td><b>Partie 3 du cas pratique</b></td><td>Le code donné aux étudiants et le corrigé (code, compte rendu, grille remplie, barème)</td><td>Les deux projets, testés</td><td>Relire le corrigé et la grille</td></tr>
+    <tr><td><b>Page de cours</b></td><td>Nouvelle page « TypeScript en style fonctionnel » : la section est vide aujourd'hui</td><td>Texte complet (huit parties, environ 8 300 signes)</td><td>Relire</td></tr>
+    <tr><td><b>Questions</b></td><td>10 questions pour la banque : 5 tirées au hasard dans le quiz du chapitre, 8 reprises dans l'examen final</td><td>10 questions au format d'import Moodle (GIFT)</td><td>Vérifier les réponses</td></tr>
+    <tr><td><b>Glossaire</b></td><td>10 des termes du glossaire du cours (liste plus bas)</td><td>Définitions courtes, fichier importable</td><td>Relire</td></tr>
+    <tr><td><b>Sous-titres</b></td><td>Un fichier <code>.vtt</code> par vidéo, en français</td><td>Générés à partir du script, après réception des vidéos</td><td>Relire</td></tr>
+    <tr><td><b>Résumé</b></td><td>Section « TypeScript » (environ 5 000 signes) si le résumé est collectif ; voir <a href="#decider">À décider</a></td><td>Plan et points clés</td><td>Rédiger (texte personnel, passe sur Compilatio)</td></tr>
+    <tr><td><b>Vidéos en commun</b></td><td>0 (l'équipe, face caméra), 5.2 et 7</td><td>Scripts</td><td>Apparaître à l'écran dans la vidéo 0</td></tr>
+  </table>
+</section>
+
+<!-- ================= VIDÉOS ================= -->
+<section id="videos">
+  <h2>Les trois vidéos</h2>
+  <p class="sub">Même gabarit que la 5.1 : carton de titre pervenche, diapositives crème, éléments qui apparaissent au fil de la voix, diapositive « À retenir », annonce de la suite. Niveau Bac+3 : l'apprenant connaît JavaScript et a vu Elm et ReScript.</p>
+
+  <div class="note" style="margin:0 0 16px"><b>Prêt à relire (18 décembre).</b> Pour chaque vidéo : le script (voix mot à mot, gestes à l'écran), le storyboard (chaque diapositive et chaque écran de code, avec ce qui s'affiche et le texte lu) et les diapositives PowerPoint, avec le texte à lire dans les notes et les apparitions au clic déjà réglées.
+  <table style="width:100%;margin-top:10px;font-size:14.5px;border-collapse:collapse">
+   <tr><td style="padding:4px 0"><b>4.1</b></td><td><a href="scripts/4.1-typescript-fonctionnel.md">script</a> · <a href="storyboards/4.1-storyboard.html">storyboard</a> · <a href="diapositives/4.1-typescript-fonctionnel.pptx">diapositives</a></td><td style="color:var(--gris)">9 diapositives · 19 clics · ≈ 7 min 45</td></tr>
+   <tr><td style="padding:4px 0"><b>4.2</b></td><td><a href="scripts/4.2-todo-typescript.md">script</a> · <a href="storyboards/4.2-storyboard.html">storyboard</a> · <a href="diapositives/4.2-todo-typescript.pptx">diapositives</a></td><td style="color:var(--gris)">2 diapositives + 4 écrans de code · 5 clics · ≈ 9 min</td></tr>
+   <tr><td style="padding:4px 0"><b>6.2</b></td><td><a href="scripts/6.2-corrige-partie-3.md">script</a> · <a href="storyboards/6.2-storyboard.html">storyboard</a> · <a href="diapositives/6.2-corrige-partie-3.pptx">diapositives</a></td><td style="color:var(--gris)">5 diapositives + 3 écrans de code · 15 clics · ≈ 7 min 30</td></tr>
+  </table>
+  <span style="font-size:13.5px;color:var(--gris)">Dans les PowerPoint, chaque écran de code a sa diapositive masquée (fond charbon) : c'est un repère de montage, sauté pendant le diaporama. Une correction se fait dans le script, puis on reconstruit : <code>scripts/deck/build-d.sh</code> (diapositives), puis <code>scripts/deck/storyboards-d.sh</code> (storyboards).</span></div>
+
+  <!-- 4.1 -->
+  <div class="vid" id="v41">
+    <div class="vhead"><span class="vn">4.1</span><span class="tag">≈ 7 min 45 s</span><span class="tag">Diapositives + code</span><span class="tag">≈ 760 mots de voix · 9 diapositives</span></div>
+    <h3>TypeScript en style fonctionnel</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant sait quelles options et quelles constructions rapprochent TypeScript du style des chapitres 1 à 3 (mode strict, unions discriminées, <code>readonly</code>, <code>never</code>), et connaît leurs limites.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:00</td><td>Carton de titre</td><td>5 s, sans voix</td></tr>
+      <tr><td class="t">0:05</td><td>TypeScript, en une phrase</td><td>JavaScript plus des types, des types effacés à la compilation, un style à choisir.</td></tr>
+      <tr><td class="t">0:55</td><td>Le mode strict</td><td><code>"strict": true</code>, <code>find</code> et l'erreur TS18048 sur <code>undefined</code>, le lien avec <code>Maybe</code> et <code>option</code>.</td></tr>
+      <tr><td class="t">1:50</td><td>Les types somme</td><td>Union de littéraux (<code>Statut</code>, erreur TS2820 sur une faute de frappe), puis union discriminée (<code>Action</code>, affinage dans un <code>switch</code>, TS2339).</td></tr>
+      <tr><td class="t">3:40</td><td>Interdire la mutation</td><td><code>readonly</code> (TS2540), <code>ReadonlyArray</code> (pas de <code>push</code>), <code>as const</code> et le type <code>Filtre</code> déduit.</td></tr>
+      <tr><td class="t">4:50</td><td>L'exhaustivité avec never</td><td>Le <code>default</code> avec une variable <code>never</code> (TS2322), et l'autre méthode, TS2366, annoncée pour la 4.2.</td></tr>
+      <tr><td class="t">5:50</td><td>Les limites</td><td><code>readonly</code> effacé à l'exécution et contourné par <code>as any</code> ; <code>JSON.parse … as Tache</code> qui plante chez l'utilisateur ; <code>unknown</code> et les décodeurs d'Elm.</td></tr>
+      <tr><td class="t">7:15</td><td>À retenir</td><td>Trois points, annonce de la vidéo 4.2.</td></tr>
+    </table>
+    <div class="note"><b>Les erreurs sont réelles.</b> Chaque message cité dans les diapositives a été obtenu avec TypeScript 7.1.2 en mode strict (<code>npx tsc</code>), y compris l'erreur d'exécution de la diapositive 8 (Node.js).</div>
+  </div>
+
+  <!-- 4.2 -->
+  <div class="vid" id="v42">
+    <div class="vhead"><span class="vn">4.2</span><span class="tag">≈ 9 min</span><span class="tag">Live coding</span><span class="tag">≈ 730 mots de voix · 2 diapositives + 4 écrans</span></div>
+    <h3>La Todo List en TypeScript</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant voit la même Todo List qu'en Elm et en ReScript écrite en TypeScript et React, voit ce que le mode strict détecte, puis ce qu'il laisse passer quand on le retire.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:05</td><td>Ce qu'on va construire</td><td>Diapositive : l'application terminée et les quatre étapes.</td></tr>
+      <tr><td class="t">0:40</td><td>Écran 2 · Départ, basculer et supprimer</td><td>Le modèle <code>readonly</code>, le reducer ; Vite efface les types, <code>tsc</code> les vérifie ; deux actions ajoutées, l'erreur TS2366 sur le reducer, les deux cas, <code>basculer</code>.</td></tr>
+      <tr><td class="t">3:20</td><td>Écran 3 · Filtrer</td><td><code>Filtre</code> et <code>visible</code>, une faute de frappe volontaire (TS2367), <code>FILTRES as const</code>, <code>useState&lt;Filtre&gt;</code>.</td></tr>
+      <tr><td class="t">5:00</td><td>Écran 4 · Archivée</td><td><code>"archivee"</code> ajouté : deux TS2366, dans <code>libelle</code> et <code>basculer</code>, comme les deux erreurs d'Elm en 2.2.</td></tr>
+      <tr><td class="t">6:40</td><td>Écran 5 · Sans le mode strict</td><td><code>"strict": false</code>, la branche retirée : tout compile, la pastille de la tâche archivée est vide. On remet le mode strict.</td></tr>
+      <tr><td class="t">8:15</td><td>À retenir</td><td>Trois points, annonce du chapitre 5 et de la partie 3 du cas pratique.</td></tr>
+    </table>
+    <div class="note"><b>Le code est prêt et testé.</b> <a href="code/4.2-todo-ts/">code/4.2-todo-ts</a> : <code>src/</code> contient le point de départ, <code>etapes/0</code> à <code>etapes/3</code> l'état des deux fichiers (<code>taches.ts</code>, <code>App.tsx</code>) au début et à la fin de chaque écran. Si une prise rate : <code>cp etapes/N/* src/</code> et on recommence l'écran. Vite recharge la page tout seul ; la vérification des types se lance à la main avec <code>npx tsc</code>.</div>
+    <div class="warn"><b>Un écart avec la structure du cours.</b> La structure prévoyait « undefined affiché » sans le mode strict. En React, <code>undefined</code> ne s'affiche pas : la pastille reste vide. Le script montre donc une pastille vide et le dit (« un bug silencieux »), ce qui est plus juste.</div>
+  </div>
+
+  <!-- 6.2 -->
+  <div class="vid" id="v62">
+    <div class="vhead"><span class="vn">6.2</span><span class="tag">≈ 7 min 30 s</span><span class="tag">Diapositives + live coding</span><span class="tag">≈ 670 mots de voix · 5 diapositives + 3 écrans</span></div>
+    <h3>Corrigé du cas pratique : partie 3</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant compare sa partie 3 au corrigé, voit la vérification <code>never</code> en action, et sait ce qu'on attendait dans la grille et la recommandation.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:05</td><td>La partie 3, en quatre questions</td><td>Diapositive : les quatre questions et leurs points (2 + 2 + 1 + 2).</td></tr>
+      <tr><td class="t">0:35</td><td>Écran 2 · Question 1 : le modèle</td><td>Visite de <code>taches.ts</code> : <code>readonly</code>, <code>ReadonlyArray</code>, <code>modifierStatut</code>, <code>visible</code>, <code>peutAjouter</code>, <code>resume</code>.</td></tr>
+      <tr><td class="t">2:05</td><td>Écran 3 · Question 2 : never</td><td>Une branche retirée en direct, l'erreur TS2322 attendue dans le compte rendu, la branche remise.</td></tr>
+      <tr><td class="t">3:30</td><td>Écran 4 · Question 3 : le composant</td><td><code>App.tsx</code> (cinq actions, le reducer, la ligne), puis le scénario de la 6.1 dans le navigateur.</td></tr>
+      <tr><td class="t">4:55</td><td>Les erreurs fréquentes</td><td>Diapositive : quatre erreurs et leur correction.</td></tr>
+      <tr><td class="t">5:35</td><td>La grille</td><td>Diapositive : les six critères, les notes du chapitre 5, et ce qui est noté (la phrase plus que la note).</td></tr>
+      <tr><td class="t">6:15</td><td>La recommandation</td><td>Diapositive : la réponse attendue au scénario, ses arguments, une limite et sa parade.</td></tr>
+      <tr><td class="t">7:05</td><td>À retenir</td><td>Trois points, annonce de la vidéo 7.</td></tr>
+    </table>
+    <div class="warn"><b>À enregistrer en dernier.</b> La 6.2 dépend de l'énoncé du cas pratique et des notes de la grille, à valider par le groupe (voir <a href="#decider">À décider</a>). Sur Moodle, elle n'est visible qu'après la date de dépôt.</div>
+  </div>
+</section>
+
+<!-- ================= CAS PRATIQUE ================= -->
+<section id="cas">
+  <h2>Le cas pratique, partie 3</h2>
+  <p class="sub">L'énoncé complet (trois parties) existe déjà ; les parties 1 et 2 ont leur départ et leur corrigé, corrigés par Iles dans la 6.1. La partie 3 est maintenant prête aussi.</p>
+  <div class="two">
+    <div class="card">
+      <h3>Ce qui est prêt</h3>
+      <ul class="tight">
+        <li><a href="cas-pratique/enonce-cas-pratique.pdf">L'énoncé</a> (<a href="cas-pratique/enonce-cas-pratique.html">aussi en HTML</a>) : cinq règles métier, barème sur 20, partie 3 sur 7 points. Les commandes de la partie 3 y ont été ajoutées.</li>
+        <li><a href="cas-pratique/depart/partie3-typescript/">depart/partie3-typescript</a> : un projet Vite, React et TypeScript en mode strict, avec <code>taches.ts</code> et <code>App.tsx</code> à remplir, <code>COMPTE-RENDU.md</code> et <code>GRILLE.md</code> à compléter.</li>
+        <li><a href="cas-pratique/corrige/partie3-typescript/">corrige/partie3-typescript</a> : le corrigé, testé dans le navigateur avec le scénario de la 6.1, plus <code>COMPTE-RENDU.md</code> (la question 2) et <code>GRILLE.md</code> (grille remplie, exemple de recommandation en dix lignes, barème de la question 4).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Comment il s'enchaîne avec la 4.2</h3>
+      <p style="margin:0 0 8px">La partie 3 reprend le modèle de la 4.2 et ajoute ce que la vidéo laisse de côté : archiver, restaurer, le filtre Archivées, le résumé, les titres refusés, et la variable <code>never</code> demandée dans <code>libelle</code> et <code>archiver</code>.</p>
+      <p style="margin:0;font-size:14px;color:var(--gris)">Le seul <code>default</code> accepté est celui qui contient la variable <code>never</code> : il vérifie qu'on ne l'atteint jamais. La 6.2 le dit, pour lever l'apparente contradiction avec la contrainte « sans branche par défaut » de l'énoncé.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOODLE ================= -->
+<section id="moodle">
+  <h2>Page de cours, questions et glossaire</h2>
+  <div class="note" style="margin:0 0 16px"><b>Prêt à relire (18 décembre).</b> La page de cours « TypeScript en style fonctionnel » (huit parties, environ 8 300 signes, une place pour chaque vidéo), les 10 questions et les 10 articles du glossaire, réunis dans une seule page de relecture : <a href="moodle/relecture-moodle-chapitre4.html">relecture-moodle-chapitre4.html</a> (aussi en <a href="moodle/relecture-moodle-chapitre4.pdf">PDF</a>). Les fichiers d'import sont à côté : <a href="moodle/page-chapitre4.html">page</a> · <a href="moodle/questions-chapitre4-gift.txt">questions (GIFT)</a> · <a href="moodle/glossaire-chapitre4.xml">glossaire (XML)</a>. Wilson relit ; Mohed importe dans Moodle.<br><span style="font-size:13.5px;color:var(--gris)">Une correction se fait dans <code>scripts/moodle/chapitre4.py</code>, qui régénère les quatre fichiers.</span></div>
+  <div class="two">
+    <div class="card">
+      <h3>Page « TypeScript en style fonctionnel »</h3>
+      <p style="margin:0 0 8px">Une page nouvelle, qui suit les deux vidéos :</p>
+      <ul class="tight">
+        <li>TypeScript en une phrase, puis le mode strict.</li>
+        <li>Les types somme (unions de littéraux, unions discriminées), <code>readonly</code> et <code>as const</code>, l'exhaustivité avec <code>never</code>, avec un tableau Elm / ReScript / TypeScript sur le cas oublié.</li>
+        <li>Les limites : effacement des types, <code>any</code>, <code>as</code>, <code>unknown</code>.</li>
+        <li>La Todo List : la correspondance avec The Elm Architecture, Vite et <code>tsc</code>, et l'expérience sans le mode strict.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>10 questions pour la banque</h3>
+      <ul class="tight">
+        <li>2 sur l'effacement des types (dont Vite et <code>tsc</code>)</li>
+        <li>2 sur le mode strict (<code>undefined</code>, TS2366 qui disparaît)</li>
+        <li>2 sur les types somme (union de littéraux, union discriminée)</li>
+        <li>2 sur l'immuabilité (<code>readonly</code>, <code>ReadonlyArray</code>)</li>
+        <li>1 sur <code>never</code></li>
+        <li>1 sur <code>any</code> et <code>as</code></li>
+      </ul>
+      <p style="font-size:14px;color:var(--gris);margin:10px 0 0">Choix unique, une seule bonne réponse sans ambiguïté, avec un retour d'une phrase.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Les termes du glossaire pour le chapitre 4</h3>
+    <p style="margin:0">Mode strict · Union discriminée · Type littéral · Affinage de type · Effacement des types · <code>readonly</code> · <code>never</code> · <code>as const</code> · <code>any</code> · Assertion de type</p>
+    <p style="font-size:14px;color:var(--gris);margin:8px 0 0">Les mots-clés n'ont pas de lien automatique, pour que Moodle ne les souligne pas dans les blocs de code ; les cinq autres termes se lient dans toutes les pages du cours.</p>
+  </div>
+</section>
+
+<!-- ================= COMMUN ================= -->
+<section id="commun">
+  <h2>Ce qui se fait en commun</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Vidéo 0 · L'équipe et le thème</h3><p style="margin:0">4 min, face caméra, les quatre membres à l'écran (exigence de la séance 2, déjà en retard). Chacun présente sa partie en 30 secondes ; pour Wilson, TypeScript et le corrigé de la partie 3.</p></div>
+    <div class="card"><h3>Vidéos 5.2 et 7</h3><p style="margin:0">Pour le 15 janvier. Script commun ; la répartition des voix se décidera ensemble. La 6.2 annonce la 7.</p></div>
+    <div class="card"><h3>Relecture croisée</h3><p style="margin:0">La 4.1 suit la 3.2 (Mohed, la Todo List en ReScript) et la 4.2 reprend les mêmes étapes que la 2.2 (Iles) ; la 6.2 suit la 6.1. Une relecture rapide des scripts voisins évite les écarts de noms ou de vocabulaire.</p></div>
+  </div>
+</section>
+
+<!-- ================= OUTILS ================= -->
+<section id="outils">
+  <h2>Matériel et réglages</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Pour enregistrer</h3>
+      <ul class="check">
+        <li>PowerPoint, avec les diapositives fournies (police Roboto déjà disponible dans PowerPoint).</li>
+        <li>Pour les écrans de code : un éditeur (VS Code, par exemple), police à 20 pt au moins, barre latérale masquée, deux terminaux (<code>npm run dev</code> et <code>npx tsc</code>), le navigateur à côté. Une prise par écran, avec OBS, QuickTime ou l'outil du système, en 1920 × 1080.</li>
+        <li>Node.js 20.19 ou plus récent (Vite 8). TypeScript, React et Vite s'installent avec <code>npm install</code> dans chaque dossier.</li>
+        <li>Un micro, même celui d'un casque, dans une pièce calme. Notifications coupées, bureau masqué.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pour livrer</h3>
+      <ul class="check">
+        <li>Un MP4 1080p par vidéo, diapositives et écrans montés bout à bout ; la compression pour la limite de dépôt de Moodle se fait ensuite.</li>
+        <li>Nom du fichier : <code>FYC-4.1-typescript-fonctionnel.mp4</code>, <code>FYC-4.2-todo-typescript.mp4</code>, <code>FYC-6.2-corrige-partie-3.mp4</code>.</li>
+        <li>Envoi de la 4.1 et de la 4.2 à Mohed au plus tard le 28 décembre ; la 6.2 au plus tard le 2 janvier.</li>
+        <li>Sur Moodle, les vidéos sont déposées directement : aucun lien YouTube, Drive ou GitHub dans le cours.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><b>Voix et live coding.</b> Lire le script tel quel, phrases courtes, sans « du coup », « ben », « voilà ». Environ 130 mots par minute. Pour les écrans de code : répéter une fois chaque écran avant la prise, lire le message d'erreur à voix haute avant de le corriger, et se taire pendant qu'on colle un bloc long, puis le lire.</div>
+</section>
+
+<!-- ================= PLANNING ================= -->
+<section id="planning">
+  <h2>Planning de la part D</h2>
+  <p class="sub">Calé sur le planning du groupe : enregistrement des chapitres 1 à 4 du 22 au 28 décembre, corrigés du 29 décembre au 3 janvier.</p>
+  <div class="tl">
+    <div class="d">18 déc.</div><div>Scripts, storyboards, diapositives, code de la 4.2, départ et corrigé de la partie 3, page, questions et glossaire <span class="pill p-me">préparés</span></div>
+    <div class="d">21 déc.</div><div>Wilson relit les trois scripts et fait tourner le code de la 4.2 une fois <span class="pill p-il">Wilson</span> · le groupe valide l'énoncé du cas pratique et les notes de la grille <span class="pill p-all">tous</span></div>
+    <div class="d">22 – 24 déc.</div><div>Enregistrement de la 4.1 et de la 4.2 <span class="pill p-il">Wilson</span></div>
+    <div class="d">26 – 28 déc.</div><div>Montage et envoi de la 4.1 et de la 4.2 à Mohed, relecture de la page et des questions <span class="pill p-il">Wilson</span></div>
+    <div class="d">29 déc. – 2 janv.</div><div>Enregistrement et envoi de la 6.2 <span class="pill p-il">Wilson</span> · mise en ligne sur Moodle (vidéos, page, quiz, glossaire, code) · tournage de la vidéo 0 <span class="pill p-all">tous</span></div>
+    <div class="d hl">4 janv.</div><div class="hl"><b>Séance 4</b> : le chapitre 4 et le corrigé sont en ligne</div>
+  </div>
+</section>
+
+<!-- ================= À DÉCIDER ================= -->
+<section id="decider">
+  <h2>À décider</h2>
+  <div class="note" style="margin-bottom:14px"><b>Décidé le 18 décembre : les noms de la Todo List.</b> <code>Tache</code> avec <code>id</code>, <code>titre</code>, <code>statut</code>, et en TypeScript <code>type Statut = "active" | "faite" | "archivee"</code>. La 4.2, la partie 3 et la 6.2 les reprennent.</div>
+  <div class="card">
+    <ol style="margin:0;padding-left:22px">
+      <li style="margin-bottom:10px"><b>L'énoncé du cas pratique</b> : la proposition (cinq règles, trois parties, barème 7 / 6 / 7) est à valider par le groupe, avec la date de dépôt dans l'activité Devoir. La 6.2 s'enregistre après cette validation.</li>
+      <li style="margin-bottom:10px"><b>Les notes de la grille</b> : la 6.2 et <code>GRILLE.md</code> reprennent les notes du chapitre 5 et du poster. Celles de l'immuabilité (5 / 4 / 2) et de la gestion des erreurs (5 / 4 / 3) attendent encore la validation du groupe.</li>
+      <li><b>Le résumé de 30 000 signes</b> : un texte de groupe (Wilson écrit alors la section « TypeScript ») ou un texte par étudiant ? La consigne parle d'un « texte personnel » vérifié sur Compilatio : à confirmer avec Amin Nairi.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Document de travail du 18 décembre 2026, à partir de <code>structure/structure-cours-et-videos.md</code>.</div></footer>
+</body>
+</html>

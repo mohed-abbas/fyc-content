@@ -1,0 +1,209 @@
+{
+ "video": "3.1",
+ "title": "ReScript : le typage d'OCaml pour le Web",
+ "meta": {
+  "Chapitre": "3 · ReScript",
+  "Intervenant": "Mohed Abbas",
+  "Durée visée": "environ 7:40 (≈ 765 mots de voix à 130 mots par minute, plus les pauses sur le code et les clics)",
+  "Type": "Diapositives animées + code ReScript",
+  "Vient après": "2.2 La Todo List en Elm",
+  "Annonce": "3.2 La Todo List en ReScript et React",
+  "Objectif pour l'apprenant": "Savoir d'où vient ReScript, lire ses constructions de base (variants, `option`, pipe, records), comprendre ce que devient le code une fois compilé en JavaScript, et savoir appeler une fonction JavaScript existante."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "D'OCaml à ReScript"
+  },
+  {
+   "n": 2,
+   "title": "Les variants"
+  },
+  {
+   "n": 3,
+   "title": "option à la place de null"
+  },
+  {
+   "n": 4,
+   "title": "L'inférence de types"
+  },
+  {
+   "n": 5,
+   "title": "Le pipe et les records"
+  },
+  {
+   "n": 6,
+   "title": "Le JavaScript produit"
+  },
+  {
+   "n": 7,
+   "title": "Appeler du JavaScript existant"
+  },
+  {
+   "n": 8,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "D'OCaml à ReScript",
+   "screen": "Une frise de quatre étapes, une par clic :\n- **OCaml** (1996) : un langage fonctionnel typé, venu de la recherche française (Inria).\n- **BuckleScript** (2016) : un compilateur qui transforme OCaml en JavaScript lisible.\n- **Reason** (2016) : une syntaxe proche de JavaScript pour le même langage.\n- **ReScript** (2020) : BuckleScript change de nom et prend sa propre syntaxe, inspirée de Reason.",
+   "voice": [
+    "[diapositive 1] Après Elm, le deuxième langage du cours : ReScript. Pour le comprendre, il faut partir de son ancêtre.",
+    "[clic] OCaml, un langage fonctionnel créé en France, à l'Inria. Son système de types est réputé pour sa rigueur.",
+    "[clic] En 2016, un compilateur, BuckleScript, transforme le code OCaml en JavaScript, et en JavaScript lisible.",
+    "[clic] La même année, Reason propose une syntaxe plus proche de JavaScript, pour attirer les développeurs Web.",
+    "[clic] En 2020, BuckleScript devient ReScript, avec sa propre syntaxe, inspirée de Reason. Le système de types d'OCaml, une syntaxe familière, et un seul objectif : le Web."
+   ],
+   "words": 94,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 50,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "slide",
+   "title": "Les variants",
+   "screen": "```rescript\ntype statut = Active | Faite | Archivee\n\nlet libelle = statut =>\n  switch statut {\n  | Active => \"À faire\"\n  | Faite => \"Terminée\"\n  | Archivee => \"Archivée\"\n  }\n```\n\nAu premier clic, à droite, un variant qui porte des données :\n\n```rescript\ntype action =\n  | Ajouter(string)\n  | Basculer(int)\n  | Supprimer(int)\n```\n\nAu second clic, un bandeau : « Comme en Elm : le compilateur connaît tous les cas, et prévient s'il en manque un. »",
+   "voice": [
+    "[diapositive 2] Un type somme s'appelle ici un variant. Le statut vaut Active, Faite ou Archivee, rien d'autre. Et on le lit avec switch, l'équivalent du case of d'Elm : une branche par cas.",
+    "[clic] Un constructeur peut porter une valeur. Ajouter porte un titre, Basculer et Supprimer un identifiant. Si vous vous souvenez du type Msg en Elm, c'est exactement la même idée. Et vous allez vite le retrouver : dans la prochaine vidéo, ce sont ces messages qui feront vivre notre Todo List en React.",
+    "[clic] Comme en Elm, le compilateur connaît la liste complète des cas. Si on en oublie un, il nous prévient tout de suite. Et ça, je vous le montrerai en direct quand on codera la Todo List ensemble."
+   ],
+   "words": 121,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 2,
+   "d": 65,
+   "start": 55
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "kind": "slide",
+   "title": "Pas de null, mais option",
+   "screen": "```rescript\nlet trouvee = taches->Array.find(tache => tache.id == 2)\nConsole.log(trouvee.titre)\n```\n\n```\nThis has type: option<tache>\nBut it's expected to have type: tache\n```\n\nAu premier clic, la correction :\n\n```rescript\nswitch trouvee {\n| Some(tache) => Console.log(tache.titre)\n| None => Console.log(\"Aucune tâche\")\n}\n```\n\nAu second clic, un bandeau : « `option` est le `Maybe` d'Elm : l'absence de valeur est dans le type. »",
+   "voice": [
+    "[diapositive 3] ReScript n'a pas de null dans son langage. Array point find cherche une tâche, et ne renvoie pas une tâche : il renvoie une option de tâche. Elle existe peut-être, peut-être pas. Lire directement le titre est donc refusé : le type option de tache n'est pas le type tache.",
+    "[clic] Pour s'en servir, on ouvre la boîte avec switch. Some, la tâche existe ; None, elle n'existe pas. Les deux cas sont obligatoires.",
+    "[clic] C'est le Maybe d'Elm, sous un autre nom. Le risque du null de JavaScript disparaît : l'absence de valeur est écrite dans le type."
+   ],
+   "words": 97,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 3,
+   "d": 60,
+   "start": 120
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "kind": "slide",
+   "title": "Des types, sans les écrire",
+   "screen": "```rescript\nlet restantes = taches =>\n  taches->Array.filter(tache => tache.statut == Active)->Array.length\n// array<tache> => int\n```\n\nAu premier clic, une erreur :\n\n```rescript\nlet message = restantes(taches) ++ \" tâches restantes\"\n```\n\n```\nThis has type: int\nBut string concatenation is expecting: string\n\nYou can convert int to string with Int.toString.\n```\n\nAu second clic, la correction et un bandeau : « Aucune conversion implicite : on la demande. »\n\n```rescript\nlet message = Int.toString(restantes(taches)) ++ \" tâches restantes\"\n```",
+   "voice": [
+    "[diapositive 4] Dans ce code, aucun type n'est écrit. Pourtant, ReScript sait que restantes prend une liste de tâches et renvoie un entier : il le déduit de la façon dont la fonction est écrite. C'est l'inférence de types. On garde la sécurité, sans les annotations.",
+    "[clic] En JavaScript, un nombre plus une chaîne donne une chaîne, sans prévenir. En ReScript, on concatène les chaînes avec deux plus, et un entier n'est pas une chaîne : refusé. Le message propose même la solution.",
+    "[clic] Int point toString. Il n'y a aucune conversion implicite : quand on change de type, on l'écrit."
+   ],
+   "words": 97,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 4,
+   "d": 60,
+   "start": 180
+  },
+  {
+   "id": 5,
+   "seq": 5,
+   "kind": "slide",
+   "title": "Transformer sans modifier",
+   "screen": "```rescript\ntaches\n->Array.filter(tache => tache.statut != Archivee)\n->Array.map(tache => tache.titre)\n```\n\nAu premier clic, en dessous, à gauche :\n\n```rescript\npremiere.statut = Faite\n```\n\n```\nThe record field statut is not mutable\n```\n\nÀ droite :\n\n```rescript\nlet faite = {...premiere, statut: Faite}\n```\n\nAu second clic, un bandeau : « Les records sont immuables. Les tableaux restent des tableaux JavaScript : on évite de les modifier. »",
+   "voice": [
+    "[diapositive 5] Cette petite flèche, au début de chaque ligne, c'est le pipe. Elle passe la valeur de gauche en premier argument de la fonction de droite. On lit le traitement dans l'ordre : on part des tâches, on garde celles qui ne sont pas archivées, puis on prend leurs titres. Vous l'avez peut-être reconnu : c'est l'opérateur dont on parlait au chapitre 1.",
+    "[clic] Les records, les objets de ReScript, sont immuables par défaut. Changer le statut d'une tâche est refusé. On crée une nouvelle tâche, avec trois points et le champ qui change, comme en Elm.",
+    "[clic] Une nuance : un tableau ReScript est un tableau JavaScript, et il peut être modifié. Le langage ne l'interdit pas ; le style fonctionnel conseille de ne pas le faire."
+   ],
+   "words": 125,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 4,
+   "d": 75,
+   "start": 240
+  },
+  {
+   "id": 6,
+   "seq": 6,
+   "kind": "slide",
+   "title": "Le JavaScript produit",
+   "screen": "À gauche, `Taches.res` ; à droite, `Taches.res.mjs`, produit par le compilateur :\n\n```rescript\nlet restantes = taches =>\n  taches->Array.filter(tache => tache.statut == Active)->Array.length\n```\n\n```js\nfunction restantes(taches) {\n  return taches.filter(tache => tache.statut === \"Active\").length;\n}\n```\n\nAu premier clic, en dessous, le `switch` sur une option, une fois compilé :\n\n```js\nif (trouvee !== undefined) {\n  console.log(trouvee.titre);\n} else {\n  console.log(\"Aucune tâche\");\n}\n```\n\nAu second clic, un bandeau : « Pas de bibliothèque à charger : le résultat ressemble à du JavaScript écrit à la main. »",
+   "voice": [
+    "[diapositive 6] Que devient ce code dans le navigateur ? Le compilateur écrit un fichier JavaScript à côté de chaque fichier ReScript. restantes devient un filter, suivi de length. Le variant Active devient simplement la chaîne \"Active\".",
+    "[clic] Et l'option disparaît : Some et None deviennent une simple comparaison avec undefined. La sécurité est vérifiée à la compilation, et elle ne coûte rien à l'exécution.",
+    "[clic] Ce JavaScript est lisible. On peut le relire, le déboguer, et une équipe peut l'adopter fichier par fichier."
+   ],
+   "words": 80,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 3,
+   "d": 50,
+   "start": 315
+  },
+  {
+   "id": 7,
+   "seq": 7,
+   "kind": "slide",
+   "title": "Appeler du JavaScript existant",
+   "screen": "À gauche, `outils.js`, une fonction déjà écrite :\n\n```js\nexport function capitaliser(texte) {\n  return texte.charAt(0).toUpperCase() + texte.slice(1);\n}\n```\n\nÀ droite, le binding :\n\n```rescript\n@module(\"./outils.js\")\nexternal capitaliser: string => string = \"capitaliser\"\n\nlet titre = capitaliser(\"faire les courses\")\n```\n\nAu premier clic, en dessous, le JavaScript produit :\n\n```js\nimport * as OutilsJs from \"./outils.js\";\nlet titre = OutilsJs.capitaliser(\"faire les courses\");\n```\n\nAu second clic, une carte jaune : « Un binding est une promesse : ReScript ne vérifie pas le JavaScript, il croit le type qu'on lui donne. »",
+   "voice": [
+    "[diapositive 7] Dernier point, l'interopérabilité. Une application réelle contient déjà du JavaScript, et on ne va pas tout réécrire. Ici, une fonction existante, capitaliser. Pour l'appeler, on écrit un binding : external, le nom, et le type de la fonction. L'attribut module dit dans quel fichier la trouver. Ensuite, on l'appelle comme une fonction ReScript.",
+    "[clic] Le JavaScript produit est un simple import.",
+    "[clic] Attention : ReScript ne peut pas lire le JavaScript. Si le type annoncé est faux, il le croit, et l'erreur arrivera à l'exécution. Un binding est une promesse : on l'écrit avec soin, et on le garde court."
+   ],
+   "words": 98,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 3,
+   "d": 60,
+   "start": 365
+  },
+  {
+   "id": 8,
+   "seq": 8,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- ReScript reprend le système de types d'OCaml, avec une syntaxe proche de JavaScript.\n- Variants, `option`, records immuables et pipe : les idées d'Elm, sans null.\n- Le JavaScript produit est lisible, et les bindings appellent le code existant.\n\nAu clic, bandeau charbon : « Vidéo suivante · 3.2 La Todo List en ReScript et React ».",
+   "voice": [
+    "[diapositive 8] À retenir. ReScript reprend le système de types d'OCaml, avec une syntaxe proche de JavaScript. On y retrouve les idées d'Elm : variants, option à la place de null, records immuables, et le pipe pour enchaîner les traitements. Le JavaScript produit est lisible, et les bindings permettent d'appeler le code qui existe déjà.",
+    "[clic] Dans la vidéo suivante, on passe à la pratique : on reprend la Todo List qu'on a construite en Elm, et on la réécrit ensemble en ReScript, avec React."
+   ],
+   "words": 82,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 40,
+   "start": 425
+  }
+ ],
+ "total": 465
+}

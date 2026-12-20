@@ -1,0 +1,73 @@
+// Chapitre 2 · Elm · 10 questions pour la banque (import : Banque de questions → Importer → GIFT)
+// Choix unique, une seule bonne réponse, retour sur chaque réponse.
+$CATEGORY: $course$/top/Chapitre 2 - Elm
+
+::2.01 Les quatre pièces::[html]Dans une application Elm, quelle pièce calcule le nouvel état quand l'utilisateur clique sur un bouton ? {
+	=<code>update</code>#Elle reçoit le message produit par le clic et renvoie le nouveau modèle.
+	~<code>view</code>#<code>view</code> décrit la page à partir du modèle ; elle déclare quel message envoyer, mais ne calcule pas l'état.
+	~<code>Msg</code>#<code>Msg</code> est le type des messages \: il décrit ce qui s'est passé, pas le nouvel état.
+	~<code>init</code>#<code>init</code> donne l'état de départ, une seule fois, au lancement.
+}
+
+::2.02 Le type de update::[html]Avec <code>Browser.sandbox</code>, quel est le type de <code>update</code> ? {
+	=<code>Msg -&gt; Model -&gt; Model</code>#Un message et le modèle actuel en entrée, un nouveau modèle en sortie.
+	~<code>Model -&gt; Html Msg</code>#C'est le type de <code>view</code>.
+	~<code>Msg -&gt; Model -&gt; ()</code>#<code>update</code> renvoie un nouveau modèle \: elle ne modifie rien.
+	~<code>Model -&gt; Msg -&gt; Html Msg</code>#<code>update</code> ne produit pas de HTML ; c'est le rôle de <code>view</code>.
+}
+
+::2.03 Mise à jour d'enregistrement::[html]Que fait l'expression Elm <code>\{ model | saisie \= texte \}</code> ? {
+	=Elle crée un nouvel enregistrement identique à <code>model</code>, sauf le champ <code>saisie</code>#L'ancien modèle ne change pas \: c'est l'immuabilité du chapitre 1.
+	~Elle modifie le champ <code>saisie</code> de <code>model</code>#Aucune valeur ne peut être modifiée en Elm.
+	~Elle ajoute un champ <code>saisie</code> à l'enregistrement#Cette syntaxe ne change que des champs qui existent déjà dans le type.
+	~Elle compare <code>model.saisie</code> et <code>texte</code>#La comparaison s'écrit <code>model.saisie \=\= texte</code>.
+}
+
+::2.04 Message sans branche::[html]On ajoute <code>| Supprimer Int</code> au type <code>Msg</code>, sans toucher à <code>update</code>. Que se passe-t-il ? {
+	=Le compilateur refuse \: il manque le cas <code>Supprimer</code> dans le <code>case</code> de <code>update</code>#Erreur MISSING PATTERNS \: chaque message doit être traité.
+	~L'application compile ; le message est ignoré à l'exécution#Elm vérifie l'exhaustivité à la compilation \: l'oubli est détecté avant.
+	~Une exception est levée au premier clic sur Supprimer#Le programme ne compile pas \: il n'y a pas d'exécution.
+	~Le compilateur ajoute une branche qui renvoie le modèle inchangé#Aucun compilateur n'écrit de code à votre place.
+}
+
+::2.05 Html Msg::[html]Que signifie le type <code>view \: Model -&gt; Html Msg</code> ? {
+	=La page produite ne peut envoyer que des messages du type <code>Msg</code>#Le compilateur relie ainsi la vue et <code>update</code>.
+	~La vue renvoie une chaîne de caractères contenant du HTML#<code>Html</code> est un type Elm, pas une chaîne.
+	~La vue modifie directement le DOM#La vue décrit la page ; le runtime met à jour le DOM.
+	~La vue reçoit un message et renvoie du HTML#Elle reçoit le modèle, pas un message.
+}
+
+::2.06 Commandes::[html]Une application Elm doit charger des tâches depuis un serveur. Où se fait la requête HTTP ? {
+	=<code>update</code> renvoie une commande (<code>Cmd Msg</code>) ; le runtime fait la requête et renvoie la réponse sous forme de message#<code>update</code> reste pure \: elle décrit l'effet, le runtime l'exécute.
+	~Directement dans <code>update</code>, avec <code>fetch</code>#Une fonction Elm ne peut pas faire d'effet de bord.
+	~Dans <code>view</code>, au moment d'afficher la liste#<code>view</code> est pure, elle aussi.
+	~C'est impossible \: Elm ne sait pas faire de requêtes HTTP#C'est possible, avec <code>Browser.element</code> et le paquet <code>elm/http</code>.
+}
+
+::2.07 Ports::[html]À quoi sert un port en Elm ? {
+	=À échanger des valeurs typées avec du code JavaScript#Par exemple pour écrire dans le <code>localStorage</code> ou utiliser une bibliothèque JavaScript.
+	~À choisir le port réseau du serveur de développement#Le mot désigne ici un canal entre Elm et JavaScript.
+	~À importer un module Elm dans un autre#C'est le rôle de <code>import</code>.
+	~À exécuter du JavaScript dans <code>update</code>#<code>update</code> envoie une commande sur le port ; c'est le JavaScript abonné qui s'exécute, hors d'Elm.
+}
+
+::2.08 Redux::[html]Dans Redux, qui s'inspire d'Elm, quel élément correspond à <code>update</code> ? {
+	=Le reducer#Il reçoit l'état et une action, et renvoie le nouvel état.
+	~Le store#Le store contient l'état \: il correspond au <code>Model</code>.
+	~L'action#L'action correspond au <code>Msg</code>.
+	~Le composant React#Les composants correspondent à <code>view</code>.
+}
+
+::2.09 Champ manquant::[html]On ajoute un champ <code>filtre \: Filtre</code> au type <code>Model</code>, sans modifier <code>init</code>. Que répond le compilateur ? {
+	=Une erreur TYPE MISMATCH \: le champ <code>filtre</code> manque dans <code>init</code>#Le compilateur indique même \: « Looks like the filtre field is missing ».
+	~Rien \: <code>filtre</code> vaut <code>Nothing</code> par défaut#Elm n'a pas de valeur par défaut \: chaque champ doit être donné.
+	~Rien \: <code>filtre</code> vaut <code>undefined</code> jusqu'au premier message#<code>undefined</code> n'existe pas en Elm.
+	~Une erreur MISSING PATTERNS dans <code>update</code>#Aucun <code>case</code> n'est concerné \: c'est la valeur <code>init</code> qui n'a plus le bon type.
+}
+
+::2.10 Un nouveau statut::[html]Dans la Todo List, on ajoute <code>Archivee</code> au type <code>Statut</code>. <code>basculer</code> et <code>libelle</code> font chacune un <code>case</code> sur le statut, une branche par cas, sans branche par défaut. Que se passe-t-il ? {
+	=Le compilateur signale les deux fonctions, avant toute exécution#Deux erreurs MISSING PATTERNS \: c'est l'exhaustivité du chapitre 1 au travail.
+	~L'application compile ; une tâche archivée s'affiche sans libellé#Elm refuse un <code>case</code> incomplet \: le programme ne compile pas.
+	~Seule la première fonction est signalée#Le compilateur signale tous les <code>case</code> incomplets.
+	~Le compilateur demande d'ajouter une branche <code>_ -&gt;</code>#Il liste les cas manquants ; une branche par défaut masquerait les prochains oublis.
+}

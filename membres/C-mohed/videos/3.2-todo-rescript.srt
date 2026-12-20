@@ -1,0 +1,495 @@
+1
+00:00:05,560 --> 00:00:08,840
+C'est la même Todo List
+qu'en Elm, au chapitre 2.
+
+2
+00:00:09,180 --> 00:00:11,860
+Cette fois, en ReScript, avec React.
+
+3
+00:00:12,360 --> 00:00:15,960
+On part d'un projet qui sait
+déjà ajouter une tâche,
+
+4
+00:00:16,140 --> 00:00:19,140
+et on ajoute la bascule et la suppression.
+
+5
+00:00:20,180 --> 00:00:21,680
+Puis les filtres.
+
+6
+00:00:22,480 --> 00:00:27,600
+Ensuite, le statut Archivée, pour voir
+ce que ReScript dit d'un cas oublié.
+
+7
+00:00:27,680 --> 00:00:33,060
+Et pour finir, on utilise un composant
+React écrit en JavaScript,
+
+8
+00:00:33,140 --> 00:00:35,240
+sans le réécrire.
+
+9
+00:00:37,060 --> 00:00:38,680
+On voit ici le point de départ.
+
+10
+00:00:38,760 --> 00:00:44,600
+Dans Taches.res, le modèle de la vidéo
+précédente : le variant statut,
+
+11
+00:00:44,860 --> 00:00:47,740
+le record tache, et la fonction libelle.
+
+12
+00:00:48,500 --> 00:00:53,100
+En bas, ReScript en mode watch,
+qui écrit un fichier JavaScript
+
+13
+00:00:53,540 --> 00:00:54,980
+à côté de chaque fichier ;
+
+14
+00:00:55,540 --> 00:00:57,320
+Vite charge ce JavaScript.
+
+15
+00:00:57,940 --> 00:00:59,200
+Dans App.res,
+
+16
+00:00:59,780 --> 00:01:00,580
+l'état,
+
+17
+00:01:00,660 --> 00:01:05,780
+une seule action pour l'instant,
+Ajouter, et le reducteur.
+
+18
+00:01:06,700 --> 00:01:11,020
+Il joue le rôle d'update en Elm :
+
+19
+00:01:11,240 --> 00:01:15,180
+il reçoit l'état et une action,
+et renvoie un nouvel état.
+
+20
+00:01:15,480 --> 00:01:17,760
+React l'appelle avec useReducer.
+
+21
+00:01:19,240 --> 00:01:23,900
+J'ajoute deux actions, Basculer
+et Supprimer, qui portent un identifiant.
+
+22
+00:01:25,460 --> 00:01:27,160
+Avertissement numéro 8 :
+
+23
+00:01:27,640 --> 00:01:32,160
+le switch du reducteur ne traite
+pas Basculer et Supprimer.
+
+24
+00:01:32,520 --> 00:01:34,520
+Remarquez le mot : avertissement.
+
+25
+00:01:34,920 --> 00:01:37,020
+Le code compile quand même.
+
+26
+00:01:37,500 --> 00:01:40,980
+On y revient tout à l'heure.
+
+27
+00:01:42,700 --> 00:01:43,920
+J'écris les deux cas.
+
+28
+00:01:44,000 --> 00:01:45,400
+Basculer :
+
+29
+00:01:46,100 --> 00:01:50,820
+Array.map, et la tâche concernée
+est recopiée avec son nouveau statut.
+
+30
+00:01:50,900 --> 00:01:52,540
+Supprimer :
+
+31
+00:01:53,320 --> 00:01:55,240
+Array.filter garde toutes les autres.
+
+32
+00:01:58,720 --> 00:02:04,580
+Dans Taches.res, basculer : Active
+devient Faite, Faite redevient Active.
+
+33
+00:02:04,660 --> 00:02:06,580
+Le terminal ne dit plus rien.
+
+34
+00:02:06,660 --> 00:02:11,820
+Reste la vue : un clic
+sur le titre envoie Basculer,
+
+35
+00:02:11,900 --> 00:02:14,060
+la croix envoie Supprimer.
+
+36
+00:02:14,140 --> 00:02:17,340
+La tâche se barre, revient, et disparaît.
+
+37
+00:02:20,290 --> 00:02:22,810
+Troisième étape : filtrer.
+
+38
+00:02:23,310 --> 00:02:26,550
+Un filtre a trois valeurs
+possibles : encore un variant.
+
+39
+00:02:27,070 --> 00:02:32,950
+La fonction visible dit si une tâche
+passe le filtre, une branche par filtre.
+
+40
+00:02:33,030 --> 00:02:35,730
+Je fais exprès une faute : Fait,
+
+41
+00:02:36,490 --> 00:02:37,490
+sans e.
+
+42
+00:02:39,050 --> 00:02:41,890
+Cette fois, ce n'est pas un avertissement,
+
+43
+00:02:42,610 --> 00:02:46,430
+c'est une erreur : le constructeur
+Fait n'appartient pas au type statut.
+
+44
+00:02:46,510 --> 00:02:49,610
+Et le compilateur propose Faite.
+
+45
+00:02:50,310 --> 00:02:51,410
+Je corrige.
+
+46
+00:02:52,650 --> 00:02:57,770
+Dans le composant, la liste des filtres,
+chacun avec son étiquette,
+
+47
+00:02:57,850 --> 00:03:02,170
+et le filtre choisi,
+gardé dans un useState.
+
+48
+00:03:02,770 --> 00:03:06,230
+Son type est déduit :
+c'est un filtre, rien d'autre.
+
+49
+00:03:07,890 --> 00:03:13,010
+Les trois boutons, et la liste passe
+par filter avant d'être affichée.
+
+50
+00:03:13,210 --> 00:03:16,270
+Actives, Faites, Toutes : la liste suit.
+
+51
+00:03:17,070 --> 00:03:21,350
+L'état garde toutes les tâches ;
+le filtre ne change que l'affichage.
+
+52
+00:03:21,690 --> 00:03:27,330
+Comme en Elm : le produit évolue,
+on veut pouvoir archiver une tâche.
+
+53
+00:03:28,010 --> 00:03:31,460
+J'ajoute Archivee au variant statut.
+
+54
+00:03:31,540 --> 00:03:33,930
+Deux avertissements numéro 8.
+
+55
+00:03:34,510 --> 00:03:38,850
+Le premier dans libelle : quel
+texte pour une tâche archivée ?
+
+56
+00:03:39,050 --> 00:03:43,830
+Le second dans basculer :
+que devient-elle quand on clique dessus ?
+
+57
+00:03:44,710 --> 00:03:47,550
+Ce sont les deux endroits
+qu'Elm avait trouvés.
+
+58
+00:03:48,150 --> 00:03:50,110
+Mais en Elm, c'était une erreur.
+
+59
+00:03:50,190 --> 00:03:54,550
+Ici, ce sont des avertissements :
+le JavaScript est produit,
+
+60
+00:03:54,630 --> 00:03:56,170
+et la page fonctionne.
+
+61
+00:03:56,250 --> 00:03:57,330
+Pour l'instant.
+
+62
+00:03:59,210 --> 00:04:01,730
+J'ajoute une tâche archivée
+aux données de départ.
+
+63
+00:04:02,530 --> 00:04:04,250
+La page est blanche.
+
+64
+00:04:04,610 --> 00:04:06,130
+Dans la console, une exception,
+
+65
+00:04:06,750 --> 00:04:09,550
+Match_failure : libelle a reçu un cas
+
+66
+00:04:10,130 --> 00:04:11,310
+qu'elle ne sait pas traiter.
+
+67
+00:04:12,030 --> 00:04:13,630
+L'avertissement était ignoré ;
+
+68
+00:04:14,070 --> 00:04:16,090
+l'erreur arrive chez
+
+69
+00:04:16,570 --> 00:04:17,570
+l'utilisateur.
+
+70
+00:04:19,470 --> 00:04:21,230
+On peut l'éviter.
+
+71
+00:04:21,930 --> 00:04:23,930
+Dans rescript.json,
+
+72
+00:04:24,810 --> 00:04:28,590
+une ligne transforme
+l'avertissement 8 en erreur.
+
+73
+00:04:28,670 --> 00:04:32,890
+Le même message, configured as
+error, et la compilation échoue.
+
+74
+00:04:33,590 --> 00:04:36,830
+Je réponds aux deux questions :
+le libellé est « Archivée »,
+
+75
+00:04:36,910 --> 00:04:40,630
+et une tâche archivée ne bascule pas.
+
+76
+00:04:41,130 --> 00:04:42,590
+La compilation passe.
+
+77
+00:04:43,250 --> 00:04:44,530
+La page revient,
+
+78
+00:04:45,090 --> 00:04:46,810
+avec la tâche archivée.
+
+79
+00:04:47,430 --> 00:04:49,950
+Je garde ce réglage :
+
+80
+00:04:50,750 --> 00:04:53,330
+c'est celui que je recommande
+dans tout projet ReScript.
+
+81
+00:04:57,540 --> 00:05:00,140
+Dernière étape, l'interopérabilité.
+
+82
+00:05:01,040 --> 00:05:03,620
+L'équipe a déjà un composant
+React en JavaScript,
+
+83
+00:05:04,400 --> 00:05:05,400
+Pastille.jsx :
+
+84
+00:05:06,320 --> 00:05:12,220
+un texte sur un fond de couleur,
+avec deux props, texte et couleur.
+
+85
+00:05:12,440 --> 00:05:13,760
+On ne le réécrit pas.
+
+86
+00:05:15,480 --> 00:05:16,860
+Comme pour une fonction,
+
+87
+00:05:17,280 --> 00:05:18,480
+on écrit un binding.
+
+88
+00:05:19,080 --> 00:05:23,560
+Un module Pastille, avec une fonction
+make, qui est le composant,
+
+89
+00:05:23,640 --> 00:05:26,600
+et le type de ses deux props.
+
+90
+00:05:26,680 --> 00:05:32,860
+L'attribut react.component en fait
+un composant utilisable en JSX.
+
+91
+00:05:34,420 --> 00:05:36,940
+Une couleur par statut.
+
+92
+00:05:37,660 --> 00:05:38,660
+Encore un switch :
+
+93
+00:05:39,260 --> 00:05:43,680
+si un statut s'ajoute, le compilateur
+demandera aussi sa couleur.
+
+94
+00:05:44,980 --> 00:05:50,580
+Dans la liste, j'utilise Pastille comme
+n'importe quel composant ReScript.
+
+95
+00:05:50,660 --> 00:05:52,340
+Les pastilles prennent leur couleur.
+
+96
+00:05:54,440 --> 00:05:56,740
+Dans le JavaScript produit,
+
+97
+00:05:57,300 --> 00:05:59,020
+un simple import du fichier.
+
+98
+00:05:59,460 --> 00:06:00,460
+Mais rappelez-vous :
+
+99
+00:06:00,780 --> 00:06:02,580
+ReScript ne lit pas Pastille.jsx.
+
+100
+00:06:03,520 --> 00:06:07,860
+Si le binding annonce
+une mauvaise prop, il le croira.
+
+101
+00:06:08,320 --> 00:06:10,720
+Le binding est une promesse.
+
+102
+00:06:11,030 --> 00:06:12,410
+À retenir.
+
+103
+00:06:13,210 --> 00:06:17,110
+On retrouve l'architecture
+d'Elm : un variant d'actions,
+
+104
+00:06:17,530 --> 00:06:21,950
+un reducer qui renvoie un nouvel
+état, et React pour l'affichage.
+
+105
+00:06:22,290 --> 00:06:27,270
+Un cas oublié n'est qu'un avertissement,
+qui devient une erreur à l'exécution :
+
+106
+00:06:28,030 --> 00:06:32,090
+une ligne dans rescript.json
+le rend bloquant.
+
+107
+00:06:32,690 --> 00:06:36,450
+Et un binding permet d'utiliser
+le JavaScript existant,
+
+108
+00:06:37,070 --> 00:06:38,790
+sans vérification :
+
+109
+00:06:39,410 --> 00:06:40,410
+c'est une promesse.
+
+110
+00:06:40,490 --> 00:06:44,770
+Dans le chapitre suivant,
+
+111
+00:06:45,170 --> 00:06:46,550
+la même Todo List en TypeScript.
+
+112
+00:06:46,630 --> 00:06:50,670
+Et la partie 2 du cas
+pratique vous demande
+
+113
+00:06:50,750 --> 00:06:54,110
+de l'écrire vous-même, en ReScript.

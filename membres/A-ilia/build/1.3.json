@@ -1,0 +1,185 @@
+{
+ "video": "1.3",
+ "title": "Types somme et pattern matching",
+ "meta": {
+  "Chapitre": "1 · Les bases fonctionnelles",
+  "Intervenant": "Ilia Choumitzky",
+  "Durée visée": "environ 7:15 (≈ 770 mots de voix à 130 mots par minute, plus les pauses sur le code et les clics)",
+  "Type": "Diapositives animées + code dans les trois langages",
+  "Vient après": "1.2 Fonctions pures, immuabilité, effets de bord",
+  "Annonce": "Chapitre 2 · 2.1 L'architecture Elm",
+  "Objectif pour l'apprenant": "Modéliser un état avec un type somme, remplacer `null` par `Maybe` / `option`, et comprendre ce qu'est l'exhaustivité."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "« Et » et « ou »"
+  },
+  {
+   "n": 2,
+   "title": "Modéliser un statut"
+  },
+  {
+   "n": 3,
+   "title": "Remplacer null"
+  },
+  {
+   "n": 4,
+   "title": "Le pattern matching"
+  },
+  {
+   "n": 5,
+   "title": "L'exhaustivité"
+  },
+  {
+   "n": 6,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "title": "Type produit, type somme",
+   "screen": "Deux cartes côte à côte, une par clic.\n- **Type produit · « et »** : « Une tâche a un titre **et** un statut. » Exemple : `{ id, titre, statut }`. Petit calcul en dessous : « titres possibles × statuts possibles ».\n- **Type somme · « ou »** : « Un statut est Active **ou** Faite. » Exemple : `Active | Faite`. En dessous : « exactement 2 valeurs ».",
+   "voice": [
+    "[diapositive 1] Pour décrire des données, on combine des types de deux façons.",
+    "[clic] La première, vous la connaissez : l'objet. Une tâche a un identifiant, et un titre, et un statut. On parle de type produit, parce que le nombre de tâches possibles est le produit des valeurs possibles de chaque champ.",
+    "[clic] La seconde est moins courante en JavaScript : le type somme. Un statut est Active, ou Faite. Une valeur de ce type est exactement l'un des cas listés, et rien d'autre. Ici, il y a deux valeurs possibles : la somme des cas.",
+    "Les langages fonctionnels typés font du type somme un outil de base. Et c'est lui qui va nous permettre de supprimer deux des trois bugs de la vidéo 1.1."
+   ],
+   "words": 122,
+   "clicks": 2,
+   "codes": 0,
+   "d": 60,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "title": "Booléen, chaîne ou type somme ?",
+   "screen": "Trois lignes, une par clic :\n\n```js\n{ titre: \"Courses\", faite: true }        // deux états, pas un de plus\n{ titre: \"Courses\", statut: \"Faite \" }   // accepté, avec l'espace en trop\n```\n\nPuis la même déclaration dans les trois langages, côte à côte avec leur chip :\n\n```elm\ntype Statut = Active | Faite\n```\n```rescript\ntype statut = Active | Faite\n```\n```ts\ntype Statut = \"active\" | \"faite\";\n```\n\nEn bas, citation discrète : « Rendre les états impossibles… impossibles à représenter. » Richard Feldman, elm-conf 2016.",
+   "voice": [
+    "[diapositive 2] Prenons le statut d'une tâche, et voyons trois façons de le représenter.",
+    "[clic] Un booléen, comme dans la vidéo précédente. Il sait dire faite ou pas faite, et rien de plus. Le jour où il faut un troisième état, il ne suffit plus.",
+    "[clic] Une chaîne de caractères. Elle peut tout dire, et c'est le problème : « Faite » avec un espace en trop, ou « fini », passent sans erreur, et aucun test d'égalité ne les reconnaîtra.",
+    "[clic] Un type somme. On liste les statuts permis, et le compilateur refuse tout le reste. La même idée s'écrit dans les trois langages du cours : un type Statut en Elm, un variant en ReScript, une union de chaînes littérales en TypeScript.",
+    "L'objectif a une formule célèbre dans la communauté Elm : rendre les états impossibles impossibles à représenter."
+   ],
+   "words": 136,
+   "clicks": 3,
+   "codes": 4,
+   "d": 80,
+   "start": 65
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "title": "L'absence dans le type",
+   "screen": "Une ligne par clic, chaque langage avec sa chip :\n\n```elm\nList.head taches            -- Maybe Tache   : Just tache ou Nothing\n```\n```rescript\ntaches->Array.get(0)        // option<tache> : Some(tache) ou None\n```\n```ts\ntaches.at(0)                // Tache | undefined\n```\n\nAu dernier clic, un encadré : « `Maybe` est lui-même un type somme : `type Maybe a = Just a | Nothing` ».",
+   "voice": [
+    "[diapositive 3] Le type somme règle aussi le problème de la valeur absente, le premier bug de la vidéo 1.1.",
+    "[clic] En Elm, prendre le premier élément d'une liste ne renvoie pas une tâche, mais un Maybe Tache. C'est soit Just suivi de la tâche, soit Nothing si la liste est vide.",
+    "[clic] ReScript fait la même chose avec le type option : Some ou None.",
+    "[clic] TypeScript ajoute undefined au type de retour. La méthode at renvoie une Tache ou undefined, et le mode strict oblige à vérifier avant d'utiliser le résultat. Attention : l'accès par crochets, taches[0], reste typé Tache tout court. On y reviendra au chapitre 4.",
+    "[clic] Remarquez que Maybe n'a rien de magique. C'est un type somme ordinaire, à deux cas : Just, qui porte une valeur, et Nothing. L'absence n'est plus une valeur spéciale qui se glisse partout. C'est un cas, écrit dans le type, que le compilateur vous demande de traiter."
+   ],
+   "words": 152,
+   "clicks": 4,
+   "codes": 3,
+   "d": 85,
+   "start": 145
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "title": "Traiter chaque cas",
+   "screen": "Trois panneaux côte à côte, un par clic :\n\n```elm\nlibelle statut =\n    case statut of\n        Active ->\n            \"À faire\"\n\n        Faite ->\n            \"Terminée\"\n```\n```rescript\nlet libelle = statut =>\n  switch statut {\n  | Active => \"À faire\"\n  | Faite => \"Terminée\"\n  }\n```\n```ts\nfunction libelle(\n  statut: Statut\n): string {\n  switch (statut) {\n    case \"active\":\n      return \"À faire\";\n    case \"faite\":\n      return \"Terminée\";\n  }\n}\n```",
+   "voice": [
+    "[diapositive 4] Une fois les cas listés dans le type, on les traite avec le pattern matching : on examine la valeur, et on choisit une branche selon sa forme.",
+    "[clic] En Elm, c'est l'expression case. Une branche par statut.",
+    "[clic] En ReScript, c'est switch, avec une syntaxe très proche.",
+    "[clic] En TypeScript, c'est le switch de JavaScript, appliqué à l'union de chaînes."
+   ],
+   "words": 58,
+   "clicks": 3,
+   "codes": 3,
+   "d": 40,
+   "start": 230
+  },
+  {
+   "id": 5,
+   "seq": 4,
+   "title": "Ouvrir la boîte",
+   "screen": "```elm\ncase List.head taches of\n    Just tache ->\n        tache.titre\n\n    Nothing ->\n        \"Aucune tâche\"\n```\n\nÀ côté, la version ReScript avec `Some(tache)` et `None`.",
+   "voice": [
+    "[diapositive 5] Le pattern matching ne fait pas que choisir une branche. Il ouvre aussi la valeur. Sur un Maybe, la branche Just donne directement accès à la tâche qu'il contient. Et la branche Nothing vous oblige à dire quoi afficher quand la liste est vide.",
+    "[clic] ReScript fait pareil avec Some et None. Impossible d'utiliser la tâche sans avoir d'abord traité le cas où elle n'existe pas."
+   ],
+   "words": 65,
+   "clicks": 1,
+   "codes": 1,
+   "d": 35,
+   "start": 270
+  },
+  {
+   "id": 6,
+   "seq": 5,
+   "title": "Un troisième statut",
+   "screen": "La déclaration Elm, avec une ligne ajoutée surlignée en vert :\n\n```elm\ntype Statut\n    = Active\n    | Faite\n    | Archivee\n```\n\nAu clic, la fonction `libelle` de la diapositive 4, avec un cadre pointillé là où manque la branche `Archivee`.\nAu clic suivant, la question en grand : « Qui vous prévient ? »\nAu dernier clic, trois chips Elm, ReScript, TypeScript, chacune suivie d'un point d'interrogation, et la mention « Réponses aux chapitres 2, 3 et 4 ».",
+   "voice": [
+    "[diapositive 6] Revenons au troisième bug : le cas oublié. On ajoute un statut, Archivée. Avec le booléen, c'était impossible. Avec le type somme, c'est une ligne.",
+    "[clic] Mais la fonction libelle, elle, n'a que deux branches. Elle ne sait pas quoi afficher pour une tâche archivée.",
+    "[clic] La question est simple : qui vous prévient ? Le compilateur connaît la liste complète des statuts, puisqu'elle est écrite dans le type. Il peut donc vérifier que chaque case ou switch les traite tous. Cette vérification s'appelle l'exhaustivité.",
+    "[clic] Les trois langages du cours n'y répondent pas de la même façon. Vous le verrez en direct dans chaque chapitre, au moment d'ajouter Archivée à la liste de tâches."
+   ],
+   "words": 112,
+   "clicks": 3,
+   "codes": 1,
+   "d": 60,
+   "start": 305
+  },
+  {
+   "id": 7,
+   "seq": 5,
+   "title": "Le piège de la branche par défaut",
+   "screen": "```elm\ncase statut of\n    Active ->\n        \"À faire\"\n\n    _ ->\n        \"Terminée\"     -- Archivee arrive ici, sans un mot\n```",
+   "voice": [
+    "[diapositive 7] Un conseil dès maintenant. Évitez la branche par défaut, le tiret bas en Elm et en ReScript, le default en TypeScript. Elle attrape tous les cas restants, y compris ceux que vous ajouterez plus tard. Ici, une tâche archivée s'afficherait comme terminée, et le compilateur ne dirait rien. Écrivez une branche par cas : c'est ce qui permet au compilateur de vous prévenir."
+   ],
+   "words": 63,
+   "clicks": 0,
+   "codes": 1,
+   "d": 35,
+   "start": 365
+  },
+  {
+   "id": 8,
+   "seq": 6,
+   "title": "À retenir",
+   "screen": "- Un type somme liste tous les cas possibles, et rien d'autre.\n- L'absence s'écrit dans le type : `Maybe`, `option`, `T | undefined`.\n- Le pattern matching traite chaque cas ; sans branche par défaut, le compilateur peut vérifier qu'aucun n'est oublié.\n\nAu clic, bandeau charbon : « Chapitre suivant · 2.1 L'architecture Elm ».",
+   "voice": [
+    "[diapositive 8] À retenir. Un type somme liste tous les cas possibles, et rien d'autre. L'absence s'écrit dans le type, au lieu d'être une valeur spéciale. Et le pattern matching traite chaque cas : sans branche par défaut, le compilateur peut vérifier qu'aucun n'est oublié.",
+    "[clic] Ce chapitre est terminé. Dans le suivant, on passe à Elm, le plus strict des trois langages, en commençant par son architecture."
+   ],
+   "words": 65,
+   "clicks": 1,
+   "codes": 0,
+   "d": 35,
+   "start": 400
+  }
+ ],
+ "total": 435
+}

@@ -1,0 +1,11 @@
+{
+  "name": "todo-elm",
+  "private": true,
+  "scripts": {
+    "build": "elm make src/Main.elm --output=elm.js"
+  },
+  "devDependencies": {
+    "elm": "0.19.3-0",
+    "elm-format": "0.8.8"
+  }
+}

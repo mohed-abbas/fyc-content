@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lisez-moi · Chapitre 1 · Ilia</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-l:#DCE3FB;--esgi:#017AA4;--gris:#6B645B;--trait:#E3D9CA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.6 Roboto,system-ui,sans-serif}
+code{font-family:"Roboto Mono",monospace;font-size:.88em}
+.wrap{max-width:900px;margin:0 auto;padding:0 28px}
+header{background:var(--perv);padding:34px 0 30px}
+.kick{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 36px/1.15 Roboto;margin:0 0 10px}
+header p{margin:0;font-size:17px}
+h2{font:700 24px/1.25 Roboto;color:var(--esgi);margin:34px 0 10px}
+.card{background:#fff;border-radius:14px;padding:18px 22px;margin:12px 0}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:#fff;border-radius:14px;padding:18px 22px;margin:12px 0}
+.step b.n{width:36px;height:36px;border-radius:50%;background:var(--perv);font:700 17px/36px Roboto;text-align:center}
+.step h3{margin:4px 0 6px;font:700 18px Roboto}
+.step p,.step ul{margin:0 0 6px}.step ul{padding-left:20px}
+.note{background:var(--perv-l);border-radius:12px;padding:12px 16px;margin:10px 0}
+.warn{background:#FBEFCB;border-radius:12px;padding:12px 16px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:7px 8px;border-top:1px solid var(--trait);vertical-align:top}
+td:first-child{white-space:nowrap}
+pre{background:var(--charbon);color:var(--creme);border-radius:10px;padding:14px 16px;font:13.5px/1.55 "Roboto Mono",monospace;overflow:auto}
+footer{color:var(--gris);font-size:13px;padding:26px 0 40px}
+@media print{header,.step,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kick">Projet FYC · 5IW2 · Chapitre 1 · Les bases fonctionnelles</p>
+  <h1>Salut Ilia, voici ta partie</h1>
+  <p>Tout ce qu'il faut pour enregistrer les vidéos 1.1, 1.2 et 1.3 : scripts, storyboards et diapositives prêtes, plus le contenu Moodle du chapitre à relire. Il te reste à relire, enregistrer, monter et me renvoyer les trois vidéos.</p>
+</div></header>
+
+<main class="wrap">
+
+<h2>Dans ce dossier</h2>
+<pre>LISEZ-MOI.html / .pdf          ce fichier
+membre-a-ilia.html / .pdf      ton brief complet : livrables, plan de chaque vidéo, planning
+storyboards/                   à ouvrir en premier : chaque diapositive et son texte
+  1.1-storyboard.html
+  1.2-storyboard.html
+  1.3-storyboard.html
+diapositives/                  les PowerPoint à enregistrer (texte à lire dans les notes)
+  1.1-pourquoi-pf.pptx
+  1.2-fonctions-pures.pptx
+  1.3-types-somme.pptx
+scripts/                       les mêmes textes, en Markdown, pour relire ou annoter
+  1.1-pourquoi-pf.md
+  1.2-fonctions-pures.md
+  1.3-types-somme.md
+moodle/                        le contenu Moodle du chapitre 1, à relire
+  relecture-moodle-chapitre1.html / .pdf   page de cours, 10 questions, glossaire
+  page-chapitre1.html, questions-chapitre1-gift.txt, glossaire-chapitre1.xml   (fichiers d'import)
+contexte/
+  structure-cours-et-videos.pdf  le plan de tout le cours (pour voir où tombe le chapitre 1)</pre>
+
+<div class="card">
+<table>
+  <tr><td><b>1.1</b> Pourquoi la programmation fonctionnelle sur le Web</td><td>≈ 5 min 35</td><td>9 diapositives · 17 clics</td></tr>
+  <tr><td><b>1.2</b> Fonctions pures, immuabilité, effets de bord</td><td>≈ 7 min 30</td><td>9 diapositives · 19 clics</td></tr>
+  <tr><td><b>1.3</b> Types somme et pattern matching</td><td>≈ 7 min 15</td><td>9 diapositives · 17 clics</td></tr>
+</table>
+</div>
+
+<h2>Ce que tu as à faire</h2>
+
+<div class="step"><b class="n">1</b><div>
+  <h3>Relire (d'ici au 21 décembre)</h3>
+  <p>Ouvre les trois <b>storyboards</b> dans ton navigateur : tout y est, diapositive par diapositive. Si une phrase ne te convient pas, si un exemple te semble faux ou si tu veux dire les choses autrement, note-le et envoie-le-moi. Je corrige le script, et les diapositives et storyboards se régénèrent à partir de lui.</p>
+  <p>Ne modifie pas les PowerPoint toi-même : tes changements seraient perdus à la prochaine régénération.</p>
+</div></div>
+
+<div class="step"><b class="n">2</b><div>
+  <h3>Préparer</h3>
+  <ul>
+    <li><b>PowerPoint</b> (Microsoft 365, Mac ou Windows). Les diapositives utilisent les polices Roboto et Roboto Mono, que PowerPoint télécharge tout seul. Si le texte s'affiche dans une autre police, installe Roboto et Roboto Mono depuis Google Fonts.</li>
+    <li><b>Un micro</b>, même celui d'un casque, dans une pièce calme. Fais un essai de 30 secondes et réécoute-le avant la vraie prise.</li>
+    <li>Notifications coupées, autres applications fermées.</li>
+  </ul>
+</div></div>
+
+<div class="step"><b class="n">3</b><div>
+  <h3>Enregistrer (22 – 24 décembre)</h3>
+  <p>Le plus simple : l'enregistrement intégré de PowerPoint. Il garde ta voix et le moment de chaque clic, et affiche le texte à lire (les notes) à côté de la diapositive.</p>
+  <ul>
+    <li>Onglet <b>Diaporama</b> → <b>Enregistrer le diaporama</b>, depuis le début. Caméra désactivée.</li>
+    <li>Sur chaque diapositive, lis les notes. <code>[diapositive N]</code> veut dire « tu arrives sur cette diapositive » ; <code>[clic]</code> veut dire « appuie sur → avant de lire la phrase qui suit ».</li>
+    <li>Clique, attends une demi-seconde que l'élément apparaisse, puis parle.</li>
+    <li>Le nombre de clics correspond exactement aux <code>[clic]</code>. Un clic de trop fait passer à la diapositive suivante.</li>
+    <li>Tu peux refaire une seule diapositive : PowerPoint enregistre la voix diapositive par diapositive. Une phrase ratée ne t'oblige pas à tout recommencer.</li>
+    <li>Rythme : environ 130 mots par minute, phrases courtes, sans « du coup », « ben » ni « voilà ». Laisse 2 à 3 secondes sur les diapositives avec du code.</li>
+  </ul>
+  <div class="note"><b>Vidéo 1.2, insert facultatif.</b> Le PowerPoint contient après la diapositive 4 une diapositive masquée (sautée pendant l'enregistrement) qui décrit un passage de 20 secondes dans la console du navigateur. Par défaut, on ne le fait pas : la diapositive 4 suffit. Si tu as envie de le tourner, enregistre-le à part (QuickTime, OBS ou l'outil de capture du système) et insère-le au montage ; les étapes sont dans le storyboard 1.2.</div>
+</div></div>
+
+<div class="step"><b class="n">4</b><div>
+  <h3>Exporter et vérifier</h3>
+  <ul>
+    <li>Mac : <b>Fichier → Exporter…</b>, format <b>MP4</b>, qualité la plus haute (1080p). Windows : <b>Fichier → Exporter → Créer une vidéo</b>, <b>Full HD (1080p)</b>, « Utiliser les minutages et narrations enregistrés ».</li>
+    <li>Noms de fichiers : <code>FYC-1.1-pourquoi-pf.mp4</code>, <code>FYC-1.2-fonctions-pures.mp4</code>, <code>FYC-1.3-types-somme.mp4</code>.</li>
+    <li>Regarde chaque vidéo en entier une fois : son audible partout, aucun clic manqué, pas de blanc trop long au début ou à la fin.</li>
+  </ul>
+</div></div>
+
+<div class="step"><b class="n">5</b><div>
+  <h3>Me renvoyer (au plus tard le 28 décembre)</h3>
+  <ul>
+    <li>Les trois fichiers MP4, par le moyen habituel du groupe.</li>
+    <li>Tes remarques de relecture, si tu en as encore.</li>
+  </ul>
+  <p>Je m'occupe ensuite des sous-titres (générés à partir du script, que tu pourras relire) et de la mise en ligne sur Moodle avec le reste du chapitre 1.</p>
+</div></div>
+
+<div class="warn"><b>Les noms de la Todo List sont fixés pour tout le cours</b> : <code>Tache</code> (<code>id</code>, <code>titre</code>, <code>statut</code>) et <code>Statut = Active | Faite | Archivee</code>. La vidéo 1.3 les introduit et les chapitres Elm, ReScript et TypeScript les reprennent : garde-les tels quels, même à l'oral.</div>
+
+<h2>La page de cours, le quiz et le glossaire</h2>
+<div class="card">
+  <p style="margin:0 0 8px">Ouvre <code>moodle/relecture-moodle-chapitre1.html</code> : tu y trouves la page de cours du chapitre 1 telle qu'elle s'affichera sur Moodle, les 10 questions de la banque (la bonne réponse en vert, avec le retour affiché à l'étudiant) et les 11 définitions du glossaire.</p>
+  <ul style="margin:0 0 8px;padding-left:20px">
+    <li>Vérifie surtout que <b>chaque question a une seule bonne réponse</b>, sans ambiguïté, et que la page dit la même chose que tes vidéos.</li>
+    <li>Envoie-moi tes corrections <b>au plus tard le 28 décembre</b>, avec les vidéos.</li>
+    <li>Tu n'as rien à importer : je m'occupe de mettre la page, les questions et le glossaire sur Moodle.</li>
+  </ul>
+  <p style="margin:0;color:var(--gris);font-size:14px">Les trois autres fichiers du dossier <code>moodle/</code> sont les fichiers d'import ; inutile de les ouvrir.</p>
+</div>
+
+</main>
+<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Envoi du 18 décembre 2026.</div></footer>
+</body>
+</html>

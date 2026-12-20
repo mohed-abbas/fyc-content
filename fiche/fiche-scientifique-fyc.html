@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche scientifique · Programmation fonctionnelle appliquée au Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+@page{size:210mm 297mm;margin:0}
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--pervc:#DCE3FB;--wave:#BCCBF3;--esgi:#017AA4;--gris:#6B645B;
+  --elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#D9D4CC}
+.stage{position:relative;margin:16px auto}
+.page{position:absolute;top:0;left:0;transform-origin:0 0;width:210mm;height:297mm;background:var(--creme);overflow:hidden;
+  font:400 8.7pt/1.27 Roboto,sans-serif;color:var(--charbon)}
+@media print{html,body{background:none;margin:0}.stage{width:210mm!important;height:297mm!important;margin:0!important;overflow:hidden}.page{position:relative;transform:none!important}}
+
+.hdr{position:relative;height:35mm;background:var(--perv);padding:6.5mm 14mm 0;overflow:hidden;font-family:Roboto,sans-serif}
+.hdr svg{position:absolute;inset:0;width:100%;height:100%}
+.kicker{position:relative;font:700 9pt/1 Roboto,sans-serif;letter-spacing:.6pt;margin:0 0 2.5mm}
+.hdr h1{position:relative;font:700 17pt/1.12 Roboto,sans-serif;margin:0;max-width:136mm}
+.meta{position:relative;font:400 9pt/1.3 Roboto,sans-serif;margin:2.5mm 0 0}
+.logo{position:absolute;right:14mm;top:6.5mm;width:30mm;height:22mm;background:#fff;border-radius:2mm;display:flex;align-items:center;justify-content:center}
+.logo img{width:84%}
+
+main{padding:4mm 14mm 0}
+.card{background:#fff;border:.3mm solid #E6DDCF;border-radius:2mm;padding:3mm 4mm;margin:0 0 3mm;font-family:Roboto,sans-serif;font-size:8.7pt;line-height:1.35}
+.card p{margin:0}
+.card .row{display:flex;justify-content:space-between;gap:6mm;margin-bottom:1.2mm}
+.lab{font-family:Roboto,sans-serif;font-weight:700}
+h2{font:700 11pt/1.2 Roboto,sans-serif;color:var(--esgi);margin:0 0 1.1mm;display:flex;align-items:center;gap:2mm}
+h2::before{content:"";flex:none;width:3.2mm;height:3.2mm;background:var(--perv);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+section{margin:0 0 2.2mm}
+p{margin:0 0 1.2mm}
+ul{margin:0;padding-left:4.5mm}
+li{margin:0 0 .3mm}
+li::marker{color:var(--perv)}
+.q{background:var(--pervc);border:.35mm solid var(--charbon);border-radius:2mm;padding:2.2mm 4mm;font:500 10pt/1.32 Roboto,sans-serif;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+table{width:100%;border-collapse:separate;border-spacing:0;font:400 8.7pt/1.3 Roboto,sans-serif;margin:1.2mm 0 1.4mm;background:#fff;border:.3mm solid #E6DDCF;border-radius:2mm;overflow:hidden}
+th{background:var(--perv);color:var(--charbon);text-align:left;padding:1.4mm 3mm;font-weight:700}
+td{padding:1.2mm 3mm;border-top:.3mm solid #EFE7DA}
+.chip{display:inline-block;font:700 8.5pt/1 Roboto,sans-serif;color:var(--charbon);padding:1mm 2mm;border-radius:1.2mm;box-shadow:inset 0 0 0 .25mm var(--charbon)}
+.elm{background:var(--elm)}.res{background:var(--res)}.ts{background:var(--ts)}
+.foot{position:absolute;left:14mm;right:14mm;bottom:4.5mm;display:flex;justify-content:space-between;font:400 8pt Roboto,sans-serif;color:var(--gris)}
+.bgdeco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<article class="page" id="page" aria-label="Fiche scientifique">
+<svg class="bgdeco" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M150 310 C165 292 185 296 196 282 S212 264 222 262" fill="none" stroke="#C9D4F8" stroke-width="9" stroke-linecap="round"/>
+</svg>
+<header class="hdr">
+  <svg viewBox="0 0 210 40" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <g fill="none" stroke="#BCCBF3" stroke-width="7.5" stroke-linecap="round">
+      <path d="M138 50 C148 34 160 38 168 26 S182 8 190 -6"/>
+      <path d="M160 54 C170 42 182 46 190 34 S204 22 216 22"/>
+      <path d="M122 -8 C130 4 142 6 152 -2"/>
+      <path d="M118 44 C124 36 134 34 142 37"/>
+    </g>
+    <path d="M160,6 C161,9 161,9 164,10 C161,11 161,11 160,14 C159,11 159,11 156,10 C159,9 159,9 160,6Z" fill="#F5EDE1" stroke="#F5EDE1" stroke-width=".9" stroke-linejoin="round"/>
+    <path d="M150,27 C150.5,28.5 150.5,28.5 152,29 C150.5,29.5 150.5,29.5 150,31 C149.5,29.5 149.5,29.5 148,29 C149.5,28.5 149.5,28.5 150,27Z" fill="#F5EDE1" stroke="#F5EDE1" stroke-width=".5" stroke-linejoin="round"/>
+  </svg>
+  <p class="kicker">FICHE SCIENTIFIQUE</p>
+  <h1>Programmation fonctionnelle appliquée au Web avec Elm, ReScript et TypeScript</h1>
+  <p class="meta">Projet FYC · 5IW2 · ESGI Paris · 2026-2027</p>
+  <div class="logo"><img src="esgi-logo.png" alt="Logo de l'ESGI"></div>
+</header>
+
+<main>
+  <div class="card">
+    <div class="row"><p><span class="lab">Équipe :</span> Ilia CHOUMITZKY, Wilson SAN, Mohed ABBAS, Iles ASMA</p><p><span class="lab">Mentor :</span> Amin Nairi</p></div>
+    <p><span class="lab">Mots-clés :</span> programmation fonctionnelle · fonctions pures · immuabilité · effets de bord · typage statique · Elm · ReScript · TypeScript · développement Web</p>
+  </div>
+
+  <section>
+    <h2>Résumé</h2>
+    <ul>
+      <li><span class="lab">Ce que c'est :</span> un cours sur l'application des principes fonctionnels au développement Web.</li>
+      <li><span class="lab">Comment :</span> d'abord les concepts (fonctions pures, immuabilité, effets de bord, ordre supérieur, composition), puis 3 technologies aux philosophies différentes.</li>
+      <li><span class="lab">Ce que ça apporte :</span> une comparaison concrète via la même Todo List codée dans les 3 langages, pour savoir quand choisir lequel.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Contexte</h2>
+    <ul>
+      <li>Les applications Web modernes ont beaucoup d'états à gérer : formulaires, session, API, panier, navigation, états de chargement et d'erreur.</li>
+      <li>Quand ces états sont mal maîtrisés, on obtient des bugs typiques : donnée périmée, modification à deux endroits, état incohérent après une erreur réseau.</li>
+      <li>La programmation fonctionnelle rend les transformations explicites et prévisibles.</li>
+      <li>Il existe un « spectre » d'outils : <span class="lab">Elm</span>, fonctionnel strict ; <span class="lab">ReScript</span>, intermédiaire, typage fort et interopérabilité JavaScript ; <span class="lab">TypeScript</span>, flexible, le style fonctionnel y est possible mais pas imposé.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Problématique</h2>
+    <p class="q">Comment les principes de la programmation fonctionnelle rendent-ils les applications Web plus fiables et plus faciles à maintenir, et comment choisir entre Elm, ReScript et TypeScript selon le contexte ?</p>
+  </section>
+
+  <section>
+    <h2>Objectifs pédagogiques</h2>
+    <p>À l'issue du cours, l'apprenant sera capable de :</p>
+    <ul>
+      <li><span class="lab">Expliquer</span> les principes fondamentaux de la programmation fonctionnelle.</li>
+      <li><span class="lab">Identifier</span> et isoler les effets de bord dans une application Web.</li>
+      <li><span class="lab">Implémenter</span> une fonctionnalité en respectant l'immuabilité (Todo List).</li>
+      <li><span class="lab">Comparer</span> Elm, ReScript et TypeScript selon des critères définis.</li>
+      <li><span class="lab">Justifier</span> un choix technologique selon un contexte de projet.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>État de l'art</h2>
+    <ul>
+      <li><span class="lab">Elm :</span> créé par Evan Czaplicki (2012), connu pour The Elm Architecture (Model / View / Update), qui a inspiré Redux.</li>
+      <li><span class="lab">ReScript :</span> issu de BuckleScript/ReasonML, écosystème OCaml, orienté React.</li>
+      <li><span class="lab">TypeScript :</span> Microsoft (2012), très largement adopté en entreprise.</li>
+      <li><span class="lab">Tendance générale :</span> le style fonctionnel se diffuse même dans les langages non fonctionnels (hooks React, état immuable).</li>
+    </ul>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Méthodologie</h2>
+      <ul>
+        <li><span class="lab">Sources :</span> documentations officielles, livres, articles.</li>
+        <li><span class="lab">Critères de comparaison :</span> typage, immuabilité, gestion des erreurs, apprentissage, écosystème, interopérabilité JavaScript et React.</li>
+        <li><span class="lab">Expérimentation :</span> même Todo List dans les 3 langages, puis observation du code, des erreurs de compilation et de la lisibilité.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Public cible et prérequis</h2>
+      <ul>
+        <li>Niveau Bac+3 en développement.</li>
+        <li>Bases de JavaScript et notions de développement Web front-end.</li>
+        <li>Aucune connaissance préalable en programmation fonctionnelle.</li>
+      </ul>
+    </section>
+  </div>
+
+  <section>
+    <h2>Résultats et apports</h2>
+    <p>Pas de « meilleur » langage absolu : c'est un compromis entre garanties strictes et intégration à l'existant.</p>
+    <table>
+      <thead><tr><th style="width:34mm">Langage</th><th>Contexte recommandé</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip elm">Elm</span></td><td>Projet neuf où la fiabilité est prioritaire</td></tr>
+        <tr><td><span class="chip res">ReScript</span></td><td>Équipe React qui veut plus de sûreté</td></tr>
+        <tr><td><span class="chip ts">TypeScript</span></td><td>Projet existant ou grande équipe, pour une adoption progressive</td></tr>
+      </tbody>
+    </table>
+    <p>Les principes fonctionnels sont utiles quel que soit le langage.</p>
+  </section>
+</main>
+<footer class="foot"><span>FYC 2026-2027 · Programmation fonctionnelle appliquée au Web</span><span>1</span></footer>
+</article>
+</div>
+<script>
+function fit(){const p=document.getElementById("page"),st=document.getElementById("stage");
+  const s=Math.min((innerWidth-32)/p.offsetWidth,(innerHeight-32)/p.offsetHeight);
+  p.style.transform=`scale(${s})`;st.style.width=p.offsetWidth*s+"px";st.style.height=p.offsetHeight*s+"px";}
+addEventListener("resize",fit);document.fonts.ready.then(fit);fit();
+addEventListener("beforeprint",()=>{document.getElementById("page").style.transform="none";});
+addEventListener("afterprint",fit);
+</script>
+</body>
+</html>

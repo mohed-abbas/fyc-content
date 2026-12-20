@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster FYC · Elm, ReScript ou TypeScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&family=Roboto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+@page{size:841mm 594mm;margin:0}
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--pervc:#DCE3FB;--wave:#BCCBF3;--esgi:#017AA4;--gris:#6B645B;
+  --elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E;--body:24pt;--small:20pt;--refs:18pt;--mono:18pt}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;background:#D9D4CC}
+.stage{position:relative;margin:0 auto}
+.poster{position:absolute;top:0;left:0;transform-origin:0 0;width:841mm;height:594mm;background:var(--creme);overflow:hidden;
+  font-family:'Roboto Serif',Georgia,serif;color:var(--charbon);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{html,body{background:none;margin:0}.stage{width:841mm!important;height:594mm!important;margin:0!important;overflow:hidden}.poster{position:relative;transform:none!important}}
+
+/* header */
+.hdr{position:absolute;left:0;top:0;right:0;height:114mm;background:var(--perv);padding:13mm 20mm 0;overflow:hidden}
+.hdr svg{position:absolute;inset:0;width:100%;height:100%}
+.ttl{position:relative;font:700 84pt/1.02 Roboto,sans-serif;letter-spacing:-.4pt;max-width:calc(100% - 128mm);margin:0}
+.mem{position:relative;font:400 26pt/1.3 Roboto,sans-serif;margin:5mm 0 0;max-width:calc(100% - 128mm)}
+.mem b{font-weight:700}
+.logo{position:absolute;right:20mm;top:13mm;width:92mm;height:66mm;background:#fff;border-radius:5mm;display:flex;align-items:center;justify-content:center}
+.logo img{width:84%}
+.bg{position:absolute;inset:0;width:100%;height:100%}
+
+/* layout */
+.body{position:absolute;left:20mm;right:20mm;top:126mm;bottom:16mm;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10mm}
+.col{display:flex;flex-direction:column;gap:10mm;min-height:0;min-width:0}
+.box{background:#fff;border:.5mm solid #E6DDCF;border-radius:5mm;padding:9mm 11mm;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.grow{flex:1 1 0}.fixed{flex:none}
+h2{font:700 36pt/1.1 Roboto,sans-serif;color:var(--esgi);display:flex;align-items:center;gap:5mm;margin:0 0 6mm}
+.n{flex:none;width:15mm;height:15mm;border-radius:50%;background:var(--perv);color:var(--charbon);font:700 21pt/1 Roboto,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+p{margin:0 0 4mm}
+.b{font-size:var(--body);line-height:1.3}
+.sm{font-size:var(--small);line-height:1.3}
+.box > :last-child{margin-bottom:0}
+.lab{font-family:Roboto,sans-serif;font-weight:700}
+ul.bl{margin:0 0 4mm;padding-left:8mm}
+ul.bl li{font-size:var(--small);line-height:1.3;margin-bottom:2mm}
+.chip{display:inline-block;font:700 18pt/1 Roboto,sans-serif;color:var(--charbon);padding:2.2mm 4mm;border-radius:2.5mm;white-space:nowrap;box-shadow:inset 0 0 0 .4mm var(--charbon)}
+.term .chip{box-shadow:none}
+.elm{background:var(--elm)}.res{background:var(--res)}.ts{background:var(--ts)}
+code{font-family:'Roboto Mono',monospace;font-size:.92em}
+
+/* plan */
+.plan{display:flex;flex-direction:column;gap:4.5mm}
+.pi{display:grid;grid-template-columns:12mm minmax(0,1fr);gap:5mm;align-items:start}
+.pn{width:12mm;height:12mm;border-radius:2.5mm;background:var(--charbon);color:var(--creme);font:700 18pt/1 Roboto,sans-serif;display:flex;align-items:center;justify-content:center}
+.pt{font:700 var(--small)/1.25 Roboto,sans-serif;margin:0 0 1mm}
+.pd{margin:0}
+.notions{margin-top:5mm}
+
+/* terminal */
+.term{background:var(--charbon);border-radius:4mm;padding:7mm 8mm;display:flex;flex-direction:column;gap:6mm;margin:0 0 5mm}
+.trow{display:grid;grid-template-columns:36mm minmax(0,1fr);gap:5mm;align-items:start}
+.trow .chip{width:36mm;text-align:center;padding-left:0;padding-right:0}
+.mono{font:400 var(--mono)/1.35 'Roboto Mono',monospace;color:var(--creme);white-space:pre;margin:0}
+.mono .k{color:var(--perv)}
+.mono .s{color:#E8D9B8}
+.err{font:500 var(--mono)/1.35 'Roboto Mono',monospace;margin:1.5mm 0 0;color:var(--charbon);background:var(--pervc);border-radius:1.5mm;padding:.8mm 3mm;display:inline-block}
+
+/* results */
+.sc{border-collapse:separate;border-spacing:1.4mm;font:400 var(--small)/1.2 Roboto,sans-serif;width:calc(100% + 2.8mm);margin:-1.4mm -1.4mm 3mm}
+.sc th{font:700 16pt Roboto,sans-serif;text-align:center;padding-bottom:1mm}
+.sc th:first-child{text-align:left;color:var(--esgi);font-size:18pt}
+.sc td.v{text-align:center;font-weight:700;width:24mm;border-radius:1.5mm;padding:1.2mm 0}
+.v2{background:#E6EBFC}.v3{background:#C9D4F8}.v4{background:#A7BAF4}.v5{background:var(--perv)}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7mm;align-items:center;margin:0 0 3mm}
+.big{font:700 64pt/1 Roboto,sans-serif;color:var(--esgi)}
+.bt{font:700 17pt/1.2 Roboto,sans-serif;margin-bottom:2.5mm}
+.bar{display:grid;grid-template-columns:26mm minmax(0,1fr);gap:3mm;align-items:center;font:400 17pt Roboto,sans-serif;margin-bottom:2mm}
+.bf{height:8mm;border-radius:1.5mm;display:flex;align-items:center;justify-content:flex-end;padding-right:2mm;font:700 16pt Roboto,sans-serif}
+.src{font:400 15pt/1.25 Roboto,sans-serif;color:var(--gris);margin:0 0 3mm}
+
+/* conclusion */
+.vd{display:flex;flex-direction:column;gap:3mm;margin:0 0 5mm}
+.vc{background:var(--creme);border-radius:3mm;padding:3.5mm 5mm}
+.vc .head{display:flex;align-items:center;gap:3mm;margin-bottom:1.5mm}
+.vc .when{font:700 var(--small)/1.2 Roboto,sans-serif}
+.vc p{margin:0}
+.key{font-family:Roboto,sans-serif;font-weight:700;color:var(--charbon)}
+
+/* refs, merci */
+ol.refs{margin:0;padding-left:9mm;font-size:var(--refs);line-height:1.28}
+ol.refs li{margin-bottom:2mm}
+.mer{display:flex;gap:8mm;align-items:center}
+.mer p{flex:1;margin:0}
+.mer .lg{flex:none;width:34mm}
+.mer .lg img{width:100%;display:block}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<article class="poster" id="poster" aria-label="Poster FYC">
+
+<svg class="bg" viewBox="0 0 841 594" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 566 C160 650 330 420 520 506 S760 610 900 430" fill="none" stroke="#C9D4F8" stroke-width="64" stroke-linecap="round"/>
+  <path id="s1" d="M826,573 C827.8,578.2 827.8,578.2 833,580 C827.8,581.8 827.8,581.8 826,587 C824.2,581.8 824.2,581.8 819,580 C824.2,578.2 824.2,578.2 826,573Z" fill="#809AEF" stroke="#809AEF" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M10,123 C11.3,126.7 11.3,126.7 15,128 C11.3,129.3 11.3,129.3 10,133 C8.7,129.3 8.7,129.3 5,128 C8.7,126.7 8.7,126.7 10,123Z" fill="#809AEF" stroke="#809AEF" stroke-width="1.1" stroke-linejoin="round"/>
+</svg>
+
+<header class="hdr">
+  <svg viewBox="0 0 841 114" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    <g fill="none" stroke="#BCCBF3" stroke-width="30" stroke-linecap="round">
+      <path d="M585 165 C625 100 690 118 728 66 S790 -6 830 -40"/>
+      <path d="M690 175 C735 128 790 140 828 92 S890 40 940 36"/>
+      <path d="M500 150 C530 116 575 108 612 120"/>
+      <path d="M452 -40 C488 8 548 22 598 -16"/>
+      <path d="M640 -30 C664 2 700 6 728 -12"/>
+    </g>
+    <path d="M668,24 C671.6,34.4 671.6,34.4 682,38 C671.6,41.6 671.6,41.6 668,52 C664.4,41.6 664.4,41.6 654,38 C664.4,34.4 664.4,34.4 668,24Z" fill="#F5EDE1" stroke="#F5EDE1" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M630,75 C631.8,80.2 631.8,80.2 637,82 C631.8,83.8 631.8,83.8 630,89 C628.2,83.8 628.2,83.8 623,82 C628.2,80.2 628.2,80.2 630,75Z" fill="#F5EDE1" stroke="#F5EDE1" stroke-width="1.5" stroke-linejoin="round"/>
+  </svg>
+  <h1 class="ttl">Elm, ReScript ou TypeScript : quel langage fonctionnel pour quel projet front‑end ?</h1>
+  <p class="mem"><b>Ilia Choumitzky · Wilson San · Mohed Abbas · Iles Asma</b> — 5IW2, ESGI Paris · [adresse de contact]</p>
+  <div class="logo"><img src="esgi-logo.png" alt="Logo de l'ESGI, École supérieure de génie informatique"></div>
+</header>
+
+<div class="body">
+  <!-- colonne 1 -->
+  <div class="col">
+    <section class="box grow">
+      <h2><span class="n">1</span>Introduction</h2>
+      <p class="b">JavaScript laisse passer jusqu'à l'exécution des erreurs qu'un compilateur aurait pu bloquer : la valeur <code>null</code> oubliée, l'objet modifié par erreur, le cas non traité.</p>
+      <p class="b">La programmation fonctionnelle typée y répond avec des données immuables, des fonctions pures et un compilateur qui refuse le code incomplet. Elm, ReScript et TypeScript l'appliquent dans le navigateur, avec des compromis très différents.</p>
+      <p class="b">Notre cours s'adresse aux développeurs web qui connaissent déjà JavaScript. Il ne désigne pas de gagnant. À la fin, l'apprenant sait :</p>
+      <ul class="bl">
+        <li>écrire un même composant dans les trois langages ;</li>
+        <li>lire et corriger les erreurs de chaque compilateur ;</li>
+        <li>justifier son choix selon le projet et l'équipe.</li>
+      </ul>
+    </section>
+    <section class="box fixed">
+      <h2><span class="n">2</span>Plan du cours</h2>
+      <div class="plan">
+        <div class="pi"><div class="pn">1</div><div><p class="pt">Les bases fonctionnelles</p><p class="pd sm">Fonctions pures, immuabilité, types algébriques : le vocabulaire commun.</p></div></div>
+        <div class="pi"><div class="pn">2</div><div><p class="pt">Elm</p><p class="pd sm">L'architecture Model, Update, View et un compilateur qui n'oublie aucun cas.</p></div></div>
+        <div class="pi"><div class="pn">3</div><div><p class="pt">ReScript</p><p class="pd sm">Le typage d'OCaml, compilé en JavaScript lisible et branché sur React.</p></div></div>
+        <div class="pi"><div class="pn">4</div><div><p class="pt">TypeScript fonctionnel</p><p class="pd sm">Mode strict, unions discriminées, immuabilité par discipline.</p></div></div>
+        <div class="pi"><div class="pn">5</div><div><p class="pt">Comparaison</p><p class="pd sm">Six critères et un cas pratique commun pour choisir en connaissance de cause.</p></div></div>
+      </div>
+      <p class="sm notions"><span class="lab">Notions clés :</span> fonction pure · immuabilité · type somme · pattern matching · inférence de types</p>
+    </section>
+  </div>
+
+  <!-- colonne 2 -->
+  <div class="col">
+    <section class="box fixed">
+      <h2><span class="n">3</span>Cas pratique : la Todo List</h2>
+      <p class="b">On ajoute un statut « Archivée » aux tâches, puis on oublie de le traiter dans l'affichage. Même oubli, trois réactions :</p>
+      <div class="term" role="group" aria-label="Le même oubli dans les trois langages">
+        <div class="trow"><span class="chip elm">Elm</span><div>
+<pre class="mono"><span class="k">case</span> statut <span class="k">of</span>
+  Active -&gt; <span class="s">"À faire"</span>
+  Faite  -&gt; <span class="s">"Faite"</span></pre>
+          <p class="err">✗ Missing possibilities include: Archivee</p></div></div>
+        <div class="trow"><span class="chip res">ReScript</span><div>
+<pre class="mono"><span class="k">switch</span> statut {
+| Active =&gt; <span class="s">"À faire"</span>
+| Faite  =&gt; <span class="s">"Faite"</span> }</pre>
+          <p class="err">⚠ Warning 8 … for example: Archivee</p></div></div>
+        <div class="trow"><span class="chip ts">TypeScript</span><div>
+<pre class="mono"><span class="k">switch</span> (statut) {
+  <span class="k">case</span> <span class="s">"active"</span>: <span class="k">return</span> <span class="s">"À faire"</span>;
+  <span class="k">case</span> <span class="s">"faite"</span>:  <span class="k">return</span> <span class="s">"Faite"</span>; }</pre>
+          <p class="err">✗ TS2366, en mode strict seulement</p></div></div>
+      </div>
+      <p class="sm"><span class="key">Elm refuse de compiler. ReScript avertit. TypeScript ne bloque qu'en mode strict</span> ; sinon, l'interface affiche « undefined ».</p>
+    </section>
+    <section class="box grow">
+      <h2><span class="n">4</span>Résultats</h2>
+      <table class="sc">
+        <thead><tr><th>Note d'équipe sur 5</th><th><span class="chip elm" style="font-size:15pt;padding:1.6mm 2.6mm">Elm</span></th><th><span class="chip res" style="font-size:15pt;padding:1.6mm 2.6mm">ReScript</span></th><th><span class="chip ts" style="font-size:15pt;padding:1.6mm 2.6mm">TypeScript</span></th></tr></thead>
+        <tbody>
+          <tr><td>Typage</td><td class="v v5">5</td><td class="v v5">5</td><td class="v v4">4</td></tr>
+          <tr><td>Immuabilité</td><td class="v v5">5</td><td class="v v4">4</td><td class="v v2">2</td></tr>
+          <tr><td>Gestion des erreurs</td><td class="v v5">5</td><td class="v v4">4</td><td class="v v3">3</td></tr>
+          <tr><td>Apprentissage</td><td class="v v2">2</td><td class="v v3">3</td><td class="v v4">4</td></tr>
+          <tr><td>Écosystème</td><td class="v v2">2</td><td class="v v4">4</td><td class="v v5">5</td></tr>
+          <tr><td>Interopérabilité JS / React</td><td class="v v2">2</td><td class="v v5">5</td><td class="v v5">5</td></tr>
+        </tbody>
+      </table>
+      <div class="stat">
+        <div class="big">÷ 12</div>
+        <div>
+          <div class="bt">TypeScript 7, réécrit en Go : compilation de VS Code (secondes)</div>
+          <div class="bar"><span>Avant</span><div class="bf" style="width:100%;background:#C9D4F8">125,7</div></div>
+          <div class="bar"><span>TS 7</span><div class="bf" style="width:8.4%;min-width:17mm;background:var(--esgi);color:#fff">10,6</div></div>
+        </div>
+      </div>
+      <p class="src">Source : Microsoft, annonce de TypeScript 7, 8 juillet 2026.</p>
+      <p class="sm"><span class="key">Une appréciation d'équipe, pas une mesure.</span> Elm mène sur les garanties, TypeScript sur l'écosystème et l'intégration.</p>
+    </section>
+  </div>
+
+  <!-- colonne 3 -->
+  <div class="col">
+    <section class="box grow">
+      <h2><span class="n">5</span>Conclusion</h2>
+      <div class="vd">
+        <div class="vc"><div class="head"><span class="chip elm">Elm</span><span class="when">quand la fiabilité prime</span></div><p class="sm">Le typage strict compense un écosystème réduit.</p></div>
+        <div class="vc"><div class="head"><span class="chip res">ReScript</span><span class="when">quand l'équipe est sur React</span></div><p class="sm">Plus de sécurité, sans réécrire le JavaScript existant.</p></div>
+        <div class="vc"><div class="head"><span class="chip ts">TypeScript</span><span class="when">dans la majorité des cas</span></div><p class="sm">Code existant et recrutement facile, en mode strict.</p></div>
+      </div>
+      <p class="b">Le bon choix dépend moins du langage que du projet : ses objectifs, l'équipe qui le maintient et ses contraintes.</p>
+    </section>
+    <section class="box fixed">
+      <h2><span class="n">6</span>Pour aller plus loin</h2>
+      <ul class="bl">
+        <li>Gleam et PureScript, d'autres langages fonctionnels compilés en JavaScript.</li>
+        <li>Effect, pour structurer les effets de bord en TypeScript.</li>
+      </ul>
+    </section>
+    <section class="box fixed">
+      <h2><span class="n">7</span>Références</h2>
+      <ol class="refs">
+        <li>Hughes, J. (1989). Why functional programming matters. <i>The Computer Journal, 32</i>(2), 98–107.</li>
+        <li>Czaplicki, E. (2012). <i>Elm: Concurrent FRP for functional GUIs</i> [Mémoire]. Harvard University.</li>
+        <li>ReScript Association. (2025). <i>ReScript language manual</i>. https://rescript-lang.org/docs/manual</li>
+        <li>Microsoft. (2026). <i>TypeScript handbook</i>. https://www.typescriptlang.org/docs/handbook</li>
+      </ol>
+    </section>
+    <section class="box fixed">
+      <h2><span class="n">8</span>Remerciements</h2>
+      <div class="mer"><p class="sm">Merci à Amin Nairi pour son suivi, à l'équipe pédagogique FYC de l'ESGI Paris et aux communautés Elm et ReScript.</p><div class="lg"><img src="esgi-logo.png" alt="Logo de l'ESGI"></div></div>
+    </section>
+  </div>
+</div>
+</article>
+</div>
+<script>
+function fit(){const p=document.getElementById("poster"),st=document.getElementById("stage");
+  const s=Math.min((innerWidth-32)/p.offsetWidth,(innerHeight-32)/p.offsetHeight);
+  p.style.transform=`scale(${s})`;st.style.width=p.offsetWidth*s+"px";st.style.height=p.offsetHeight*s+"px";st.style.marginTop="16px";}
+addEventListener("resize",fit);document.fonts.ready.then(fit);fit();
+addEventListener("beforeprint",()=>{document.getElementById("poster").style.transform="none";});
+addEventListener("afterprint",fit);
+</script>
+</body>
+</html>

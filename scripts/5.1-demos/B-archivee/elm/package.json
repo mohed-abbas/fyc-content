@@ -1,0 +1,7 @@
+{
+  "name": "demo-archivee-elm",
+  "private": true,
+  "devDependencies": {
+    "elm": "0.19.3-0"
+  }
+}

@@ -1,0 +1,34 @@
+[0:00] Bonjour à tous et à toutes et bienvenue dans ce cours sur la programmation fonctionnelle,
+[0:04] Appliquer Web.
+[0:06] En développant Fronten, les états mutables et les erreurs de type nul ou undefined sont la première cause de bug.
+[0:12] La programmation fonctionnelle résout ce problème à la racine, grâce à trois principes.
+[0:17] Les mutabilités, les fonctions pures et le typage fort.
+[0:21] Dans cette démo, on compare trois langages pour gérer le même composant.
+[0:25] ELM, Outscript et TypeScript.
+[0:27] Nous allons commencer avec son nom d'installation de ELM.
+[0:33] Avec un point de tirer le gel.
+[0:39] En fait, on va devoir l'initier.
+[0:48] Et ça va nous créer un dossier source dans lequel on va créer notre premier fichier et mettre notre code des exemples.
+[0:57] N'oublions pas d'enregistrer le fichier.
+[1:09] Et ensuite, pour l'exécuter, il va falloir le compiler avant de lancer le service.
+[1:14] Cela va nous créer un dossier index.html.
+[1:28] Simple, avec du script intégré.
+[1:34] Ensuite, on va lancer la commande ELM Reactors pour lancer le serveur.
+[1:39] Pour voir que le code fonctionne correctement.
+[1:47] Ensuite, pour notre code, il est structuré comme si avec, au début, les états, les actions.
+[1:56] Ensuite, les mises à jour de tête faite.
+[1:59] Nous avons ici un type message.
+[2:06] Qui est un type d'union, un type variant.
+[2:10] Et qui est surtout une énumération stricte de tous les éléments possibles de notre application.
+[2:14] Au lieu de passer de simples chaînes de caractères comme incrémentes, entre guillemets, on définit un type surméliore.
+[2:22] Et son avantage majeur est que le compilateur force la fonction update à traiter exhaustivement chaque valeur définie dans message.
+[2:31] Il est mathématiquement impossible de déclencher une action non prévue.
+[2:34] Notre type alias, ensuite, est une structure de données 100% immédiable.
+[2:43] Et dans notre partie update, c'est une fonction pure prenant l'ancien état.
+[2:48] Et le type MSG, puis en renvoyant le nouvel état sans jamais modifier l'ancien.
+[2:53] Et ensuite, l'application et l'architecture et ELM fait en sorte que tout soit encapsulé dans le cycle de vie d'une application.
+[3:08] Du coup, pour finir, ELM, c'est un langage fonctionnel.
+[3:13] C'est un langage fonctionnel pur.
+[3:16] Pas de variable mutable et pas d'exception non rattrapée.
+[3:19] Tout repose sur son architecture un modèle imitable, des types messages et une fonction des dates pures.
+[3:26] Si votre code compile en ELM, votre application ne crèchera jamais en production.

@@ -1,0 +1,65 @@
+open Taches
+
+type etat = {
+  taches: array<tache>,
+  prochainId: int,
+}
+
+// Les actions, comme le type Msg en Elm.
+type action = Ajouter(string)
+
+// Le reducer joue le rôle de update en Elm.
+let reducteur = (etat, action) =>
+  switch action {
+  | Ajouter(titre) => {
+      taches: [...etat.taches, {id: etat.prochainId, titre, statut: Active}],
+      prochainId: etat.prochainId + 1,
+    }
+  }
+
+let initial = {
+  taches: [
+    {id: 1, titre: "Faire les courses", statut: Active},
+    {id: 2, titre: "Réviser ReScript", statut: Faite},
+  ],
+  prochainId: 3,
+}
+
+@react.component
+let make = () => {
+  let (etat, envoyer) = React.useReducer(reducteur, initial)
+  let (saisie, setSaisie) = React.useState(() => "")
+
+  let surEnvoi = evenement => {
+    ReactEvent.Form.preventDefault(evenement)
+    if String.trim(saisie) != "" {
+      envoyer(Ajouter(String.trim(saisie)))
+      setSaisie(_ => "")
+    }
+  }
+
+  <div className="app">
+    <h1> {React.string("Mes tâches")} </h1>
+    <form onSubmit=surEnvoi>
+      <input
+        placeholder="Nouvelle tâche"
+        value=saisie
+        onChange={evenement => {
+          let texte = ReactEvent.Form.target(evenement)["value"]
+          setSaisie(_ => texte)
+        }}
+      />
+      <button> {React.string("Ajouter")} </button>
+    </form>
+    <ul>
+      {etat.taches
+      ->Array.map(tache =>
+        <li key={Int.toString(tache.id)} className={tache.statut == Faite ? "faite" : ""}>
+          <span className="titre"> {React.string(tache.titre)} </span>
+          <span className="statut"> {React.string(libelle(tache.statut))} </span>
+        </li>
+      )
+      ->React.array}
+    </ul>
+  </div>
+}

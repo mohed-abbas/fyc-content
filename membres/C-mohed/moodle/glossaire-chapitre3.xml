@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GLOSSARY>
+  <INFO>
+    <NAME>Glossaire</NAME>
+    <INTRO></INTRO>
+    <INTROFORMAT>1</INTROFORMAT>
+    <ALLOWDUPLICATEDENTRIES>0</ALLOWDUPLICATEDENTRIES>
+    <DISPLAYFORMAT>dictionary</DISPLAYFORMAT>
+    <SHOWSPECIAL>1</SHOWSPECIAL>
+    <SHOWALPHABET>1</SHOWALPHABET>
+    <SHOWALL>1</SHOWALL>
+    <ALLOWCOMMENTS>0</ALLOWCOMMENTS>
+    <USEDYNALINK>1</USEDYNALINK>
+    <DEFAULTAPPROVAL>1</DEFAULTAPPROVAL>
+    <GLOBALGLOSSARY>0</GLOBALGLOSSARY>
+    <ENTBYPAGE>10</ENTBYPAGE>
+    <ENTRIES>
+    <ENTRY>
+      <CONCEPT>OCaml</CONCEPT>
+      <DEFINITION>&lt;p&gt;Langage fonctionnel typé créé en 1996 à l&#x27;Inria. Son système de types, avec types somme, inférence et vérification d&#x27;exhaustivité, est celui que reprend ReScript.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>option</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type ReScript d&#x27;une valeur qui peut manquer : &lt;code&gt;Some(valeur)&lt;/code&gt; ou &lt;code&gt;None&lt;/code&gt;. L&#x27;équivalent de &lt;code&gt;Maybe&lt;/code&gt; en Elm. Dans le JavaScript produit, &lt;code&gt;None&lt;/code&gt; devient &lt;code&gt;undefined&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Inférence de types</CONCEPT>
+      <DEFINITION>&lt;p&gt;Capacité du compilateur à déduire les types à partir du code, sans annotation. En ReScript et en Elm, la plupart des types n&#x27;ont pas besoin d&#x27;être écrits ; le code reste entièrement vérifié.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>inférence</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Pipe</CONCEPT>
+      <DEFINITION>&lt;p&gt;Opérateur qui passe une valeur en argument d&#x27;une fonction, pour lire un traitement dans l&#x27;ordre. En ReScript, &lt;code&gt;-&amp;gt;&lt;/code&gt; la passe en premier argument : &lt;code&gt;taches-&amp;gt;Array.filter(f)&lt;/code&gt; vaut &lt;code&gt;Array.filter(taches, f)&lt;/code&gt;. En Elm, &lt;code&gt;|&amp;gt;&lt;/code&gt; la passe en dernier argument.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>opérateur pipe</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Record</CONCEPT>
+      <DEFINITION>&lt;p&gt;Objet ReScript dont les champs sont fixés par un type (&lt;code&gt;{id: int, titre: string, statut: statut}&lt;/code&gt;). Ses champs sont immuables, sauf s&#x27;ils sont déclarés &lt;code&gt;mutable&lt;/code&gt; ; on crée une copie modifiée avec &lt;code&gt;{...tache, statut: Faite}&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>records</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Constructeur</CONCEPT>
+      <DEFINITION>&lt;p&gt;Nom d&#x27;un cas d&#x27;un type somme, avec une majuscule : &lt;code&gt;Active&lt;/code&gt;, &lt;code&gt;Faite&lt;/code&gt;, &lt;code&gt;Archivee&lt;/code&gt;. Un constructeur peut porter une valeur, comme &lt;code&gt;Basculer(int)&lt;/code&gt; en ReScript ou &lt;code&gt;Basculer Int&lt;/code&gt; en Elm.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>constructeurs</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Avertissement 8</CONCEPT>
+      <DEFINITION>&lt;p&gt;Avertissement du compilateur ReScript (hérité d&#x27;OCaml) pour un &lt;code&gt;switch&lt;/code&gt; non exhaustif : « You forgot to handle a possible case here ». Il ne bloque pas la compilation, sauf avec &lt;code&gt;&quot;warnings&quot;: {&quot;error&quot;: &quot;+8&quot;}&lt;/code&gt; dans &lt;code&gt;rescript.json&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>warning 8</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Match_failure</CONCEPT>
+      <DEFINITION>&lt;p&gt;Exception levée à l&#x27;exécution par un &lt;code&gt;switch&lt;/code&gt; ReScript qui reçoit un cas non traité. C&#x27;est ce qui arrive quand l&#x27;avertissement 8 a été ignoré.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Binding</CONCEPT>
+      <DEFINITION>&lt;p&gt;Déclaration qui rend une fonction ou un composant JavaScript utilisable dans un autre langage. En ReScript : &lt;code&gt;external&lt;/code&gt;, un nom, un type, et souvent &lt;code&gt;@module&lt;/code&gt;. Le compilateur croit le type annoncé sans lire le JavaScript : un binding est une promesse.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>bindings</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Reducer</CONCEPT>
+      <DEFINITION>&lt;p&gt;Fonction qui reçoit l&#x27;état et une action, et renvoie un nouvel état, sans rien modifier. React l&#x27;utilise avec &lt;code&gt;useReducer&lt;/code&gt; ; c&#x27;est l&#x27;équivalent de &lt;code&gt;update&lt;/code&gt; en Elm.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>réducteur</NAME></ALIAS><ALIAS><NAME>reducteur</NAME></ALIAS><ALIAS><NAME>useReducer</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    </ENTRIES>
+  </INFO>
+</GLOSSARY>

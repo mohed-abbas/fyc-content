@@ -1,0 +1,205 @@
+{
+ "video": "4.2",
+ "title": "La Todo List en TypeScript",
+ "meta": {
+  "Chapitre": "4 · TypeScript",
+  "Intervenant": "Wilson San",
+  "Durée visée": "environ 9:00 (≈ 730 mots de voix, plus le temps de frappe et de compilation)",
+  "Type": "Live coding, encadré par deux diapositives",
+  "Vient après": "4.1 TypeScript en style fonctionnel",
+  "Annonce": "Chapitre 5 · 5.1 La comparaison sur six critères, et la partie 3 du cas pratique",
+  "Objectif pour l'apprenant": "Voir la même Todo List qu'en Elm et en ReScript écrite en TypeScript et React, et voir ce que le mode strict détecte, puis ce qu'il laisse passer quand on le retire."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "Ce qu'on va construire"
+  },
+  {
+   "n": 2,
+   "title": "Le point de départ, puis basculer et supprimer"
+  },
+  {
+   "n": 3,
+   "title": "Filtrer"
+  },
+  {
+   "n": 4,
+   "title": "Le statut Archivée"
+  },
+  {
+   "n": 5,
+   "title": "Et sans le mode strict ?"
+  },
+  {
+   "n": 6,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "Ce qu'on va construire",
+   "screen": "À gauche, une capture de l'application terminée (champ de saisie, trois filtres, quatre tâches dont une archivée). À droite, le plan en quatre étapes, une par clic :\n1. Le point de départ : le modèle et le reducer\n2. Basculer et supprimer\n3. Filtrer la liste\n4. Archivée, avec et sans le mode strict",
+   "voice": [
+    "[diapositive 1] C'est la même Todo List qu'en Elm, au chapitre 2, et qu'en ReScript, au chapitre 3. Cette fois, en TypeScript et React.",
+    "[clic] On part d'un projet qui sait déjà ajouter une tâche.",
+    "[clic] On ajoute la bascule et la suppression.",
+    "[clic] Puis les filtres.",
+    "[clic] Et pour finir, le statut Archivée, une fois avec le mode strict, une fois sans, pour voir ce que TypeScript laisse passer."
+   ],
+   "words": 64,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 35,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "ecran",
+   "title": "Le point de départ, puis basculer et supprimer",
+   "screen": "Fichiers de départ : `src/taches.ts` et `src/App.tsx` (identiques à `etapes/0`). Fichiers d'arrivée : `etapes/1`.\n\nLe point de départ, dans `App.tsx` :\n\n```ts\ntype Etat = {\n  readonly taches: ReadonlyArray<Tache>;\n  readonly prochainId: number;\n};\n\ntype Action = { type: \"ajouter\"; titre: string };\n```\n\nOn ajoute deux cas à l'union :\n\n```ts\ntype Action =\n  | { type: \"ajouter\"; titre: string }\n  | { type: \"basculer\"; id: number }\n  | { type: \"supprimer\"; id: number };\n```\n\n`npx tsc` répond :\n\n```\nsrc/App.tsx:15:49 - error TS2366: Function lacks ending return statement and return type does not include 'undefined'.\n\n15 function reducteur(etat: Etat, action: Action): Etat {\n                                                   ~~~~\n```\n\nOn écrit les deux cas, puis `basculer` dans `taches.ts` :\n\n```ts\n    case \"basculer\":\n      return {\n        ...etat,\n        taches: etat.taches.map(tache =>\n          tache.id === action.id ? { ...tache, statut: basculer(tache.statut) } : tache,\n        ),\n      };\n    case \"supprimer\":\n      return { ...etat, taches: etat.taches.filter(tache => tache.id !== action.id) };\n```\n\n```ts\nexport function basculer(statut: Statut): Statut {\n  switch (statut) {\n    case \"active\":\n      return \"faite\";\n    case \"faite\":\n      return \"active\";\n  }\n}\n```\n\nDans la liste : `onClick={() => envoyer({ type: \"basculer\", id: tache.id })}` sur le titre, et un bouton `×` qui envoie `{ type: \"supprimer\", id: tache.id }`.",
+   "voice": [
+    "[écran 2] Voici le point de départ. Dans taches.ts, le modèle de la vidéo précédente : un statut en union de chaînes, une tâche aux champs readonly, et la fonction libelle.",
+    "[geste : ouvrir App.tsx, montrer Etat, Action et reducteur] Dans App.tsx, l'état est en lecture seule, et une seule action pour l'instant : ajouter. Le reducteur joue le rôle d'update en Elm : il reçoit l'état et une action, et renvoie un nouvel état. Ajouter crée une nouvelle liste avec trois points, sans push.",
+    "[geste : montrer le terminal de Vite, puis lancer npx tsc dans le second terminal] Vite affiche l'application, mais il ne vérifie pas les types : il les efface. La vérification, c'est tsc. Pour l'instant, aucune erreur.",
+    "[geste : ajouter les cas basculer et supprimer à Action, enregistrer, lancer npx tsc] J'ajoute deux actions, basculer et supprimer, qui portent un identifiant. Et je relance tsc.",
+    "[geste : montrer l'erreur TS2366 sur reducteur] Erreur TS2366 : la fonction peut se terminer sans rien renvoyer. Le switch ne traite que ajouter. C'est le mode strict, avec le type de retour Etat, qui détecte le cas oublié.",
+    "[geste : écrire les cas basculer et supprimer dans reducteur] J'écris les deux cas. Basculer : map, et la tâche concernée est recopiée avec son nouveau statut. Supprimer : filter garde toutes les autres.",
+    "[geste : écrire basculer dans taches.ts, lancer npx tsc] Dans taches.ts, basculer : un switch, active devient faite, faite redevient active. tsc ne dit plus rien.",
+    "[geste : ajouter onClick sur le titre et le bouton ×, cliquer dans le navigateur] Reste la vue : un clic sur le titre envoie basculer, la croix envoie supprimer. Vite a déjà rechargé : la tâche se barre, revient, et disparaît."
+   ],
+   "words": 210,
+   "clicks": 0,
+   "gestes": [
+    "ouvrir App.tsx, montrer Etat, Action et reducteur",
+    "montrer le terminal de Vite, puis lancer npx tsc dans le second terminal",
+    "ajouter les cas basculer et supprimer à Action, enregistrer, lancer npx tsc",
+    "montrer l'erreur TS2366 sur reducteur",
+    "écrire les cas basculer et supprimer dans reducteur",
+    "écrire basculer dans taches.ts, lancer npx tsc",
+    "ajouter onClick sur le titre et le bouton ×, cliquer dans le navigateur"
+   ],
+   "codes": 5,
+   "d": 160,
+   "start": 40
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "kind": "ecran",
+   "title": "Filtrer la liste",
+   "screen": "Fichiers d'arrivée : `etapes/2`.\n\nDans `taches.ts` :\n\n```ts\nexport type Filtre = \"toutes\" | \"actives\" | \"faites\";\n\nexport function visible(filtre: Filtre, tache: Tache): boolean {\n  switch (filtre) {\n    case \"toutes\":\n      return true;\n    case \"actives\":\n      return tache.statut === \"active\";\n    case \"faites\":\n      return tache.statut === \"faite\";\n  }\n}\n```\n\nAvec une faute de frappe volontaire (`\"fait\"`), `npx tsc` répond :\n\n```\nsrc/taches.ts:38:14 - error TS2367: This comparison appears to be unintentional because the types 'Statut' and '\"fait\"' have no overlap.\n\n38       return tache.statut === \"fait\";\n                ~~~~~~~~~~~~~~~~~~~~~~~\n```\n\nDans `App.tsx`, collés depuis `etapes/2/App.tsx` :\n\n```ts\nconst FILTRES = [\n  [\"toutes\", \"Toutes\"],\n  [\"actives\", \"Actives\"],\n  [\"faites\", \"Faites\"],\n] as const;\n```\n\n```ts\n  const [filtre, setFiltre] = useState<Filtre>(\"toutes\");\n```\n\nPuis les trois boutons, et la liste filtrée : `etat.taches.filter(tache => visible(filtre, tache)).map(…)`.",
+   "voice": [
+    "[écran 3] Troisième étape : filtrer. Un filtre a trois valeurs possibles : encore une union de chaînes.",
+    "[geste : écrire le type Filtre et la fonction visible dans taches.ts, en tapant \"fait\" au lieu de \"faite\"] La fonction visible dit si une tâche passe le filtre, une branche par filtre. Je fais exprès une faute : \"fait\", sans e.",
+    "[geste : lancer npx tsc, montrer l'erreur TS2367] TS2367 : cette comparaison ne peut jamais être vraie, un statut ne vaut jamais \"fait\". En JavaScript, le filtre Faites aurait affiché une liste vide, sans erreur.",
+    "[geste : corriger en \"faite\", lancer npx tsc] Je corrige.",
+    "[geste : coller FILTRES et le useState dans App.tsx] Dans le composant, la liste des filtres, figée avec as const, et le filtre choisi, gardé dans un useState. Son type, Filtre, interdit toute autre valeur.",
+    "[geste : coller les boutons de filtre, filtrer la liste, cliquer sur Actives, Faites, Toutes] Les trois boutons, et la liste passe par filter avant d'être affichée. Actives, Faites, Toutes : la liste suit. L'état garde toutes les tâches ; le filtre ne change que l'affichage."
+   ],
+   "words": 125,
+   "clicks": 0,
+   "gestes": [
+    "écrire le type Filtre et la fonction visible dans taches.ts, en tapant \"fait\" au lieu de \"faite\"",
+    "lancer npx tsc, montrer l'erreur TS2367",
+    "corriger en \"faite\", lancer npx tsc",
+    "coller FILTRES et le useState dans App.tsx",
+    "coller les boutons de filtre, filtrer la liste, cliquer sur Actives, Faites, Toutes"
+   ],
+   "codes": 4,
+   "d": 100,
+   "start": 200
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "kind": "ecran",
+   "title": "Ajouter Archivée",
+   "screen": "Fichiers d'arrivée : `etapes/3`.\n\n```ts\nexport type Statut = \"active\" | \"faite\" | \"archivee\";\n```\n\n`npx tsc` répond par deux erreurs :\n\n```\nsrc/taches.ts:13:42 - error TS2366: Function lacks ending return statement and return type does not include 'undefined'.\n\n13 export function libelle(statut: Statut): string {\n                                            ~~~~~~\n\nsrc/taches.ts:22:43 - error TS2366: Function lacks ending return statement and return type does not include 'undefined'.\n\n22 export function basculer(statut: Statut): Statut {\n                                             ~~~~~~\n\n\nFound 2 errors in the same file, starting at: src/taches.ts:13\n```\n\nLes deux corrections :\n\n```ts\n    case \"archivee\":\n      return \"Archivée\";\n```\n\n```ts\n    case \"archivee\":\n      return \"archivee\";\n```\n\nEt une troisième tâche de départ dans `App.tsx`, pour voir le résultat : `{ id: 3, titre: \"Ranger le bureau\", statut: \"archivee\" }`, avec `prochainId: 4`.",
+   "voice": [
+    "[écran 4] Dernière étape, comme en Elm et en ReScript : le produit évolue, on veut pouvoir archiver une tâche. J'ajoute \"archivee\" au type Statut.",
+    "[geste : ajouter \"archivee\" au type Statut, enregistrer, lancer npx tsc] Une ligne, et je relance tsc.",
+    "[geste : faire défiler les deux erreurs] Deux erreurs TS2366. La première dans libelle : quel texte pour une tâche archivée ? La seconde dans basculer : que devient-elle quand on clique dessus ? Ce sont exactement les deux endroits qu'Elm avait trouvés.",
+    "[geste : montrer la fonction visible] Et comme en Elm, visible n'est pas signalée : elle compare les statuts, elle n'en fait pas la liste.",
+    "[geste : écrire la branche \"archivee\" dans libelle, puis dans basculer, lancer npx tsc] Je réponds aux deux questions : le libellé est « Archivée », et une tâche archivée ne bascule pas. tsc ne dit plus rien.",
+    "[geste : ajouter la tâche « Ranger le bureau » archivée dans initial, regarder le navigateur] Pour la voir, j'ajoute une tâche archivée aux données de départ. Elle s'affiche, avec son libellé."
+   ],
+   "words": 124,
+   "clicks": 0,
+   "gestes": [
+    "ajouter \"archivee\" au type Statut, enregistrer, lancer npx tsc",
+    "faire défiler les deux erreurs",
+    "montrer la fonction visible",
+    "écrire la branche \"archivee\" dans libelle, puis dans basculer, lancer npx tsc",
+    "ajouter la tâche « Ranger le bureau » archivée dans initial, regarder le navigateur"
+   ],
+   "codes": 4,
+   "d": 100,
+   "start": 300
+  },
+  {
+   "id": 5,
+   "seq": 5,
+   "kind": "ecran",
+   "title": "Et sans le mode strict ?",
+   "screen": "Fichier : `tsconfig.json`, puis `src/taches.ts`. On revient à l'état de `etapes/3` à la fin.\n\nDans `tsconfig.json` : `\"strict\": false`. Puis on supprime la branche `case \"archivee\"` de `libelle`. `npx tsc` : aucune erreur. Dans le navigateur, le libellé de « Ranger le bureau » est vide : `libelle` renvoie `undefined`, et React n'affiche rien.",
+   "voice": [
+    "[écran 5] Une question reste : qu'est-ce qui a trouvé ces deux oublis ? Pas le switch : le mode strict.",
+    "[geste : passer \"strict\" à false dans tsconfig.json] Je le désactive, comme dans beaucoup de projets JavaScript qui passent à TypeScript petit à petit.",
+    "[geste : supprimer la branche \"archivee\" de libelle, lancer npx tsc] Et je supprime la branche archivee de libelle. tsc : aucune erreur.",
+    "[geste : montrer le navigateur, la pastille vide de « Ranger le bureau »] Dans le navigateur, la pastille de la tâche archivée est vide. libelle renvoie undefined, et React n'affiche rien. Pas d'erreur, pas d'avertissement : un bug silencieux, que seul un utilisateur remarquera.",
+    "[geste : remettre \"strict\" à true, lancer npx tsc, montrer l'erreur TS2366] Je remets le mode strict : l'erreur revient aussitôt.",
+    "[geste : remettre la branche \"archivee\" dans libelle, lancer npx tsc] Je remets la branche. C'est la grande différence avec Elm et ReScript : en TypeScript, cette garantie existe, mais il faut l'activer, et la garder activée."
+   ],
+   "words": 113,
+   "clicks": 0,
+   "gestes": [
+    "passer \"strict\" à false dans tsconfig.json",
+    "supprimer la branche \"archivee\" de libelle, lancer npx tsc",
+    "montrer le navigateur, la pastille vide de « Ranger le bureau »",
+    "remettre \"strict\" à true, lancer npx tsc, montrer l'erreur TS2366",
+    "remettre la branche \"archivee\" dans libelle, lancer npx tsc"
+   ],
+   "codes": 0,
+   "d": 95,
+   "start": 400
+  },
+  {
+   "id": 6,
+   "seq": 6,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- La même architecture qu'en Elm : un état en lecture seule, des actions en union discriminée, un reducer qui renvoie un nouvel état.\n- Vite efface les types sans les vérifier : c'est `tsc` qui signale les erreurs.\n- Le cas oublié n'est détecté qu'en mode strict, ou avec `never` ; sans eux, il devient un bug silencieux.\n\nAu clic, bandeau charbon : « Chapitre suivant · 5.1 La comparaison » et, en dessous, « Cas pratique · partie 3 : la même Todo List, avec `never` et `readonly` ».",
+   "voice": [
+    "[diapositive 6] À retenir. On retrouve l'architecture d'Elm : un état en lecture seule, des actions en union discriminée, et un reducer qui renvoie un nouvel état. Vite efface les types sans les vérifier : c'est tsc qui signale les erreurs. Et le cas oublié n'est détecté qu'en mode strict, ou avec never ; sans eux, il devient un bug silencieux.",
+    "[clic] Vous avez maintenant vu la Todo List dans les trois langages. Le chapitre 5 les compare sur six critères. Et la partie 3 du cas pratique vous demande de l'écrire vous-même, avec never et readonly."
+   ],
+   "words": 94,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 45,
+   "start": 495
+  }
+ ],
+ "total": 540
+}

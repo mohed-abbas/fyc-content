@@ -1,0 +1,203 @@
+{
+ "video": "3.2",
+ "title": "La Todo List en ReScript et React",
+ "meta": {
+  "Chapitre": "3 · ReScript",
+  "Intervenant": "Mohed Abbas",
+  "Durée visée": "environ 9:00 (≈ 760 mots de voix, plus le temps de frappe et de compilation)",
+  "Type": "Live coding, encadré par deux diapositives",
+  "Vient après": "3.1 ReScript : le typage d'OCaml pour le Web",
+  "Annonce": "Chapitre 4 · 4.1 TypeScript en style fonctionnel, et la partie 2 du cas pratique",
+  "Objectif pour l'apprenant": "Voir la même Todo List qu'en Elm écrite en ReScript avec React, voir ce que devient un cas oublié (un avertissement, puis une erreur à l'exécution), savoir le rendre bloquant, et utiliser un composant JavaScript existant."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "Ce qu'on va construire"
+  },
+  {
+   "n": 2,
+   "title": "Le point de départ, puis basculer et supprimer"
+  },
+  {
+   "n": 3,
+   "title": "Filtrer"
+  },
+  {
+   "n": 4,
+   "title": "Le statut Archivée"
+  },
+  {
+   "n": 5,
+   "title": "Un composant JavaScript existant"
+  },
+  {
+   "n": 6,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "Ce qu'on va construire",
+   "screen": "À gauche, une capture de l'application terminée (champ de saisie, trois filtres, quatre tâches dont une archivée, pastilles de couleur). À droite, le plan en quatre étapes, une par clic :\n1. Le point de départ, puis basculer et supprimer\n2. Filtrer la liste\n3. Archivée : avertissement, puis erreur\n4. Un composant JavaScript existant",
+   "voice": [
+    "[diapositive 1] C'est la même Todo List qu'en Elm, au chapitre 2. Cette fois, en ReScript, avec React.",
+    "[clic] On part d'un projet qui sait déjà ajouter une tâche, et on ajoute la bascule et la suppression.",
+    "[clic] Puis les filtres.",
+    "[clic] Ensuite, le statut Archivée, pour voir ce que ReScript dit d'un cas oublié.",
+    "[clic] Et pour finir, on utilise un composant React écrit en JavaScript, sans le réécrire."
+   ],
+   "words": 64,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 35,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "ecran",
+   "title": "Le point de départ, puis basculer et supprimer",
+   "screen": "Fichiers de départ : `src/Taches.res` et `src/App.res` (identiques à `etapes/0`). Fichiers d'arrivée : `etapes/1`.\n\nLe point de départ, dans `App.res` :\n\n```rescript\ntype etat = {\n  taches: array<tache>,\n  prochainId: int,\n}\n\ntype action = Ajouter(string)\n\nlet reducteur = (etat, action) =>\n  switch action {\n  | Ajouter(titre) => {\n      taches: [...etat.taches, {id: etat.prochainId, titre, statut: Active}],\n      prochainId: etat.prochainId + 1,\n    }\n  }\n```\n\nOn ajoute deux constructeurs :\n\n```rescript\ntype action =\n  | Ajouter(string)\n  | Basculer(int)\n  | Supprimer(int)\n```\n\nLe terminal de `res:watch` affiche :\n\n```\nWarning number 8\nsrc/App.res:16:3-21:3\n\nYou forgot to handle a possible case here, for example:\n| Basculer(_) | Supprimer(_)\n```\n\nOn écrit les deux cas, puis `basculer` dans `Taches.res` :\n\n```rescript\n  | Basculer(id) => {\n      ...etat,\n      taches: etat.taches->Array.map(tache =>\n        tache.id == id ? {...tache, statut: basculer(tache.statut)} : tache\n      ),\n    }\n  | Supprimer(id) => {...etat, taches: etat.taches->Array.filter(tache => tache.id != id)}\n```\n\n```rescript\nlet basculer = statut =>\n  switch statut {\n  | Active => Faite\n  | Faite => Active\n  }\n```\n\nDans la liste : `onClick={_ => envoyer(Basculer(tache.id))}` sur le titre, et un bouton `×` qui envoie `Supprimer(tache.id)`.",
+   "voice": [
+    "[écran 2] Voici le point de départ. Dans Taches.res, le modèle de la vidéo précédente : le variant statut, le record tache, et la fonction libelle. En bas, ReScript en mode watch, qui écrit un fichier JavaScript à côté de chaque fichier ; Vite charge ce JavaScript.",
+    "[geste : ouvrir App.res, montrer etat, action et reducteur] Dans App.res, l'état, une seule action pour l'instant, Ajouter, et le reducteur. Il joue le rôle d'update en Elm : il reçoit l'état et une action, et renvoie un nouvel état. React l'appelle avec useReducer.",
+    "[geste : ajouter Basculer et Supprimer au type action, enregistrer] J'ajoute deux actions, Basculer et Supprimer, qui portent un identifiant.",
+    "[geste : montrer l'avertissement 8 dans le terminal] Avertissement numéro 8 : le switch du reducteur ne traite pas Basculer et Supprimer. Remarquez le mot : avertissement. Le code compile quand même. On y revient tout à l'heure.",
+    "[geste : écrire les cas Basculer et Supprimer dans reducteur] J'écris les deux cas. Basculer : Array.map, et la tâche concernée est recopiée avec son nouveau statut. Supprimer : Array.filter garde toutes les autres.",
+    "[geste : écrire basculer dans Taches.res, enregistrer] Dans Taches.res, basculer : Active devient Faite, Faite redevient Active. Le terminal ne dit plus rien.",
+    "[geste : ajouter onClick sur le titre et le bouton ×, cliquer dans le navigateur] Reste la vue : un clic sur le titre envoie Basculer, la croix envoie Supprimer. La tâche se barre, revient, et disparaît."
+   ],
+   "words": 182,
+   "clicks": 0,
+   "gestes": [
+    "ouvrir App.res, montrer etat, action et reducteur",
+    "ajouter Basculer et Supprimer au type action, enregistrer",
+    "montrer l'avertissement 8 dans le terminal",
+    "écrire les cas Basculer et Supprimer dans reducteur",
+    "écrire basculer dans Taches.res, enregistrer",
+    "ajouter onClick sur le titre et le bouton ×, cliquer dans le navigateur"
+   ],
+   "codes": 5,
+   "d": 135,
+   "start": 40
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "kind": "ecran",
+   "title": "Filtrer la liste",
+   "screen": "Fichiers d'arrivée : `etapes/2`.\n\nDans `Taches.res` :\n\n```rescript\ntype filtre = Toutes | Actives | Faites\n\nlet visible = (filtre, tache) =>\n  switch filtre {\n  | Toutes => true\n  | Actives => tache.statut == Active\n  | Faites => tache.statut == Faite\n  }\n```\n\nAvec une faute de frappe volontaire (`Fait`), le compilateur répond :\n\n```\nWe've found a bug for you!\nsrc/Taches.res:29:31-34\n\nThe constructor Fait does not belong to type statut\n\nThis variant expression is expected to have type statut\nHint: Did you mean Faite?\n```\n\nDans `App.res`, collés depuis `etapes/2/App.res` :\n\n```rescript\nlet filtres = [(Toutes, \"Toutes\"), (Actives, \"Actives\"), (Faites, \"Faites\")]\n```\n\n```rescript\n  let (filtre, setFiltre) = React.useState(() => Toutes)\n```\n\nPuis les trois boutons, et la liste filtrée : `etat.taches->Array.filter(tache => visible(filtre, tache))->Array.map(…)`.",
+   "voice": [
+    "[écran 3] Troisième étape : filtrer. Un filtre a trois valeurs possibles : encore un variant.",
+    "[geste : écrire le type filtre et la fonction visible dans Taches.res, en tapant Fait au lieu de Faite] La fonction visible dit si une tâche passe le filtre, une branche par filtre. Je fais exprès une faute : Fait, sans e.",
+    "[geste : montrer l'erreur dans le terminal] Cette fois, ce n'est pas un avertissement, c'est une erreur : le constructeur Fait n'appartient pas au type statut. Et le compilateur propose Faite.",
+    "[geste : corriger en Faite, enregistrer] Je corrige.",
+    "[geste : coller filtres et le useState dans App.res] Dans le composant, la liste des filtres, chacun avec son étiquette, et le filtre choisi, gardé dans un useState. Son type est déduit : c'est un filtre, rien d'autre.",
+    "[geste : coller les boutons de filtre, filtrer la liste, cliquer sur Actives, Faites, Toutes] Les trois boutons, et la liste passe par filter avant d'être affichée. Actives, Faites, Toutes : la liste suit. L'état garde toutes les tâches ; le filtre ne change que l'affichage."
+   ],
+   "words": 123,
+   "clicks": 0,
+   "gestes": [
+    "écrire le type filtre et la fonction visible dans Taches.res, en tapant Fait au lieu de Faite",
+    "montrer l'erreur dans le terminal",
+    "corriger en Faite, enregistrer",
+    "coller filtres et le useState dans App.res",
+    "coller les boutons de filtre, filtrer la liste, cliquer sur Actives, Faites, Toutes"
+   ],
+   "codes": 4,
+   "d": 100,
+   "start": 175
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "kind": "ecran",
+   "title": "Archivée : avertissement, puis erreur",
+   "screen": "Fichiers d'arrivée : `etapes/3`, et la ligne `\"warnings\"` dans `rescript.json`.\n\n```rescript\ntype statut = Active | Faite | Archivee\n```\n\nLe terminal affiche deux avertissements, dans `libelle` et dans `basculer` :\n\n```\nWarning number 8\nsrc/Taches.res:12:3-15:3\n\nYou forgot to handle a possible case here, for example:\n| Archivee\n```\n\nOn ajoute une tâche archivée aux données de départ, dans `App.res` : `{id: 3, titre: \"Ranger le bureau\", statut: Archivee}`, avec `prochainId: 4`. La page devient blanche ; la console du navigateur affiche une exception `Match_failure`, levée par `libelle`.\n\nOn rend l'avertissement bloquant, dans `rescript.json` :\n\n```json\n\"warnings\": { \"error\": \"+8\" }\n```\n\n```\nWarning number 8 (configured as error)\nsrc/Taches.res:12:3-15:3\n...\nFailed to Compile. See Errors Above\n```\n\nLes deux corrections :\n\n```rescript\n  | Archivee => \"Archivée\"\n```\n\n```rescript\n  | Archivee => Archivee\n```",
+   "voice": [
+    "[écran 4] Comme en Elm : le produit évolue, on veut pouvoir archiver une tâche. J'ajoute Archivee au variant statut.",
+    "[geste : ajouter Archivee au type statut, enregistrer, montrer les deux avertissements] Deux avertissements numéro 8. Le premier dans libelle : quel texte pour une tâche archivée ? Le second dans basculer : que devient-elle quand on clique dessus ? Ce sont les deux endroits qu'Elm avait trouvés. Mais en Elm, c'était une erreur. Ici, ce sont des avertissements : le JavaScript est produit, et la page fonctionne. Pour l'instant.",
+    "[geste : ajouter la tâche « Ranger le bureau » archivée dans initial, enregistrer] J'ajoute une tâche archivée aux données de départ.",
+    "[geste : montrer la page blanche, ouvrir la console, montrer Match_failure] La page est blanche. Dans la console, une exception, Match_failure : libelle a reçu un cas qu'elle ne sait pas traiter. L'avertissement était ignoré ; l'erreur arrive chez l'utilisateur.",
+    "[geste : ajouter la ligne warnings dans rescript.json, enregistrer, montrer les erreurs] On peut l'éviter. Dans rescript.json, une ligne transforme l'avertissement 8 en erreur. Le même message, configured as error, et la compilation échoue.",
+    "[geste : écrire la branche Archivee dans libelle, puis dans basculer, enregistrer] Je réponds aux deux questions : le libellé est « Archivée », et une tâche archivée ne bascule pas. La compilation passe.",
+    "[geste : recharger le navigateur, montrer « Ranger le bureau » archivée] La page revient, avec la tâche archivée. Je garde ce réglage : c'est celui que je recommande dans tout projet ReScript."
+   ],
+   "words": 178,
+   "clicks": 0,
+   "gestes": [
+    "ajouter Archivee au type statut, enregistrer, montrer les deux avertissements",
+    "ajouter la tâche « Ranger le bureau » archivée dans initial, enregistrer",
+    "montrer la page blanche, ouvrir la console, montrer Match_failure",
+    "ajouter la ligne warnings dans rescript.json, enregistrer, montrer les erreurs",
+    "écrire la branche Archivee dans libelle, puis dans basculer, enregistrer",
+    "recharger le navigateur, montrer « Ranger le bureau » archivée"
+   ],
+   "codes": 6,
+   "d": 135,
+   "start": 275
+  },
+  {
+   "id": 5,
+   "seq": 5,
+   "kind": "ecran",
+   "title": "Un composant JavaScript existant",
+   "screen": "Fichiers d'arrivée : `etapes/4`. Avant la prise, copier `etapes/4/Pastille.jsx` dans `src/` : il est ouvert à l'écran au début.\n\nLe composant, déjà écrit en JavaScript, dans `src/Pastille.jsx` :\n\n```jsx\nexport default function Pastille({ texte, couleur }) {\n  return (\n    <span className=\"statut\" style={{ background: couleur }}>\n      {texte}\n    </span>\n  );\n}\n```\n\nLe binding, en haut de `App.res` :\n\n```rescript\nmodule Pastille = {\n  @module(\"./Pastille.jsx\") @react.component\n  external make: (~texte: string, ~couleur: string) => React.element = \"default\"\n}\n```\n\nUne couleur par statut, puis la pastille dans la liste :\n\n```rescript\nlet couleur = statut =>\n  switch statut {\n  | Active => \"#DCE3FB\"\n  | Faite => \"#D8EEDF\"\n  | Archivee => \"#E9E2D6\"\n  }\n```\n\n```rescript\n<Pastille texte={libelle(tache.statut)} couleur={couleur(tache.statut)} />\n```\n\nDans `App.res.mjs`, le JavaScript produit : `import PastilleJsx from \"./Pastille.jsx\";`.",
+   "voice": [
+    "[écran 5] Dernière étape, l'interopérabilité. L'équipe a déjà un composant React en JavaScript, Pastille.jsx : un texte sur un fond de couleur, avec deux props, texte et couleur. On ne le réécrit pas.",
+    "[geste : écrire le module Pastille avec le binding en haut de App.res] Comme pour une fonction, on écrit un binding. Un module Pastille, avec une fonction make, qui est le composant, et le type de ses deux props. L'attribut react.component en fait un composant utilisable en JSX.",
+    "[geste : écrire la fonction couleur] Une couleur par statut. Encore un switch : si un statut s'ajoute, le compilateur demandera aussi sa couleur.",
+    "[geste : remplacer le span du statut par Pastille, regarder le navigateur] Dans la liste, j'utilise Pastille comme n'importe quel composant ReScript. Les pastilles prennent leur couleur.",
+    "[geste : ouvrir App.res.mjs, montrer l'import de Pastille.jsx] Dans le JavaScript produit, un simple import du fichier. Mais rappelez-vous : ReScript ne lit pas Pastille.jsx. Si le binding annonce une mauvaise prop, il le croira. Le binding est une promesse."
+   ],
+   "words": 131,
+   "clicks": 0,
+   "gestes": [
+    "écrire le module Pastille avec le binding en haut de App.res",
+    "écrire la fonction couleur",
+    "remplacer le span du statut par Pastille, regarder le navigateur",
+    "ouvrir App.res.mjs, montrer l'import de Pastille.jsx"
+   ],
+   "codes": 4,
+   "d": 95,
+   "start": 410
+  },
+  {
+   "id": 6,
+   "seq": 6,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- La même architecture qu'en Elm : un variant d'actions, un reducer qui renvoie un nouvel état, React pour l'affichage.\n- Un cas oublié donne un avertissement, puis une erreur à l'exécution : `\"error\": \"+8\"` le rend bloquant.\n- Un binding permet d'utiliser une fonction ou un composant JavaScript, sans vérification : c'est une promesse.\n\nAu clic, bandeau charbon : « Chapitre suivant · 4.1 TypeScript en style fonctionnel » et, en dessous, « Cas pratique · partie 2 : la même Todo List, en ReScript et React ».",
+   "voice": [
+    "[diapositive 6] À retenir. On retrouve l'architecture d'Elm : un variant d'actions, un reducer qui renvoie un nouvel état, et React pour l'affichage. Un cas oublié n'est qu'un avertissement, qui devient une erreur à l'exécution : une ligne dans rescript.json le rend bloquant. Et un binding permet d'utiliser le JavaScript existant, sans vérification : c'est une promesse.",
+    "[clic] Dans le chapitre suivant, la même Todo List en TypeScript. Et la partie 2 du cas pratique vous demande de l'écrire vous-même, en ReScript."
+   ],
+   "words": 79,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 40,
+   "start": 505
+  }
+ ],
+ "total": 545
+}

@@ -1,0 +1,225 @@
+{
+ "video": "2.1",
+ "title": "L'architecture Elm : Model, Update, View",
+ "meta": {
+  "Chapitre": "2 · Elm",
+  "Intervenant": "Iles Asma",
+  "Durée visée": "environ 7:40 (≈ 890 mots de voix à 130 mots par minute, plus les pauses sur le code et les clics)",
+  "Type": "Diapositives animées + code Elm",
+  "Vient après": "1.3 Types somme et pattern matching",
+  "Annonce": "2.2 La Todo List en Elm",
+  "Objectif pour l'apprenant": "Connaître les quatre pièces d'une application Elm (Model, Msg, update, view), savoir ce que fait chacune, et comprendre ce que le langage garantit grâce à elles."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "Elm, en une phrase"
+  },
+  {
+   "n": 2,
+   "title": "Le cycle"
+  },
+  {
+   "n": 3,
+   "title": "Le modèle"
+  },
+  {
+   "n": 4,
+   "title": "Les messages et update"
+  },
+  {
+   "n": 5,
+   "title": "view et Html Msg"
+  },
+  {
+   "n": 6,
+   "title": "Ce que le runtime garantit"
+  },
+  {
+   "n": 7,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "Un langage, une architecture",
+   "screen": "Trois cartes, une par clic :\n- **Purement fonctionnel** : pas de mutation, pas de `null`, toutes les fonctions sont pures.\n- **Compilé en JavaScript** : le navigateur exécute du JavaScript produit par le compilateur.\n- **Une seule architecture** : The Elm Architecture, la même dans toutes les applications.",
+   "voice": [
+    "[diapositive 1] Au chapitre 1, vous avez vu les idées. Dans ce chapitre, on les applique avec le plus strict des trois langages : Elm.",
+    "[clic] Elm est un langage purement fonctionnel. Il n'a ni mutation, ni null, et toutes ses fonctions sont pures.",
+    "[clic] Il est conçu pour une seule chose, les interfaces web. Le compilateur produit du JavaScript, que le navigateur exécute.",
+    "[clic] Et toutes les applications Elm ont la même structure, imposée par le langage : The Elm Architecture. Quatre pièces, toujours les mêmes. C'est le sujet de cette vidéo."
+   ],
+   "words": 88,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 0,
+   "d": 45,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "slide",
+   "title": "Le cycle d'une application Elm",
+   "screen": "Un schéma circulaire qui se construit au clic :\n1. Une carte **Model** (« l'état de l'application, à un instant donné »).\n2. Une flèche vers **view** (« Model → Html Msg »), puis la page affichée dans un cadre de navigateur.\n3. Une flèche de la page vers **Msg** (« l'utilisateur clique ou tape »).\n4. Une flèche vers **update** (« Msg → Model → Model »), qui revient sur **Model**.\n\nAu centre, un rond charbon : « runtime Elm », avec la légende « applique les changements au DOM ».",
+   "voice": [
+    "[diapositive 2] Voici le cycle d'une application Elm. Il tient en quatre pièces.",
+    "[clic] Tout part du modèle. C'est l'état complet de l'application à un instant donné : ici, la liste des tâches et le texte en cours de saisie.",
+    "[clic] La fonction view reçoit ce modèle et décrit la page à afficher. Elle ne touche pas au DOM : elle renvoie une description, et c'est le runtime Elm qui met la page à jour.",
+    "[clic] Quand l'utilisateur clique ou tape, la page produit un message. Un message ne fait rien par lui-même : il dit seulement ce qui s'est passé.",
+    "[clic] La fonction update reçoit ce message et le modèle actuel, et renvoie le nouveau modèle. Le runtime rappelle alors view, et le cycle recommence.",
+    "view et update sont deux fonctions pures. Tout ce qui change l'état passe par un message, et par un seul endroit : update."
+   ],
+   "words": 143,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 70,
+   "start": 50
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "kind": "slide",
+   "title": "Model : l'état, et seulement l'état",
+   "screen": "```elm\ntype alias Model =\n    { taches : List Tache\n    , saisie : String\n    }\n\ninit : Model\ninit =\n    { taches = []\n    , saisie = \"\"\n    }\n```\n\nAu clic, à droite, le type `Tache` du chapitre 1 dans une carte blanche :\n\n```elm\ntype alias Tache =\n    { id : Int\n    , titre : String\n    , statut : Statut\n    }\n```",
+   "voice": [
+    "[diapositive 3] Commençons par le modèle. C'est un enregistrement Elm, déclaré avec type alias. Il contient tout ce dont l'interface a besoin : la liste des tâches, et le texte du champ de saisie.",
+    "La valeur init donne l'état de départ : une liste vide et un champ vide.",
+    "[clic] Une tâche, c'est le type produit du chapitre 1 : un identifiant, un titre et un statut. On garde exactement ces noms pour tout le cours.",
+    "Un point important : le modèle ne contient que des données. Pas de fonctions, pas de références au DOM. Si une information est à l'écran, elle vient du modèle."
+   ],
+   "words": 102,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 2,
+   "d": 55,
+   "start": 120
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "kind": "slide",
+   "title": "Msg : tout ce qui peut arriver",
+   "screen": "```elm\ntype Msg\n    = SaisieModifiee String\n    | Ajouter\n```\n\nAu clic, deux étiquettes reliées à chaque ligne : « l'utilisateur tape : le nouveau texte » et « l'utilisateur valide le formulaire ».\nAu clic suivant, en bas : « Un type somme, comme Statut au chapitre 1. »",
+   "voice": [
+    "[diapositive 4] Deuxième pièce : les messages. Le type Msg liste tout ce qui peut arriver dans l'application.",
+    "[clic] Ici, deux choses. L'utilisateur tape dans le champ : le message SaisieModifiee transporte le nouveau texte. L'utilisateur valide le formulaire : c'est le message Ajouter.",
+    "[clic] Vous avez reconnu un type somme, comme le statut au chapitre 1. Un message est l'un de ces cas, et rien d'autre."
+   ],
+   "words": 63,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 1,
+   "d": 35,
+   "start": 175
+  },
+  {
+   "id": 5,
+   "seq": 4,
+   "kind": "slide",
+   "title": "update : un message, un nouveau modèle",
+   "screen": "```elm\nupdate : Msg -> Model -> Model\nupdate msg model =\n    case msg of\n        SaisieModifiee texte ->\n            { model | saisie = texte }\n\n        Ajouter ->\n            { model\n                | taches = model.taches ++ [ nouvelleTache model ]\n                , saisie = \"\"\n            }\n\n\nnouvelleTache : Model -> Tache\nnouvelleTache model =\n    Tache (List.length model.taches + 1) model.saisie Active\n```\n\nAu clic, la ligne `{ model | saisie = texte }` est surlignée, avec la note « crée un nouvel enregistrement ; l'ancien ne change pas ».\nAu clic suivant, encadré : « Un message sans branche ? Le compilateur refuse : MISSING PATTERNS. »",
+   "voice": [
+    "[diapositive 5] Troisième pièce : update. Sa signature dit tout : elle prend un message et le modèle actuel, et renvoie un nouveau modèle. Son corps est un case sur le message, avec une branche par cas.",
+    "[clic] Regardez la syntaxe avec la barre verticale. Elle ne modifie pas le modèle : elle crée un nouvel enregistrement, identique sauf pour le champ saisie. L'immuabilité du chapitre 1 n'est pas ici une bonne pratique, c'est la seule façon d'écrire.",
+    "[clic] Et comme Msg est un type somme, le compilateur vérifie l'exhaustivité. Si vous ajoutez un message sans écrire sa branche dans update, il refuse de compiler et vous montre le cas manquant. Vous le verrez en direct dans la vidéo suivante."
+   ],
+   "words": 116,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 1,
+   "d": 60,
+   "start": 210
+  },
+  {
+   "id": 6,
+   "seq": 5,
+   "kind": "slide",
+   "title": "view : décrire la page",
+   "screen": "```elm\nview : Model -> Html Msg\nview model =\n    div []\n        [ h1 [] [ text \"Mes tâches\" ]\n        , Html.form [ onSubmit Ajouter ]\n            [ input [ value model.saisie, onInput SaisieModifiee ] []\n            , button [] [ text \"Ajouter\" ]\n            ]\n        , ul [] (List.map vueTache model.taches)\n        ]\n```\n\nAu clic, `Html Msg` est entouré, avec la note « cette page ne peut produire que des Msg ».\nAu clic suivant, `onSubmit Ajouter` et `onInput SaisieModifiee` sont surlignés et reliés aux deux lignes du type Msg (petite copie à droite).",
+   "voice": [
+    "[diapositive 6] Quatrième pièce : view. Elle reçoit le modèle et renvoie du HTML. Chaque balise est une fonction Elm, qui prend une liste d'attributs et une liste d'enfants. Il n'y a pas de syntaxe de gabarit à apprendre : c'est du code Elm ordinaire.",
+    "[clic] Regardez le type de retour : Html Msg. Il dit que cette page ne peut produire que des messages de type Msg. Si vous branchez un événement sur un message qui n'existe pas, ou qui attend une donnée d'un autre type, le code ne compile pas.",
+    "[clic] Les événements font le lien avec update. onInput envoie SaisieModifiee avec le texte tapé. onSubmit envoie Ajouter quand on valide le formulaire. La vue ne change rien elle-même : elle déclare quel message envoyer, et quand."
+   ],
+   "words": 125,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 1,
+   "d": 65,
+   "start": 270
+  },
+  {
+   "id": 7,
+   "seq": 6,
+   "kind": "slide",
+   "title": "Brancher les pièces",
+   "screen": "```elm\nmain : Program () Model Msg\nmain =\n    Browser.sandbox { init = init, update = update, view = view }\n```\n\nAu clic, trois cartes en dessous :\n- **Les effets passent par le runtime** : requêtes HTTP, heure, aléatoire. Avec `Browser.element`, `update` renvoie une commande (`Cmd Msg`) et le runtime l'exécute.\n- **Pratiquement aucune exception à l'exécution** : pas de `null`, pas de cas oublié, pas de type incompatible.\n- **Une application facile à suivre** : chaque changement d'état est un message, traité à un seul endroit.",
+   "voice": [
+    "[diapositive 7] Il reste à brancher les pièces. Browser.sandbox reçoit init, update et view. Le runtime Elm s'occupe du reste : afficher la page, écouter les événements, faire tourner le cycle.",
+    "[clic] Et les effets de bord ? Comme au chapitre 1, ils sont isolés. Une requête réseau ou la lecture de l'heure ne s'écrivent pas dans update : update renvoie une commande, une simple description, et c'est le runtime qui l'exécute. Le noyau pur, la coquille fine : Elm l'impose. Le résultat le plus connu, c'est qu'une application Elm n'a pratiquement aucune exception à l'exécution. Pas de null, pas de cas oublié, pas de type incompatible : le compilateur a déjà tout vérifié."
+   ],
+   "words": 111,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 1,
+   "d": 55,
+   "start": 335
+  },
+  {
+   "id": 8,
+   "seq": 6,
+   "kind": "slide",
+   "title": "Et Redux ?",
+   "screen": "Un tableau à deux colonnes qui se remplit au clic :\n\n| Elm | Redux |\n|---|---|\n| `Model` | le store |\n| `Msg` | une action |\n| `update` | un reducer |\n| `view` | les composants React |\n\nAu clic suivant, sous le tableau : « Redux s'inspire d'Elm. Elm impose ce que Redux recommande. »",
+   "voice": [
+    "[diapositive 8] Si vous avez utilisé Redux avec React, ce cycle vous dit quelque chose.",
+    "[clic] Le modèle, c'est le store. Un message, c'est une action. update, c'est le reducer. Et view, ce sont vos composants.",
+    "[clic] Ce n'est pas un hasard : Redux s'est inspiré d'Elm. La différence, c'est qu'en Redux ces règles sont des conventions. En Elm, le compilateur les fait respecter."
+   ],
+   "words": 60,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 0,
+   "d": 30,
+   "start": 390
+  },
+  {
+   "id": 9,
+   "seq": 7,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- Une application Elm, c'est quatre pièces : Model, Msg, update, view.\n- `update` et `view` sont pures ; tout changement d'état passe par un message.\n- Le compilateur vérifie que chaque message est traité et que la vue ne produit que des messages connus.\n\nAu clic, bandeau charbon : « Vidéo suivante · 2.2 La Todo List en Elm ».",
+   "voice": [
+    "[diapositive 9] À retenir. Une application Elm, c'est quatre pièces : le modèle, les messages, update et view. update et view sont des fonctions pures, et tout changement d'état passe par un message. Le compilateur vérifie que chaque message est traité, et que la vue ne produit que des messages connus.",
+    "[clic] Dans la vidéo suivante, on passe au clavier : on construit la Todo List complète, étape par étape, et on ajoute le statut Archivée pour voir comment le compilateur réagit."
+   ],
+   "words": 79,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 40,
+   "start": 420
+  }
+ ],
+ "total": 460
+}

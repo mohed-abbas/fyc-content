@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GLOSSARY>
+  <INFO>
+    <NAME>Glossaire</NAME>
+    <INTRO></INTRO>
+    <INTROFORMAT>1</INTROFORMAT>
+    <ALLOWDUPLICATEDENTRIES>0</ALLOWDUPLICATEDENTRIES>
+    <DISPLAYFORMAT>dictionary</DISPLAYFORMAT>
+    <SHOWSPECIAL>1</SHOWSPECIAL>
+    <SHOWALPHABET>1</SHOWALPHABET>
+    <SHOWALL>1</SHOWALL>
+    <ALLOWCOMMENTS>0</ALLOWCOMMENTS>
+    <USEDYNALINK>1</USEDYNALINK>
+    <DEFAULTAPPROVAL>1</DEFAULTAPPROVAL>
+    <GLOBALGLOSSARY>0</GLOBALGLOSSARY>
+    <ENTBYPAGE>10</ENTBYPAGE>
+    <ENTRIES>
+    <ENTRY>
+      <CONCEPT>Typage graduel</CONCEPT>
+      <DEFINITION>&lt;p&gt;Typage qu&#x27;on ajoute petit à petit à un langage non typé : on peut typer une partie du code seulement, et la vérification s&#x27;arrête là où les types manquent (&lt;code&gt;any&lt;/code&gt;). C&#x27;est le principe de TypeScript par rapport à JavaScript.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>typage progressif</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Interopérabilité</CONCEPT>
+      <DEFINITION>&lt;p&gt;Capacité d&#x27;un langage à fonctionner avec du code écrit dans un autre langage. Dans ce cours : appeler du JavaScript, et être appelé par lui, dans un projet React existant. Elm passe par des ports, ReScript par des bindings, TypeScript est déjà du JavaScript.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Écosystème</CONCEPT>
+      <DEFINITION>&lt;p&gt;Tout ce qui entoure un langage : bibliothèques, outils, documentation, communauté, offres d&#x27;emploi. Critère de la grille du chapitre 5, souvent décisif en entreprise.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>NaN</CONCEPT>
+      <DEFINITION>&lt;p&gt;« Not a Number » : valeur de type &lt;code&gt;number&lt;/code&gt; que JavaScript renvoie quand un calcul ou une conversion échoue, par exemple &lt;code&gt;parseInt(&quot;abc&quot;)&lt;/code&gt;. Rien dans le type n&#x27;annonce l&#x27;échec, contrairement à &lt;code&gt;Maybe Int&lt;/code&gt; ou &lt;code&gt;option&amp;lt;int&amp;gt;&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Exception</CONCEPT>
+      <DEFINITION>&lt;p&gt;Erreur levée pendant l&#x27;exécution, qui interrompt le programme si personne ne la rattrape (&lt;code&gt;throw&lt;/code&gt;, &lt;code&gt;try&lt;/code&gt; / &lt;code&gt;catch&lt;/code&gt;). Le type d&#x27;une fonction ne dit pas si elle peut en lever : c&#x27;est pourquoi Elm les remplace par &lt;code&gt;Maybe&lt;/code&gt; et &lt;code&gt;Result&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>exceptions</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Result</CONCEPT>
+      <DEFINITION>&lt;p&gt;Type d&#x27;un calcul qui réussit ou échoue avec une explication : &lt;code&gt;Ok valeur&lt;/code&gt; ou &lt;code&gt;Err erreur&lt;/code&gt; en Elm, &lt;code&gt;Ok(valeur)&lt;/code&gt; ou &lt;code&gt;Error(erreur)&lt;/code&gt; en ReScript. Comme &lt;code&gt;Maybe&lt;/code&gt;, il oblige à traiter l&#x27;échec.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>0</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>DefinitelyTyped</CONCEPT>
+      <DEFINITION>&lt;p&gt;Dépôt communautaire de déclarations de types pour les bibliothèques JavaScript qui n&#x27;en fournissent pas. Elles s&#x27;installent sous la forme de paquets &lt;code&gt;@types/…&lt;/code&gt;, par exemple &lt;code&gt;@types/react&lt;/code&gt;.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>1</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      <ALIASES><ALIAS><NAME>@types</NAME></ALIAS></ALIASES>
+    </ENTRY>
+    <ENTRY>
+      <CONCEPT>Migration progressive</CONCEPT>
+      <DEFINITION>&lt;p&gt;Passage d&#x27;un projet à un nouveau langage fichier par fichier, sans tout réécrire. En TypeScript, l&#x27;option &lt;code&gt;&quot;allowJs&quot;: true&lt;/code&gt; fait cohabiter fichiers &lt;code&gt;.js&lt;/code&gt; et &lt;code&gt;.ts&lt;/code&gt; ; en ReScript, chaque module produit s&#x27;importe depuis le JavaScript existant.&lt;/p&gt;</DEFINITION>
+      <FORMAT>1</FORMAT>
+      <USEDYNALINK>1</USEDYNALINK>
+      <CASESENSITIVE>0</CASESENSITIVE>
+      <FULLMATCH>1</FULLMATCH>
+      <TEACHERENTRY>1</TEACHERENTRY>
+      
+    </ENTRY>
+    </ENTRIES>
+  </INFO>
+</GLOSSARY>

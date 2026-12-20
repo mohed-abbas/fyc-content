@@ -1,0 +1,15 @@
+# Dépendances et environnements (se réinstallent avec npm install / python -m venv)
+node_modules/
+.venv/
+__pycache__/
+
+# Sorties de compilation
+dist/
+elm-stuff/
+**/lib/bs/
+**/lib/ocaml/
+.bsb.lock
+*.tsbuildinfo
+
+# Système
+.DS_Store

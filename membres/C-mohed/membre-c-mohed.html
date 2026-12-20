@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membre C · Mohed Abbas · Ce qu'il faut pour le chapitre 3 et la vidéo 5.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--charbon:#292521;--creme:#F5EDE1;--perv:#809AEF;--perv-m:#BCCBF3;--perv-l:#DCE3FB;--esgi:#017AA4;--gris:#6B645B;--trait:#E3D9CA;--elm:#A9DCC4;--res:#F6B8A6;--ts:#F3D27E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--charbon);font:16px/1.55 Roboto,system-ui,sans-serif}
+code,.mono{font-family:"Roboto Mono",monospace;font-size:.88em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+header{background:var(--perv);position:relative;overflow:hidden;padding:36px 0 32px}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative}
+.kick{font:700 13px/1 Roboto;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 38px/1.15 Roboto;margin:0 0 10px}
+header p{margin:0;max-width:720px;font-size:17px}
+nav{position:sticky;top:0;z-index:5;background:var(--creme);border-bottom:1px solid var(--trait)}
+nav .wrap{display:flex;gap:18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;font-size:14px}
+nav a{color:var(--charbon);text-decoration:none;font-weight:500}nav a:hover{color:var(--esgi)}
+h2{font:700 26px/1.2 Roboto;color:var(--esgi);margin:44px 0 6px;scroll-margin-top:56px}
+h3{font:700 19px/1.3 Roboto;margin:0 0 8px}
+.sub{color:var(--gris);margin:0 0 16px}
+.card{background:#fff;border-radius:14px;padding:20px 22px}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.stat b{display:block;font:700 34px/1.1 Roboto}.stat span{color:var(--gris);font-size:14px}
+.pill{display:inline-block;font:500 12px/1 Roboto;padding:5px 9px;border-radius:999px;white-space:nowrap;vertical-align:2px}
+.p-me{background:var(--perv-l)}.p-il{background:var(--charbon);color:var(--creme)}.p-all{background:#E6DED2}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);text-align:left;padding:6px 8px;border-bottom:2px solid var(--trait)}
+td{padding:9px 8px;border-top:1px solid var(--trait);vertical-align:top}
+td.t{font-family:"Roboto Mono",monospace;font-size:13px;white-space:nowrap;color:var(--gris)}
+.vid{background:#fff;border-radius:16px;padding:22px 24px;margin-top:16px}
+.vhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.vn{font:700 15px "Roboto Mono",monospace;background:var(--charbon);color:var(--creme);padding:5px 10px;border-radius:7px}
+.tag{font:500 13px Roboto;padding:5px 9px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--charbon)}
+.vid h3{font-size:22px;margin:8px 0 4px}
+.obj{margin:0 0 14px;color:#3b3530}
+.lab{font:700 12px Roboto;letter-spacing:.06em;text-transform:uppercase;color:var(--gris);margin:16px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+ul.tight{margin:0;padding-left:20px}ul.tight li{margin:3px 0}
+.warn{background:#FBEFCB;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:15px}
+.note{background:var(--perv-l);border-radius:12px;padding:14px 18px;font-size:15px}
+.check li{list-style:none;position:relative;padding-left:26px;margin:7px 0}
+.check{padding-left:0;margin:0}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:15px;height:15px;border:2px solid var(--charbon);border-radius:4px}
+.tl{display:grid;grid-template-columns:170px 1fr;gap:0;background:#fff;border-radius:14px;overflow:hidden}
+.tl div{padding:12px 16px;border-top:1px solid var(--trait)}
+.tl div:nth-child(-n+2){border-top:0}
+.tl .d{font:700 14px "Roboto Mono",monospace;background:#FBF8F3}
+.tl .hl{background:var(--perv-l)}
+.code{background:var(--charbon);color:var(--creme);border-radius:10px;padding:12px 16px;font:14px/1.55 "Roboto Mono",monospace;white-space:pre;overflow-x:auto;margin:8px 0 0}
+.code .c{color:#A39A8E}.code .k{color:#A9BBF5}.code .s{color:#F3D27E}.code .t{color:#A9DCC4}
+footer{color:var(--gris);font-size:13px;padding:36px 0 44px}
+@media print{nav{display:none}.vid,.card,.warn,.note{break-inside:avoid}h2{break-after:avoid}@page{size:A4;margin:12mm 0;background:#F5EDE1}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header>
+  <svg viewBox="0 0 1200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M760 -20 C 860 70, 790 140, 920 190 S 1120 180, 1240 260" fill="none" stroke="#BCCBF3" stroke-width="30" stroke-linecap="round"/>
+    <path d="M1070 46 Q1076 74 1102 80 Q1076 86 1070 114 Q1064 86 1038 80 Q1064 74 1070 46Z" fill="#F5EDE1"/>
+  </svg>
+  <div class="wrap">
+    <p class="kick">Membre C · Mohed Abbas · Chapitre 3 et vidéo 5.1</p>
+    <h1>ReScript, la comparaison, et la coordination : ce qu'il faut pour terminer</h1>
+    <p>Tout ce que la part C demande d'ici au 4 janvier : les trois vidéos (dont une en live coding), la page de cours du chapitre 3, le quiz, les termes du glossaire, le code de la Todo List en ReScript, et le rôle de coordination : recevoir les vidéos des autres, faire les sous-titres et tout mettre en ligne sur Moodle.</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#bref">En bref</a><a href="#livrables">Livrables</a><a href="#videos">Les trois vidéos</a><a href="#moodle">Page, quiz, glossaire</a><a href="#coord">Coordination</a><a href="#commun">En commun</a><a href="#outils">Matériel</a><a href="#planning">Planning</a><a href="#decider">À décider</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ================= EN BREF ================= -->
+<section id="bref">
+  <h2>En bref</h2>
+  <p class="sub">Le chapitre 3 présente le deuxième langage du cours, entre Elm et TypeScript. La vidéo 5.1 ouvre le chapitre 5 : la comparaison des trois langages sur six critères.</p>
+  <div class="grid g4">
+    <div class="card stat"><b>3 vidéos</b><span>3.1, 3.2 et 5.1</span></div>
+    <div class="card stat"><b>≈ 26 min</b><span>7 min 15 + 9 min + 10 min, d'après les scripts</span></div>
+    <div class="card stat"><b>4 janv.</b><span>Tout en ligne sur Moodle (séance 4)</span></div>
+    <div class="card stat"><b>+ 12</b><span>Vidéos des autres membres à sous-titrer et déposer</span></div>
+  </div>
+  <div class="note" style="margin-top:14px"><b>Ce qui est prêt.</b> Les scripts, les diapositives, les storyboards, le code de la 3.2 (testé), le texte de la page du chapitre 3, ses questions et son glossaire. La 5.1 était prête depuis le 18 décembre (script, diapositives, démonstrations testées). Il reste à <span class="pill p-il">enregistrer et monter</span> les trois vidéos, puis le travail de coordination.</div>
+</section>
+
+<!-- ================= LIVRABLES ================= -->
+<section id="livrables">
+  <h2>Les livrables de la part C</h2>
+  <p class="sub">Neuf éléments propres à la part C, plus la coordination (plus bas).</p>
+  <table>
+    <tr><th>Livrable</th><th>Détail</th><th>État</th><th>Reste à faire</th></tr>
+    <tr><td><b>Vidéo 3.1</b></td><td>ReScript : le typage d'OCaml pour le Web · ≈ 7 min 15 · diapositives + code</td><td>Script, storyboard, diapositives</td><td>Enregistrer, monter</td></tr>
+    <tr><td><b>Vidéo 3.2</b></td><td>La Todo List en ReScript et React · ≈ 9 min · live coding entre deux diapositives</td><td>Script, storyboard, diapositives, code des cinq étapes</td><td>Répéter, enregistrer, monter</td></tr>
+    <tr><td><b>Vidéo 5.1</b></td><td>Comparaison sur six critères · ≈ 10 min · diapositives + deux inserts en direct</td><td>Script, storyboard, diapositives, démonstrations testées</td><td>Enregistrer, monter</td></tr>
+    <tr><td><b>Code de la Todo List</b></td><td>Le projet ReScript + React de la 3.2, déposé en zip dans le chapitre 3</td><td>Testé avec ReScript 12.3.1, React 19 et Vite 8</td><td>Zipper sans <code>node_modules</code></td></tr>
+    <tr><td><b>Page de cours</b></td><td>Nouvelle page « ReScript : le typage d'OCaml pour le Web » : la section est vide aujourd'hui</td><td>Texte complet (neuf parties, environ 8 900 signes)</td><td>Importer</td></tr>
+    <tr><td><b>Questions</b></td><td>10 questions pour la banque : 5 tirées au hasard dans le quiz du chapitre, 8 reprises dans l'examen final</td><td>10 questions au format GIFT</td><td>Importer</td></tr>
+    <tr><td><b>Glossaire</b></td><td>10 termes : OCaml, <code>option</code>, inférence, pipe, record, constructeur, avertissement 8, <code>Match_failure</code>, binding, reducer</td><td>Fichier XML importable</td><td>Importer</td></tr>
+    <tr><td><b>Chapitre 5 sur Moodle</b></td><td>Page « Comparaison : Elm, ReScript et TypeScript » (remplace le livre et l'ancien tableau comparatif), 10 questions, 8 termes du glossaire</td><td>Texte complet (dix parties, environ 9 500 signes)</td><td>Valider les deux notes en attente, puis importer</td></tr>
+    <tr><td><b>Résumé</b></td><td>Section « ReScript » (environ 5 000 signes) si le résumé est collectif ; voir <a href="#decider">À décider</a></td><td>Question envoyée à Amin Nairi</td><td>Rédiger (texte personnel, passe sur Compilatio)</td></tr>
+  </table>
+</section>
+
+<!-- ================= VIDÉOS ================= -->
+<section id="videos">
+  <h2>Les trois vidéos</h2>
+  <p class="sub">Même gabarit que les autres parts : carton de titre pervenche, diapositives crème, éléments qui apparaissent au fil de la voix, diapositive « À retenir », annonce de la suite.</p>
+
+  <div class="note" style="margin:0 0 16px"><b>Prêt à enregistrer (18 décembre).</b> Pour chaque vidéo : le script, le storyboard et les diapositives PowerPoint, avec le texte dans les notes et les apparitions au clic réglées.
+  <table style="width:100%;margin-top:10px;font-size:14.5px;border-collapse:collapse">
+   <tr><td style="padding:4px 0"><b>3.1</b></td><td><a href="scripts/3.1-rescript.md">script</a> · <a href="storyboards/3.1-storyboard.html">storyboard</a> · <a href="diapositives/3.1-rescript.pptx">diapositives</a></td><td style="color:var(--gris)">8 diapositives · 17 clics · ≈ 7 min 15</td></tr>
+   <tr><td style="padding:4px 0"><b>3.2</b></td><td><a href="scripts/3.2-todo-rescript.md">script</a> · <a href="storyboards/3.2-storyboard.html">storyboard</a> · <a href="diapositives/3.2-todo-rescript.pptx">diapositives</a></td><td style="color:var(--gris)">2 diapositives + 4 écrans de code · 5 clics · ≈ 9 min</td></tr>
+   <tr><td style="padding:4px 0"><b>5.1</b></td><td><a href="../../scripts/5.1-comparaison-six-criteres.md">script</a> · <a href="../../scripts/5.1-storyboard.html">storyboard</a> · <a href="../../scripts/5.1-diapositives.pptx">diapositives</a></td><td style="color:var(--gris)">17 diapositives dont 2 repères d'insert · ≈ 10 min</td></tr>
+  </table>
+  <span style="font-size:13.5px;color:var(--gris)">Une correction se fait dans le script, puis on reconstruit : <code>scripts/deck/build-c.sh</code> (diapositives 3.1 et 3.2), puis <code>scripts/deck/storyboards-c.sh</code> (storyboards). La 5.1 se reconstruit avec <code>scripts/deck/build.sh</code>.</span></div>
+
+  <!-- 3.1 -->
+  <div class="vid" id="v31">
+    <div class="vhead"><span class="vn">3.1</span><span class="tag">≈ 7 min 15 s</span><span class="tag">Diapositives + code</span><span class="tag">≈ 740 mots de voix · 8 diapositives</span></div>
+    <h3>ReScript : le typage d'OCaml pour le Web</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant sait d'où vient ReScript, lit ses constructions de base (variants, <code>option</code>, pipe, records), comprend ce que devient le code une fois compilé, et sait appeler une fonction JavaScript existante.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:00</td><td>Carton de titre</td><td>5 s, sans voix</td></tr>
+      <tr><td class="t">0:05</td><td>D'OCaml à ReScript</td><td>Une frise : OCaml (1996), BuckleScript et Reason (2016), ReScript (2020).</td></tr>
+      <tr><td class="t">0:55</td><td>Les variants</td><td><code>type statut</code>, <code>switch</code>, un variant qui porte des données (<code>Ajouter(string)</code>).</td></tr>
+      <tr><td class="t">1:45</td><td>option à la place de null</td><td><code>Array.find</code>, l'erreur de type sur <code>option&lt;tache&gt;</code>, <code>Some</code> et <code>None</code>.</td></tr>
+      <tr><td class="t">2:45</td><td>L'inférence de types</td><td>Aucun type écrit ; <code>++</code> refuse un entier ; <code>Int.toString</code>.</td></tr>
+      <tr><td class="t">3:45</td><td>Le pipe et les records</td><td><code>-&gt;</code>, un record non modifiable, la copie avec <code>...</code>, la nuance sur les tableaux.</td></tr>
+      <tr><td class="t">4:50</td><td>Le JavaScript produit</td><td><code>Taches.res</code> et <code>Taches.res.mjs</code> côte à côte ; l'option devient <code>!== undefined</code>.</td></tr>
+      <tr><td class="t">5:40</td><td>Appeler du JavaScript existant</td><td><code>external</code> et <code>@module</code>, l'import produit, « un binding est une promesse ».</td></tr>
+      <tr><td class="t">6:40</td><td>À retenir</td><td>Trois points, annonce de la vidéo 3.2.</td></tr>
+    </table>
+    <div class="note"><b>Les messages sont réels.</b> Chaque extrait a été compilé avec ReScript 12.3.1 ; les erreurs et le JavaScript affichés sont ceux du compilateur. La frise a été corrigée : en 2020, BuckleScript devient ReScript (Reason continue de son côté), il n'y a pas eu de fusion.</div>
+  </div>
+
+  <!-- 3.2 -->
+  <div class="vid" id="v32">
+    <div class="vhead"><span class="vn">3.2</span><span class="tag">≈ 9 min</span><span class="tag">Live coding</span><span class="tag">≈ 760 mots de voix · 2 diapositives + 4 écrans</span></div>
+    <h3>La Todo List en ReScript et React</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant voit la même Todo List qu'en Elm, en ReScript avec React, voit ce que devient un cas oublié (un avertissement, puis une erreur à l'exécution), sait le rendre bloquant, et utilise un composant JavaScript existant.</p>
+    <table>
+      <tr><th>Temps</th><th>Partie</th><th>Contenu</th></tr>
+      <tr><td class="t">0:05</td><td>Ce qu'on va construire</td><td>Diapositive : l'application terminée et les quatre étapes.</td></tr>
+      <tr><td class="t">0:40</td><td>Écran 2 · Départ, basculer et supprimer</td><td>Le modèle, le reducer, <code>res:watch</code> et Vite ; deux actions ajoutées, l'avertissement 8 sur le reducer, les deux cas.</td></tr>
+      <tr><td class="t">2:55</td><td>Écran 3 · Filtrer</td><td>Le variant <code>filtre</code>, <code>visible</code>, une faute de frappe (<code>Fait</code>, « Did you mean Faite? »), les boutons.</td></tr>
+      <tr><td class="t">4:35</td><td>Écran 4 · Archivée</td><td>Deux avertissements 8 ; une tâche archivée, la page blanche et <code>Match_failure</code> ; <code>"error": "+8"</code> ; les deux branches.</td></tr>
+      <tr><td class="t">6:50</td><td>Écran 5 · Un composant JavaScript</td><td><code>Pastille.jsx</code>, le binding avec <code>@react.component</code>, une couleur par statut, l'import produit.</td></tr>
+      <tr><td class="t">8:25</td><td>À retenir</td><td>Trois points, annonce du chapitre 4 et de la partie 2 du cas pratique.</td></tr>
+    </table>
+    <div class="note"><b>Le code est prêt et testé.</b> <a href="code/3.2-todo-rescript/">code/3.2-todo-rescript</a> : <code>src/</code> contient le point de départ, <code>etapes/0</code> à <code>etapes/4</code> l'état des fichiers à la fin de chaque écran. Si une prise rate : <code>cp etapes/N/* src/</code>. Deux terminaux : <code>npm run res:watch</code> et <code>npm run dev</code>. La page blanche de l'écran 4 a été reproduite dans le navigateur.</div>
+    <div class="warn"><b>Un point fort du chapitre.</b> La structure prévoyait seulement « avertissement 8 sur le cas oublié ». Le script va plus loin et montre ce qui arrive si on l'ignore : le JavaScript produit lève <code>Match_failure</code>, et React affiche une page blanche. C'est l'argument concret de la note « Gestion des erreurs : 4 » de ReScript dans la 5.1.</div>
+  </div>
+
+  <!-- 5.1 -->
+  <div class="vid" id="v51">
+    <div class="vhead"><span class="vn">5.1</span><span class="tag">≈ 10 min</span><span class="tag">Diapositives + 2 inserts</span><span class="tag">≈ 1 240 mots de voix · 17 diapositives</span></div>
+    <h3>Comparaison sur six critères</h3>
+    <p class="obj"><b>Objectif.</b> L'apprenant compare Elm, ReScript et TypeScript sur six critères et justifie chaque note par un exemple concret.</p>
+    <p style="margin:0 0 10px">Typage, immuabilité, gestion des erreurs, apprentissage, écosystème, interopérabilité JS / React, puis la synthèse. Deux inserts filmés à l'écran : le crash TypeScript (diapositive 3, ≈ 20 s) et « Archivée » compilé dans les trois langages (diapositive 7, ≈ 45 s). Démonstrations dans <code>scripts/5.1-demos/</code>.</p>
+    <div class="note"><b>Cohérent avec le chapitre 3.</b> La 5.1 dit « ReScript prévient » (avertissement 8) : la 3.2 montre le même avertissement, puis la page blanche. Les notes sont celles du poster ; deux attendent encore la validation du groupe (voir <a href="#decider">À décider</a>).</div>
+  </div>
+</section>
+
+<!-- ================= MOODLE ================= -->
+<section id="moodle">
+  <h2>Page de cours, questions et glossaire</h2>
+  <div class="note" style="margin:0 0 16px"><b>Prêt à importer (18 décembre).</b> La page « ReScript : le typage d'OCaml pour le Web » (neuf parties, environ 8 900 signes, une place pour chaque vidéo), les 10 questions et les 10 articles du glossaire, réunis dans une page de relecture : <a href="moodle/relecture-moodle-chapitre3.html">relecture-moodle-chapitre3.html</a> (aussi en <a href="moodle/relecture-moodle-chapitre3.pdf">PDF</a>). Les fichiers d'import sont à côté : <a href="moodle/page-chapitre3.html">page</a> · <a href="moodle/questions-chapitre3-gift.txt">questions (GIFT)</a> · <a href="moodle/glossaire-chapitre3.xml">glossaire (XML)</a>. La marche à suivre pour l'import est en haut de la page de relecture.<br><span style="font-size:13.5px;color:var(--gris)">Une correction se fait dans <code>scripts/moodle/chapitre3.py</code>, qui régénère les quatre fichiers.</span></div>
+  <div class="two">
+    <div class="card">
+      <h3>Page « ReScript : le typage d'OCaml pour le Web »</h3>
+      <ul class="tight">
+        <li>ReScript en une phrase : d'OCaml à ReScript.</li>
+        <li>Variants et <code>switch</code>, <code>option</code>, inférence, pipe et records.</li>
+        <li>Le JavaScript produit et les bindings (fonction et composant).</li>
+        <li>La Todo List : la correspondance avec The Elm Architecture, l'avertissement 8, <code>Match_failure</code> et <code>"+8"</code>, avec un tableau Elm / ReScript / TypeScript sur le cas oublié.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>10 questions pour la banque</h3>
+      <ul class="tight">
+        <li>1 sur les origines (OCaml)</li>
+        <li>2 sur <code>option</code> (type, JavaScript produit)</li>
+        <li>2 sur l'inférence et les conversions</li>
+        <li>1 sur le pipe, 1 sur les records</li>
+        <li>2 sur le cas oublié (avertissement 8, <code>"+8"</code>)</li>
+        <li>1 sur les bindings</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>Les termes du glossaire pour le chapitre 3</h3>
+    <p style="margin:0">OCaml · <code>option</code> · Inférence de types · Pipe · Record · Constructeur · Avertissement 8 · <code>Match_failure</code> · Binding · Reducer</p>
+    <p style="font-size:14px;color:var(--gris);margin:8px 0 0">« Variant » n'a pas d'article à part : c'est déjà un alias de « Type somme » (chapitre 1). <code>option</code>, Record, Constructeur et <code>Match_failure</code> n'ont pas de lien automatique, pour que Moodle ne souligne pas les mots courants ni les blocs de code.</p>
+  </div>
+  <div class="note" style="margin-top:14px"><b>Chapitre 5 aussi (18 décembre).</b> La page « Comparaison : Elm, ReScript et TypeScript » reprend la vidéo 5.1 critère par critère (un exemple de code et les notes pour chacun), la grille complète, et « Quel langage pour quel projet ? » avec la place de la vidéo 5.2 (conclusion du poster, TypeScript 7, le risque Elm). Elle remplace le livre « Comparaison de Elm, ReScript et TypeScript » et l'ancienne page <i>Tableau comparatif</i>. Avec 10 questions et 8 termes (typage graduel, interopérabilité, écosystème, <code>NaN</code>, exception, <code>Result</code>, DefinitelyTyped, migration progressive) : <a href="moodle/relecture-moodle-chapitre5.html">relecture-moodle-chapitre5.html</a> (aussi en <a href="moodle/relecture-moodle-chapitre5.pdf">PDF</a>) · <a href="moodle/page-chapitre5.html">page</a> · <a href="moodle/questions-chapitre5-gift.txt">questions (GIFT)</a> · <a href="moodle/glossaire-chapitre5.xml">glossaire (XML)</a>.<br><span style="font-size:13.5px;color:var(--gris)">Source : <code>scripts/moodle/chapitre5.py</code>. Si le groupe change une note de la grille, la modifier dans ce fichier (liste <code>GRILLE</code> et les lignes « Notes ») puis régénérer.</span></div>
+</section>
+
+<!-- ================= COORDINATION ================= -->
+<section id="coord">
+  <h2>La coordination</h2>
+  <p class="sub">Chaque membre enregistre, monte et envoie ses MP4. Tu fais les sous-titres et toutes les mises en ligne. Chaque import sur Moodle se fait toi-même, connecté avec ton compte.</p>
+  <table>
+    <tr><th>Membre</th><th>Vidéos attendues</th><th>Date</th><th>Contenu Moodle prêt</th></tr>
+    <tr><td><b>A · Ilia</b></td><td>1.1, 1.2, 1.3</td><td>28 déc.</td><td>Chapitre 1 : page, 10 questions, glossaire (<code>membres/A-ilia/moodle/</code>)</td></tr>
+    <tr><td><b>B · Iles</b></td><td>2.1, 2.2 · 6.1</td><td>28 déc. · 2 janv.</td><td>Chapitre 2 (<code>membres/B-iles/moodle/</code>), code de la 2.2, cas pratique parties 1 et 2</td></tr>
+    <tr><td><b>C · toi</b></td><td>3.1, 3.2 · 5.1</td><td>28 déc. · 2 janv.</td><td>Chapitre 3 (<code>membres/C-mohed/moodle/</code>), code de la 3.2</td></tr>
+    <tr><td><b>D · Wilson</b></td><td>4.1, 4.2 · 6.2</td><td>28 déc. · 2 janv.</td><td>Chapitre 4 (<code>membres/D-wilson/moodle/</code>), code de la 4.2, cas pratique partie 3</td></tr>
+    <tr><td><b>Tous</b></td><td>0 · 5.2, 7</td><td>avant le 4 janv. · 15 janv.</td><td>Scripts à écrire</td></tr>
+  </table>
+  <div class="two" style="margin-top:14px">
+    <div class="card">
+      <h3>À chaque vidéo reçue</h3>
+      <ul class="check">
+        <li>La regarder une fois : son, lisibilité du code, clics, durée proche du script.</li>
+        <li>Générer le sous-titre <code>.vtt</code> à partir du script, le caler sur la voix, le relire.</li>
+        <li>Compresser autour de 3 Mbit/s si le fichier dépasse la limite de dépôt.</li>
+        <li>Remplacer l'encadré « ▶ Vidéo » de la page du chapitre par la vidéo déposée.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Sur Moodle, avant le 4 janvier</h3>
+      <ul class="check">
+        <li>La nouvelle arborescence (sections 0 à 9 de la structure), et le retrait des anciens éléments.</li>
+        <li>Pages, banque de questions, quiz de chapitre et glossaire des chapitres 1 à 4.</li>
+        <li>Le cas pratique : énoncé, activité Devoir, corrigés et vidéos 6.1 et 6.2 visibles après la date de dépôt.</li>
+        <li>Le poster et la vidéo 0.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMUN ================= -->
+<section id="commun">
+  <h2>Ce qui se fait en commun</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Vidéo 0 · L'équipe et le thème</h3><p style="margin:0">4 min, face caméra, les quatre membres à l'écran (exigence de la séance 2, déjà en retard). Chacun présente sa partie en 30 secondes ; pour toi, ReScript et la comparaison.</p></div>
+    <div class="card"><h3>Vidéos 5.2 et 7</h3><p style="margin:0">Pour le 15 janvier. Script commun ; la répartition des voix se décidera ensemble. La 5.1 annonce la 5.2.</p></div>
+    <div class="card"><h3>Relecture croisée</h3><p style="margin:0">La 3.1 suit la 2.2 (Iles) et la 3.2 reprend les mêmes étapes que la 2.2 et la 4.2 (Wilson). Les trois Todo List partagent les noms <code>Tache</code>, <code>Statut</code>, et la tâche « Ranger le bureau » archivée.</p></div>
+  </div>
+</section>
+
+<!-- ================= OUTILS ================= -->
+<section id="outils">
+  <h2>Matériel et réglages</h2>
+  <div class="two">
+    <div class="card">
+      <h3>Pour enregistrer</h3>
+      <ul class="check">
+        <li>PowerPoint, avec les diapositives fournies (Roboto déjà disponible dans PowerPoint).</li>
+        <li>Pour la 3.2 : VS Code avec l'extension ReScript, police à 20 pt au moins, barre latérale masquée, deux terminaux (<code>npm run res:watch</code> et <code>npm run dev</code>), le navigateur à côté avec la console prête. Une prise par écran, en 1920 × 1080.</li>
+        <li>Node.js 20.19 ou plus récent (Vite 8). ReScript, React et Vite s'installent avec <code>npm install</code>.</li>
+        <li>Pour la 5.1 : les trois projets de <code>scripts/5.1-demos/</code> compilés une fois avant la prise.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Pour livrer</h3>
+      <ul class="check">
+        <li>Un MP4 1080p par vidéo, diapositives et écrans montés bout à bout.</li>
+        <li>Noms : <code>FYC-3.1-rescript.mp4</code>, <code>FYC-3.2-todo-rescript.mp4</code>, <code>FYC-5.1-comparaison.mp4</code>.</li>
+        <li>Un sous-titre <code>.vtt</code> en français par vidéo.</li>
+        <li>Sur Moodle, les vidéos sont déposées directement : aucun lien YouTube, Drive ou GitHub.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn"><b>Voix et live coding.</b> Lire le script tel quel, phrases courtes, sans « du coup », « ben », « voilà ». Environ 130 mots par minute. Répéter une fois chaque écran de la 3.2 avant la prise, et lire chaque message du compilateur à voix haute avant de le corriger.</div>
+</section>
+
+<!-- ================= PLANNING ================= -->
+<section id="planning">
+  <h2>Planning de la part C</h2>
+  <p class="sub">Calé sur le planning du groupe : enregistrement des chapitres 1 à 4 du 22 au 28 décembre ; 5.1, corrigés et mise en ligne du 29 décembre au 3 janvier.</p>
+  <div class="tl">
+    <div class="d">18 déc.</div><div>Scripts, storyboards, diapositives et code de la 3.2 ; page, questions et glossaire des chapitres 3 et 5 <span class="pill p-me">prêts</span> · les quatre parts envoyées</div>
+    <div class="d">21 déc.</div><div>Retours de relecture des autres membres, corrections des scripts · validation de l'énoncé du cas pratique et des notes de la grille <span class="pill p-all">tous</span></div>
+    <div class="d">22 – 24 déc.</div><div>Enregistrement de la 3.1 et de la 3.2 <span class="pill p-il">toi</span></div>
+    <div class="d">26 – 28 déc.</div><div>Montage de la 3.1 et de la 3.2 · réception des vidéos 1.x, 2.x et 4.x · premiers sous-titres <span class="pill p-il">toi</span></div>
+    <div class="d">29 déc. – 2 janv.</div><div>Enregistrement de la 5.1 · réception de la 6.1 et de la 6.2 · nouvelle arborescence et imports Moodle · import du chapitre 5 <span class="pill p-il">toi</span> · tournage de la vidéo 0 <span class="pill p-all">tous</span></div>
+    <div class="d hl">4 janv.</div><div class="hl"><b>Séance 4</b> : chapitres 1 à 4, la 5.1 et les corrigés sont en ligne</div>
+  </div>
+</section>
+
+<!-- ================= À DÉCIDER ================= -->
+<section id="decider">
+  <h2>À décider</h2>
+  <div class="card">
+    <ol style="margin:0;padding-left:22px">
+      <li style="margin-bottom:10px"><b>Le résumé de 30 000 signes</b> : un texte par groupe ou un par étudiant ? Question posée à Amin Nairi, avec la confirmation écrite de l'usage de l'IA.</li>
+      <li style="margin-bottom:10px"><b>Les notes de la grille</b> : Immuabilité (5 / 4 / 2) et Gestion des erreurs (5 / 4 / 3) attendent la validation du groupe. Elles sont dans le poster, la 5.1 et la 6.2.</li>
+      <li><b>L'énoncé du cas pratique</b> : à valider par le groupe avec la date de dépôt ; les vidéos 6.1 et 6.2 s'enregistrent après.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Document de travail du 18 décembre 2026, à partir de <code>structure/structure-cours-et-videos.md</code>.</div></footer>
+</body>
+</html>

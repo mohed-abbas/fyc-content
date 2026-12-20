@@ -1,0 +1,117 @@
+<!-- Chapitre 3 · ReScript : à coller dans l'éditeur Moodle, vue « code source » (bouton </>). -->
+<div style="background:#809AEF;border-radius:14px;padding:22px 26px;margin-bottom:18px;color:#292521">
+<p style="margin:0 0 6px;font-weight:bold;letter-spacing:.08em;font-size:0.85em">CHAPITRE 3</p>
+<p style="margin:0 0 8px;font-size:1.7em;font-weight:bold;line-height:1.2">ReScript : le typage d'OCaml pour le Web</p>
+<p style="margin:0">ReScript reprend le système de types d'OCaml, avec une syntaxe proche de JavaScript, et produit du JavaScript lisible. Ce chapitre présente ses constructions de base, puis réécrit la Todo List du chapitre 2 avec React, et montre ce que devient un cas oublié : un avertissement, puis une erreur à l'exécution, sauf si on le rend bloquant.</p>
+</div>
+
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>À la fin de ce chapitre, vous savez :</b>
+<ul style="margin:6px 0 6px">
+<li>situer ReScript par rapport à OCaml, BuckleScript et Reason ;</li>
+<li>lire et écrire un variant, un <code>switch</code>, une <code>option</code> et un record ;</li>
+<li>enchaîner des traitements avec le pipe <code>-&gt;</code> et expliquer ce que l'inférence de types déduit ;</li>
+<li>lire le JavaScript produit par le compilateur ;</li>
+<li>rendre bloquant l'avertissement 8 et appeler une fonction ou un composant JavaScript existant avec un binding.</li>
+</ul>
+<b>Durée :</b> environ 1 h, dont 13 minutes de vidéo. <b>Prérequis :</b> le chapitre 1 (types somme, <code>Maybe</code>, exhaustivité) et le chapitre 2 (la Todo List en Elm).</div>
+
+<h3 style="color:#017AA4;margin-top:32px">1 · ReScript en une phrase</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49648">Vidéo 3.1 · ReScript : le typage d'OCaml pour le Web</a></b> <span style="color:#6B645B">(6 min 18 · sous-titres en français)</span><br><span style="color:#6B645B;font-size:0.9em">Les parties 1 à 7 de cette fiche reprennent la vidéo à votre rythme, avec le code à copier.</span></div>
+<p><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span> est un langage fonctionnel typé qui se compile en JavaScript. Il vient d'<b>OCaml</b>, un langage créé en France à l'Inria en 1996, réputé pour son système de types. En 2016, <b>BuckleScript</b> compile OCaml en JavaScript lisible ; la même année, <b>Reason</b> propose une syntaxe plus proche de JavaScript. En 2020, BuckleScript devient <b>ReScript</b>, avec sa propre syntaxe, inspirée de Reason, et un seul objectif : le Web.</p>
+<p>ReScript se situe entre Elm et TypeScript. Comme Elm, il offre des types somme, l'absence de <code>null</code> et la vérification d'exhaustivité. Comme TypeScript, il s'intègre à un projet JavaScript existant, fichier par fichier, et s'utilise avec React.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">2 · Les variants et le switch</h3>
+<p>Un type somme s'appelle ici un <b>variant</b>. Les types s'écrivent en minuscules, les constructeurs en majuscules. On lit un variant avec <code>switch</code>, une branche par cas, comme <code>case … of</code> en Elm :</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type statut = Active | Faite | Archivee
+
+let libelle = statut =&gt;
+  switch statut {
+  | Active =&gt; "À faire"
+  | Faite =&gt; "Terminée"
+  | Archivee =&gt; "Archivée"
+  }</code></pre></div>
+<p>Un constructeur peut porter une valeur. C'est la forme des actions d'un reducer React, et l'équivalent du type <code>Msg</code> d'Elm :</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>type action =
+  | Ajouter(string)
+  | Basculer(int)
+  | Supprimer(int)</code></pre></div>
+
+<h3 style="color:#017AA4;margin-top:32px">3 · option à la place de null</h3>
+<p>ReScript n'a pas de <code>null</code> dans son langage. Une valeur qui peut manquer a le type <code>option</code> : <code>Some(valeur)</code> ou <code>None</code>, comme <code>Maybe</code> en Elm. <code>Array.find</code> renvoie donc une option, et le compilateur refuse de l'utiliser comme une tâche :</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>let trouvee = taches-&gt;Array.find(tache =&gt; tache.id == 2)
+Console.log(trouvee.titre)
+// This has type: option&lt;tache&gt;
+// But it's expected to have type: tache</code></pre></div>
+<p>Pour s'en servir, on ouvre la boîte avec <code>switch</code>, et les deux cas sont obligatoires :</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>switch trouvee {
+| Some(tache) =&gt; Console.log(tache.titre)
+| None =&gt; Console.log("Aucune tâche")
+}</code></pre></div>
+
+<h3 style="color:#017AA4;margin-top:32px">4 · L'inférence de types</h3>
+<p>Dans la plupart des cas, on n'écrit aucun type : le compilateur les <b>déduit</b> de la façon dont le code est écrit. Ici, il sait que <code>restantes</code> prend une liste de tâches et renvoie un entier (<code>array&lt;tache&gt; =&gt; int</code>).</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>let restantes = taches =&gt;
+  taches-&gt;Array.filter(tache =&gt; tache.statut == Active)-&gt;Array.length</code></pre></div>
+<p>Il n'y a <b>aucune conversion implicite</b>. Les chaînes se concatènent avec <code>++</code>, et un entier n'est pas une chaîne :</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>let message = restantes(taches) ++ " tâches restantes"
+// This has type: int
+// But string concatenation is expecting: string
+// You can convert int to string with Int.toString.</code></pre></div>
+<p>La correction est explicite : <code>Int.toString(restantes(taches))</code>.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">5 · Le pipe et les records</h3>
+<p>Le <b>pipe</b> <code>-&gt;</code> passe la valeur de gauche en premier argument de la fonction de droite : <code>taches-&gt;Array.filter(f)</code> s'écrit aussi <code>Array.filter(taches, f)</code>. On lit ainsi un traitement dans l'ordre où il se fait :</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>taches
+-&gt;Array.filter(tache =&gt; tache.statut != Archivee)
+-&gt;Array.map(tache =&gt; tache.titre)</code></pre></div>
+<p>Les <b>records</b>, les objets de ReScript, sont immuables par défaut. Modifier un champ est refusé (<code>The record field statut is not mutable</code>) ; on crée une nouvelle valeur, comme en Elm : <code>{...premiere, statut: Faite}</code>.</p>
+<div style="background:#FBEFCB;border-radius:10px;padding:12px 16px;margin:14px 0">Une nuance : un tableau ReScript est un tableau JavaScript, et le langage permet de le modifier. Le style fonctionnel conseille de ne pas le faire : on utilise <code>map</code>, <code>filter</code> et la décomposition <code>[...taches, nouvelle]</code>.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">6 · Le JavaScript produit</h3>
+<p>Le compilateur écrit un fichier JavaScript à côté de chaque fichier ReScript (<code>Taches.res</code> donne <code>Taches.res.mjs</code>). Ce JavaScript est <b>lisible</b> : on peut le relire et le déboguer.</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>function restantes(taches) {
+  return taches.filter(tache =&gt; tache.statut === "Active").length;
+}</code></pre></div>
+<p>Les variants sans valeur deviennent des chaînes (<code>"Active"</code>), et une option devient une simple comparaison avec <code>undefined</code> : la sécurité est vérifiée à la compilation, sans rien coûter à l'exécution.</p>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">JavaScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>if (trouvee !== undefined) {
+  console.log(trouvee.titre);
+} else {
+  console.log("Aucune tâche");
+}</code></pre></div>
+
+<h3 style="color:#017AA4;margin-top:32px">7 · Appeler du JavaScript existant : les bindings</h3>
+<p>Une application réelle contient déjà du JavaScript. Pour l'utiliser sans le réécrire, on écrit un <b>binding</b> : le mot-clé <code>external</code>, un nom, et le type de la fonction. L'attribut <code>@module</code> dit dans quel fichier la trouver.</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>@module("./outils.js")
+external capitaliser: string =&gt; string = "capitaliser"
+
+let titre = capitaliser("faire les courses")</code></pre></div>
+<p>Le même mécanisme fonctionne pour un composant React écrit en JavaScript, avec l'attribut <code>@react.component</code> :</p>
+<div style="margin:12px 0"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>module Pastille = {
+  @module("./Pastille.jsx") @react.component
+  external make: (~texte: string, ~couleur: string) =&gt; React.element = "default"
+}</code></pre></div>
+<div style="background:#FBEFCB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>Un binding est une promesse.</b> ReScript ne lit pas le JavaScript : il croit le type qu'on lui donne. Si ce type est faux, l'erreur arrive à l'exécution. On écrit les bindings avec soin, et on les garde courts.</div>
+
+<h3 style="color:#017AA4;margin-top:32px">8 · La Todo List en ReScript et React</h3>
+<div style="background:#EEF1FD;border:2px solid #809AEF;border-radius:12px;padding:14px 18px;margin:14px 0"><b>▶ <a href="/mod/page/view.php?id=49647">Vidéo 3.2 · La Todo List en ReScript et React</a></b> <span style="color:#6B645B">(6 min 54 · sous-titres en français)</span><br><span style="color:#6B645B;font-size:0.9em">Cette partie reprend la vidéo : la correspondance avec Elm et le cas oublié.</span></div>
+<p>La vidéo 3.2 reconstruit la Todo List du chapitre 2 avec React. Le modèle et les fonctions pures sont dans <code>Taches.res</code>, sans une ligne de React ; le composant est dans <code>App.res</code>. On y retrouve l'architecture d'Elm :</p>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Elm</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">ReScript + React</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Dans le code</th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Model</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">l'état</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>type etat = {taches: array&lt;tache&gt;, prochainId: int}</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Msg</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">un variant d'actions</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Basculer(int)</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>update</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">le reducer de <code>React.useReducer</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>let reducteur = (etat, action) =&gt; switch action { … }</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>view</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">le composant</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>@react.component let make = () =&gt; …</code></td></tr></table>
+<p>Le point central de la vidéo : <b>le cas oublié</b>. Quand on ajoute <code>Archivee</code> au variant sans le traiter dans <code>libelle</code> et <code>basculer</code> :</p>
+<ul>
+<li>le compilateur affiche l'<b>avertissement 8</b> (« You forgot to handle a possible case here »), mais le JavaScript est produit et la page fonctionne ;</li>
+<li>dès qu'une tâche archivée s'affiche, le <code>switch</code> lève une exception <code>Match_failure</code> et React affiche une <b>page blanche</b> ;</li>
+<li>une ligne dans <code>rescript.json</code> rend l'avertissement bloquant : la compilation échoue tant que le cas n'est pas traité.</li>
+</ul>
+<div style="margin:12px 0"><span style="background:#E3D9CA;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">rescript.json</span><pre style="background:#292521;color:#F5EDE1;border-radius:10px;padding:12px 16px;margin:6px 0 0;font-size:0.9em;line-height:1.5;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"><code>"warnings": { "error": "+8" }</code></pre></div>
+<table style="border-collapse:collapse;width:100%;margin:12px 0"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521">Le cas oublié…</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521"><span style="background:#A9DCC4;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">Elm</span></th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521"><span style="background:#F6B8A6;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">ReScript</span></th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #292521"><span style="background:#F3D27E;border-radius:6px;padding:1px 8px;font-weight:bold;font-size:0.9em;color:#292521">TypeScript</span></th></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">est signalé</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">par une erreur, toujours</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">par l'avertissement 8</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">par une erreur, en mode strict ou avec <code>never</code></td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">si on l'ignore</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">impossible : rien ne compile</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>Match_failure</code> à l'exécution</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">sans mode strict : un bug silencieux</td></tr><tr><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">pour le rendre bloquant</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top">rien à faire</td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>"error": "+8"</code></td><td style="padding:8px 10px;border-bottom:1px solid #E3D9CA;vertical-align:top"><code>"strict": true</code></td></tr></table>
+<p>La vidéo se termine par l'utilisation d'un composant JavaScript existant, <code>Pastille.jsx</code>, avec un binding. Le code est à télécharger : <a href="/mod/resource/view.php?id=49646">Code source · Todo List ReScript</a>. Pour le lancer : <code>npm install</code>, puis <code>npm run res:watch</code> pour le compilateur et <code>npm run dev</code> pour l'application.</p>
+
+<h3 style="color:#017AA4;margin-top:32px">9 · À retenir</h3>
+<ul>
+<li>ReScript reprend le système de types d'OCaml, avec une syntaxe proche de JavaScript, et produit du JavaScript lisible.</li>
+<li>Variants, <code>option</code>, records immuables et pipe : les idées d'Elm, sans <code>null</code>.</li>
+<li>Un cas oublié n'est qu'un avertissement, qui devient une erreur à l'exécution : on le rend bloquant avec <code>"+8"</code>.</li>
+<li>Un binding appelle une fonction ou un composant JavaScript, sans vérification : c'est une promesse.</li>
+</ul>
+<div style="background:#DCE3FB;border-radius:10px;padding:12px 16px;margin:14px 0"><b>Testez-vous.</b> Le quiz du chapitre compte 10 questions ; tentatives illimitées, sans note. Ces questions reviennent dans l'examen final. <b>Ensuite :</b> le chapitre 4 écrit la même Todo List en TypeScript, et la partie 2 du cas pratique se fait en ReScript.</div>
+<p style="color:#6B645B;font-size:0.9em"><b>Pour aller plus loin.</b> La documentation officielle de ReScript (rescript-lang.org/docs/manual), en particulier « Variant », « Pattern Matching / Destructuring » et « External (Bind to Any JS Library) » · la documentation de ReScript React (rescript-lang.org/docs/react) · la liste des avertissements du compilateur et leur configuration (rescript-lang.org, « Build Configuration », champ <code>warnings</code>).</p>

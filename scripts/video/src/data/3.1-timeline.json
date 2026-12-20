@@ -1,0 +1,95 @@
+{
+ "fps": 30,
+ "source": "audio",
+ "slides": [
+  {
+   "id": 0,
+   "start": 0.0,
+   "duration": 5.0,
+   "clicks": [],
+   "audio": null
+  },
+  {
+   "id": 1,
+   "start": 5.0,
+   "duration": 53.3,
+   "clicks": [
+    9.91,
+    19.87,
+    28.79,
+    37.41
+   ],
+   "audio": "prep/3.1-01.wav"
+  },
+  {
+   "id": 2,
+   "start": 58.3,
+   "duration": 47.56,
+   "clicks": [
+    13.45,
+    33.85
+   ],
+   "audio": "prep/3.1-02.wav"
+  },
+  {
+   "id": 3,
+   "start": 105.86,
+   "duration": 43.59,
+   "clicks": [
+    19.87,
+    31.95
+   ],
+   "audio": "prep/3.1-03.wav"
+  },
+  {
+   "id": 4,
+   "start": 149.45,
+   "duration": 43.43,
+   "clicks": [
+    19.39,
+    35.21
+   ],
+   "audio": "prep/3.1-04.wav"
+  },
+  {
+   "id": 5,
+   "start": 192.88,
+   "duration": 55.59,
+   "clicks": [
+    25.17,
+    43.09
+   ],
+   "audio": "prep/3.1-05.wav"
+  },
+  {
+   "id": 6,
+   "start": 248.47,
+   "duration": 40.27,
+   "clicks": [
+    17.39,
+    31.55
+   ],
+   "audio": "prep/3.1-06.wav"
+  },
+  {
+   "id": 7,
+   "start": 288.74,
+   "duration": 50.97,
+   "clicks": [
+    29.29,
+    33.19
+   ],
+   "audio": "prep/3.1-07.wav"
+  },
+  {
+   "id": 8,
+   "start": 339.71,
+   "duration": 38.71,
+   "clicks": [
+    24.67
+   ],
+   "audio": "prep/3.1-08.wav"
+  }
+ ],
+ "total": 378.42
+}

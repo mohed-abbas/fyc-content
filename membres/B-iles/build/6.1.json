@@ -1,0 +1,242 @@
+{
+ "video": "6.1",
+ "title": "Corrigé du cas pratique : parties 1 et 2",
+ "meta": {
+  "Chapitre": "6 · Cas pratique",
+  "Intervenant": "Iles Asma",
+  "Durée visée": "environ 9:15 (≈ 840 mots de voix, plus le temps de frappe et de compilation)",
+  "Type": "Live coding, encadré par quatre diapositives",
+  "Vient après": "Le dépôt du cas pratique (la vidéo s'ouvre après la date de rendu)",
+  "Annonce": "6.2 Corrigé du cas pratique : partie 3 (Wilson San)",
+  "Objectif pour l'apprenant": "Comparer sa copie à une solution commentée, comprendre les erreurs les plus fréquentes, et voir la même logique écrite en Elm puis en ReScript."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "Ce qu'on corrige"
+  },
+  {
+   "n": 2,
+   "title": "Partie 1 : archiver et restaurer"
+  },
+  {
+   "n": 3,
+   "title": "Partie 1 : filtre, résumé, titres"
+  },
+  {
+   "n": 4,
+   "title": "Les erreurs fréquentes en Elm"
+  },
+  {
+   "n": 5,
+   "title": "Partie 2 : le modèle en ReScript"
+  },
+  {
+   "n": 6,
+   "title": "Partie 2 : le composant et le binding"
+  },
+  {
+   "n": 7,
+   "title": "Les erreurs fréquentes en ReScript"
+  },
+  {
+   "n": 8,
+   "title": "À retenir"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "Les règles à respecter",
+   "screen": "Les cinq règles de l'énoncé, en cartes numérotées, une par clic :\n1. Un clic bascule entre Active et Faite ; une tâche archivée ne bascule pas.\n2. Seule une tâche faite s'archive ; restaurer la remet en Active.\n3. « Toutes » n'affiche pas les archivées ; « Archivées » n'affiche qu'elles.\n4. Résumé : « Aucune tâche restante », « 1 tâche restante », « 3 tâches restantes ».\n5. Titre vide ou déjà présent refusé ; titre enregistré sans espaces autour.\n\nEn bas à droite, deux chips : « Partie 1 · Elm · 7 pts » et « Partie 2 · ReScript · 6 pts ».",
+   "voice": [
+    "[diapositive 1] Voici le corrigé des parties 1 et 2 du cas pratique. Si vous n'avez pas encore rendu votre travail, arrêtez la vidéo ici. Rappel des cinq règles, communes aux deux langages.",
+    "[clic] Une tâche archivée ne bascule pas.",
+    "[clic] Seule une tâche faite s'archive.",
+    "[clic] Toutes cache les archivées.",
+    "[clic] Le résumé compte les tâches actives.",
+    "[clic] Et un titre vide ou déjà présent est refusé. On commence par Elm."
+   ],
+   "words": 65,
+   "clicks": 5,
+   "gestes": [],
+   "codes": 0,
+   "d": 40,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "ecran",
+   "title": "Archiver et restaurer",
+   "screen": "Dossier : `cas-pratique/depart/partie1-elm`. On écrit `archiver` sous `basculer`, puis on colle `restaurer` :\n\n```elm\narchiver : Statut -> Statut\narchiver statut =\n    case statut of\n        Active ->\n            Active\n\n        Faite ->\n            Archivee\n\n        Archivee ->\n            Archivee\n\n\nrestaurer : Statut -> Statut\nrestaurer statut =\n    case statut of\n        Active ->\n            Active\n\n        Faite ->\n            Faite\n\n        Archivee ->\n            Active\n```\n\nPuis les deux messages, et la compilation (question 5) :\n\n```elm\n    | Archiver Int\n    | Restaurer Int\n```\n\n```\n-- MISSING PATTERNS ----------------------------------------------- src/Main.elm\n...\nMissing possibilities include:\n\n    Archiver _\n    Restaurer _\n```\n\nOn colle depuis le corrigé `modifierStatut` (qui remplace `basculerSi`), les deux branches, et la fonction de vue `actions` :\n\n```elm\nactions : Tache -> List (Html Msg)\nactions tache =\n    case tache.statut of\n        Active ->\n            []\n\n        Faite ->\n            [ button [ onClick (Archiver tache.id) ] [ text \"Archiver\" ] ]\n\n        Archivee ->\n            [ button [ onClick (Restaurer tache.id) ] [ text \"Restaurer\" ] ]\n```",
+   "voice": [
+    "[écran 2] On part du code de la vidéo 2.2 : le statut Archivée existe, mais rien ne permet d'y arriver.",
+    "[geste : écrire archiver sous basculer] La règle tient dans une fonction pure. archiver prend un statut et renvoie le nouveau : une tâche active reste active, une tâche faite devient archivée, une archivée le reste.",
+    "[geste : coller restaurer] restaurer fait l'inverse. Trois branches à chaque fois, et aucun tiret bas : si un quatrième statut apparaît un jour, ces fonctions refuseront de compiler.",
+    "[geste : ajouter Archiver Int et Restaurer Int au type Msg, compiler] J'ajoute les deux messages, et je compile avant d'écrire leurs branches. C'était la question 5.",
+    "[geste : montrer le message d'erreur] Le compilateur liste les deux messages manquants. Le tiret bas veut dire « quel que soit l'identifiant ». Dans le compte rendu, on attendait ce message et deux idées : le cas manquant, et une erreur détectée à la compilation, pas chez l'utilisateur.",
+    "[geste : coller modifierStatut et les deux branches dans update] Pour les branches, je généralise basculerSi : modifierStatut applique une fonction au statut d'une tâche. Basculer, Archiver et Restaurer l'utilisent toutes les trois.",
+    "[geste : coller actions et l'utiliser dans vueTache, compiler, recharger] Dans la vue, les boutons dépendent du statut, avec encore un case exhaustif. Je compile, je recharge.",
+    "[geste : cliquer sur Archiver pour « Réviser Elm »] Réviser Elm est déjà faite : elle a son bouton Archiver. J'archive. Elle passe à Archivée, avec un bouton Restaurer. Elle reste visible pour l'instant : le filtre, c'est l'étape suivante."
+   ],
+   "words": 203,
+   "clicks": 0,
+   "gestes": [
+    "écrire archiver sous basculer",
+    "coller restaurer",
+    "ajouter Archiver Int et Restaurer Int au type Msg, compiler",
+    "montrer le message d'erreur",
+    "coller modifierStatut et les deux branches dans update",
+    "coller actions et l'utiliser dans vueTache, compiler, recharger",
+    "cliquer sur Archiver pour « Réviser Elm »"
+   ],
+   "codes": 4,
+   "d": 155,
+   "start": 45
+  },
+  {
+   "id": 3,
+   "seq": 3,
+   "kind": "ecran",
+   "title": "Le filtre, le résumé et les titres refusés",
+   "screen": "Fichier : `cas-pratique/corrige/partie1-elm/src/Main.elm`.\n\n```elm\n        Toutes ->\n            tache.statut /= Archivee\n        ...\n        Archivees ->\n            tache.statut == Archivee\n```\n\n```elm\npeutAjouter : String -> List Tache -> Bool\npeutAjouter titre taches =\n    let\n        propre =\n            String.toLower (String.trim titre)\n    in\n    propre /= \"\" && not (List.any (\\tache -> String.toLower tache.titre == propre) taches)\n\n\nresume : List Tache -> String\nresume taches =\n    case List.length (List.filter (\\tache -> tache.statut == Active) taches) of\n        0 ->\n            \"Aucune tâche restante\"\n\n        1 ->\n            \"1 tâche restante\"\n\n        n ->\n            String.fromInt n ++ \" tâches restantes\"\n```",
+   "voice": [
+    "[écran 3] La suite est dans le corrigé. Le filtre d'abord : un cas Archivees de plus, et Toutes veut maintenant dire « tout sauf les archivées ».",
+    "[geste : surligner peutAjouter] peutAjouter nettoie le titre, le met en minuscules, et vérifie qu'il n'est ni vide ni déjà présent. La branche Ajouter enregistre le titre nettoyé.",
+    "[geste : surligner resume] Le résumé compte les tâches actives, puis fait un case sur le nombre : zéro, un, ou n'importe quel autre. Le dernier cas, n, est une variable : c'est la seule façon d'écrire « tous les autres entiers ».",
+    "[geste : compiler le corrigé, l'ouvrir ; ajouter « faire les courses » ; archiver « Réviser Elm » ; filtre Archivées ; Restaurer ; filtre Toutes] Vérifions. Faire les courses, en minuscules : refusé. J'archive Réviser Elm : elle quitte Toutes et apparaît dans Archivées. Je la restaure, et le résumé passe à deux tâches restantes."
+   ],
+   "words": 119,
+   "clicks": 0,
+   "gestes": [
+    "surligner peutAjouter",
+    "surligner resume",
+    "compiler le corrigé, l'ouvrir ; ajouter « faire les courses » ; archiver « Réviser Elm » ; filtre Archivées ; Restaurer ; filtre Toutes"
+   ],
+   "codes": 2,
+   "d": 80,
+   "start": 200
+  },
+  {
+   "id": 4,
+   "seq": 4,
+   "kind": "slide",
+   "title": "Partie 1 : les erreurs fréquentes",
+   "screen": "Quatre lignes, une par clic, chacune avec le petit extrait fautif à gauche et la correction à droite :\n1. `_ -> statut` dans `archiver` → une branche par statut.\n2. « Toutes » affiche encore les archivées → `tache.statut /= Archivee`.\n3. « 1 tâches restantes » ou compte de toutes les tâches → un `case` sur le nombre de tâches actives.\n4. Doublon détecté avant `String.trim`, ou titre enregistré avec ses espaces → nettoyer d'abord, enregistrer le titre nettoyé.",
+   "voice": [
+    "[diapositive 4] Quatre erreurs reviennent souvent dans la partie 1.",
+    "[clic] Un tiret bas dans archiver. Le programme marche aujourd'hui, mais il perd la protection du compilateur : c'est pour cela que l'énoncé l'interdisait.",
+    "[clic] Le filtre Toutes qui affiche encore les tâches archivées : la règle 3 n'est pas appliquée.",
+    "[clic] Un résumé qui compte toutes les tâches, ou qui écrit « 1 tâches restantes ».",
+    "[clic] Et un titre comparé avant d'être nettoyé, ou enregistré avec ses espaces."
+   ],
+   "words": 74,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 40,
+   "start": 280
+  },
+  {
+   "id": 5,
+   "seq": 5,
+   "kind": "ecran",
+   "title": "Taches.res et l'avertissement 8",
+   "screen": "Dossier : `cas-pratique/depart/partie2-rescript`, puis `cas-pratique/corrige/partie2-rescript`.\n\n```\n  Warning number 8\n  .../src/Taches.res:12:3-15:3\n  ...\n  You forgot to handle a possible case here, for example:\n  | Archivee\n```\n\nOn ajoute la branche, puis dans `rescript.json` :\n\n```json\n  \"warnings\": { \"error\": \"+8\" }\n```\n\nDans le corrigé, `Taches.res` côte à côte avec les fonctions Elm :\n\n```rescript\nlet archiver = statut =>\n  switch statut {\n  | Active => Active\n  | Faite => Archivee\n  | Archivee => Archivee\n  }\n```",
+   "voice": [
+    "[écran 5] Partie 2 : la même logique en ReScript. Dans le projet de départ, la première compilation affiche l'avertissement 8.",
+    "[geste : lancer npx rescript dans depart/partie2-rescript] Le switch de libelle oublie Archivee. Contrairement à Elm, ReScript compile quand même, et le JavaScript produit lèverait une exception le jour où une tâche archivée s'affiche.",
+    "[geste : ajouter la branche Archivee, puis la ligne warnings dans rescript.json] Je corrige la branche. Puis, comme le demandait la question 3, je rends cet avertissement bloquant pour toute l'équipe : dans rescript.json, l'avertissement 8 devient une erreur.",
+    "[geste : retirer la branche, recompiler, montrer l'échec, remettre la branche] Je retire la branche pour vérifier : cette fois, la compilation échoue. On a obtenu le comportement d'Elm, par un réglage du projet.",
+    "[geste : ouvrir corrige/partie2-rescript/src/Taches.res] Dans le corrigé, Taches.res contient le modèle et les fonctions pures : archiver, restaurer, visible, peutAjouter. La syntaxe change, la logique est celle d'Elm, et chaque switch a une branche par cas. Aucune ligne de React ici."
+   ],
+   "words": 133,
+   "clicks": 0,
+   "gestes": [
+    "lancer npx rescript dans depart/partie2-rescript",
+    "ajouter la branche Archivee, puis la ligne warnings dans rescript.json",
+    "retirer la branche, recompiler, montrer l'échec, remettre la branche",
+    "ouvrir corrige/partie2-rescript/src/Taches.res"
+   ],
+   "codes": 3,
+   "d": 95,
+   "start": 320
+  },
+  {
+   "id": 6,
+   "seq": 6,
+   "kind": "ecran",
+   "title": "App.res",
+   "screen": "Fichier : `cas-pratique/corrige/partie2-rescript/src/App.res`.\n\n```rescript\n@module(\"./outils.js\")\nexternal pluraliser: (int, string, string) => string = \"pluraliser\"\n```\n\n```rescript\ntype action =\n  | Ajouter(string)\n  | Basculer(int)\n  | Supprimer(int)\n  | Archiver(int)\n  | Restaurer(int)\n```\n\n```rescript\nlet (etat, envoyer) = React.useReducer(reducteur, initial)\n```",
+   "voice": [
+    "[écran 6] Le composant. En haut, le binding vers la fonction JavaScript existante. external déclare son nom, son fichier, et surtout son type : un entier, deux textes, et elle renvoie un texte.",
+    "Attention : ReScript ne peut pas vérifier ce type, puisque la fonction est écrite en JavaScript. Il vous croit sur parole. Un binding est une promesse : écrivez-le avec soin, et gardez-le court.",
+    "[geste : surligner le type action et le reducteur] Les actions forment un variant, comme Msg en Elm, et le reducer joue le rôle de update. Pour ajouter une tâche, on crée un nouveau tableau : jamais de push. useReducer relie le tout à React, et le résumé appelle pluraliser.",
+    "[geste : lancer npx vite, ouvrir localhost:5173, refaire le scénario de l'écran 3] Je lance l'application. Même scénario qu'en Elm : doublon refusé, archivage, restauration, résumé. Même comportement."
+   ],
+   "words": 120,
+   "clicks": 0,
+   "gestes": [
+    "surligner le type action et le reducteur",
+    "lancer npx vite, ouvrir localhost:5173, refaire le scénario de l'écran 3"
+   ],
+   "codes": 3,
+   "d": 75,
+   "start": 415
+  },
+  {
+   "id": 7,
+   "seq": 7,
+   "kind": "slide",
+   "title": "Partie 2 : les erreurs fréquentes",
+   "screen": "Trois lignes, une par clic :\n1. `Array.push` dans le reducer → React ne voit pas le changement : toujours renvoyer un nouveau tableau.\n2. Un binding mal typé (`float` au lieu de `int`, un argument oublié) → le compilateur le croit ; l'erreur n'apparaît qu'à l'exécution.\n3. `| _ =>` dans un `switch` sur le statut → une branche par cas, et l'avertissement 8 en erreur.",
+   "voice": [
+    "[diapositive 7] Trois erreurs fréquentes en partie 2.",
+    "[clic] Un push dans le reducer. Le tableau est modifié en place, React compare l'ancien et le nouveau, les trouve identiques, et n'affiche rien.",
+    "[clic] Un binding mal typé. Le compilateur fait confiance à votre déclaration, et l'erreur n'apparaît qu'à l'exécution.",
+    "[clic] Et un tiret bas dans un switch, qui rend l'avertissement 8 muet."
+   ],
+   "words": 57,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 0,
+   "d": 30,
+   "start": 490
+  },
+  {
+   "id": 8,
+   "seq": 8,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- Les règles métier s'écrivent en fonctions pures, sans branche par défaut : le compilateur protège les évolutions.\n- Elm refuse le cas oublié ; ReScript l'avertit, et un réglage le rend bloquant.\n- Un binding vers du JavaScript est une promesse de type : le compilateur ne la vérifie pas.\n\nAu clic, bandeau charbon : « Vidéo suivante · 6.2 Corrigé : partie 3 (TypeScript) ».",
+   "voice": [
+    "[diapositive 8] À retenir. Les règles métier s'écrivent en fonctions pures, sans branche par défaut : le compilateur protège ainsi le code quand il évolue. Elm refuse un cas oublié ; ReScript l'avertit, et un réglage le rend bloquant. Et un binding vers du JavaScript est une promesse que le compilateur ne vérifie pas.",
+    "[clic] Dans la vidéo suivante, Wilson corrige la partie 3 : la même Todo List en TypeScript, et la grille de comparaison."
+   ],
+   "words": 73,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 35,
+   "start": 520
+  }
+ ],
+ "total": 555
+}

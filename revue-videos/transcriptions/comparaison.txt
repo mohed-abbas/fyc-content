@@ -1,0 +1,82 @@
+[0:00] On vient de vous présenter ELM, RESTRIPT et TYPESRIPT séparément.
+[0:05] Trois langages qui sur le papier font la même chose.
+[0:11] Ils compilent vers le Javascript, ils apportent la programmation fonctionnelle, le développement web,
+[0:16] mais sauf qu'ils ne répondent pas du tout au même besoin.
+[0:21] L'objectif de cette vidéo n'est pas de désigner en gagnant,
+[0:27] c'est d'identifier lequel est plus adapté selon le contexte du projet.
+[0:32] Pour ça on les compare sur six critères, le système de type, les performances,
+[0:37] la facilité d'apprentissage, la qualité du co-système, en plus l'expérience de développement et les cas d'utilisation.
+[0:46] Premier critère et du loin le plus important en programmation fonctionnelle est le système de type.
+[0:56] C'est lui qui permet de détecter les erreurs avant même l'exécution du programme.
+[1:01] Et donc on a trois approches différentes du typage ELM le plus strict.
+[1:10] Il n'y a pas du nul dans le langage et l'absence s'exprime avec un type MAYBE.
+[1:18] Et en fait le compilateur vous oblige à traiter le cas où elle est absente et ça élimine une famille d'erreurs d'exécution.
+[1:29] Mais le prix à payer c'est de la rigidité, mais moins flexible.
+[1:35] Roscript a aussi un typage fort et hérité de Okamu.
+[1:43] Il vous donne les variantes, les records, les tpl et les types génériques avec une interface très poussée.
+[1:54] Dans la plupart des cas, vous n'écrivez pas presque aucune annotation et le compilateur déduit tout seul.
+[2:03] Comme ELM, il n'y a pas de nul et l'absence se modélise avec un type option.
+[2:14] Par contre TypeScript fonctionne autrement.
+[2:17] Il ajoute des types par-dessous de JavaScript et son typage est raduel.
+[2:24] Vous pouvez partir de JavaScript existant petit à petit.
+[2:29] C'est ce qui explique son adoption massive en entreprise parce qu'on peut migrer un projet sans réagir.
+[2:38] Et les types disparaît avec compilation. Il n'y a aucune vérification et l'exécution.
+[2:45] Mais le mot clé Any permet de désactiver le contrôle à n'importe quel endroit.
+[2:55] Autrement dit, la sécurité de TypeScript dépend de la discipline, de l'équipe et de la configuration du projet.
+[3:03] Chez ELM et chez Roscript, elle est imposée par le compilateur.
+[3:09] Le deuxième critère, c'est les performances.
+[3:13] Les trois compilent vers JavaScript, mais pas de la même manière.
+[3:19] Donc ce qu'on produit chez Compilator.
+[3:24] ELM génère un JavaScript très optimisé et son moteur de rendu fait un travail de comparaison du DOM.
+[3:32] Dome virtuel qui est rapide et sur les interfaces complexes.
+[3:41] Roscript est le JavaScript le plus proche du filet à la main.
+[3:47] Compact et c'est très lisible et quasiment aucun sotcout.
+[3:53] Et par contre, en plus, le JavaScript ne change presque rien en performances d'exécution.
+[4:01] Et c'est logique. Il supprime simplement les annotations de type à la compilation.
+[4:06] Le JavaScript produit est essentiellement celui que vous avez ri.
+[4:12] Les performances finales dépendent donc de votre code, pas du langage.
+[4:20] Troisième critère et celui qui décide le plus souvent en entreprise, c'est l'écosystème.
+[4:28] Les trois écosystèmes ont trois situations très différentes.
+[4:34] 3 écosystèmes très différentes. ELM a une communauté réduite et peu de bibliothèques.
+[4:41] Quand un paquet n'existait pas, il faut passer par des portes pour communiquer avec JavaScript.
+[4:47] Et en face, sa documentation est excellente et son écosystème est cohérente parce qu'il est petit et centralisé.
+[4:58] Il y a aussi un point qu'on doit mentionner honnêtement.
+[5:02] LLM est resté sept ans sans nouvelle version de son compilata entre 2019 et juillet 2026.
+[5:10] Beaucoup de monde en a conclu que le langage était mort.
+[5:16] Et la version 0.19.2 sortira le 6 juillet 2026 et annoncée comme la première d'une série vers une version 1.0.
+[5:30] Mais la feuille de route reste pilotée par une seule personne et c'est un risque réel pour une entreprise.
+[5:38] Rowscript a une communauté à connaissance et une intégration avec React qui est vraiment son point fort.
+[5:50] Pour une équipe déjà sur React, c'est le compromis le plus intéressant des trois.
+[5:57] TypeScript n'a plus vraiment de concurrence sur ce terrain.
+[6:04] Compatible avec tout JavaScript, supporté par Angular, React, Vue, Node et par quasi-totalité des outils modernes.
+[6:12] TypeScript est devenu le standard du fait de développement.
+[6:17] En un petit résumé, en total, le documentaire ULM est trop petit.
+[6:24] Rowscript en moyenne et TypeScript, c'est vraiment partout.
+[6:31] La documentation, c'est trop bien fait pour ULM.
+[6:35] Rowscript aussi et TypeScript, pareil.
+[6:39] La bibliothèque, c'est très limité pour ULM.
+[6:41] On n'a pas de compilateur depuis 6 ans.
+[6:44] Et Rowscript, c'est trop bien la bibliothèque.
+[6:48] Et TypeScript, c'est connu par tout le monde.
+[6:50] Et en plus, le critère aussi très important, c'est l'intégration React, TypeScript et Rowscript.
+[6:57] C'est bien intégré avec React.
+[7:01] Du coup, c'est un point bonus et très important aussi.
+[7:05] C'est pour ça, en fait, TypeScript est plus utilisé dans la plupart des projets modernes aujourd'hui.
+[7:12] Donc, quel langage pour quel projet ?
+[7:16] Ben, on peut dire ULM quand on a besoin de fiabilité prime.
+[7:22] Et surtout, le reste est que le projet est cadré.
+[7:30] Un produit interne, une équipe stable et une application métier qui ne doit pas planter.
+[7:36] Le type A strict et l'absence d'erreur, l'exécution va largement l'écosystème réduit.
+[7:44] Rowscript après Rowscript.
+[7:49] Rowscript, quand l'équipe est déjà sur React et vous montez en sécurité sans tout réécrire.
+[7:56] C'est la meilleure compromise des trois.
+[8:00] Voilà.
+[8:03] Et entre garantie de compilateur et interopérabilité avec JavaScript.
+[8:08] TypeScript, dans la grande majorité des cas, quand il faut le récouter, quand il existe déjà du JavaScript,
+[8:18] qui dépendent du bibliothèque externe à condition d'activer le MOSRIC et de soutenir une discipline d'équipe.
+[8:31] Parce que le langage ne l'imposera pas à votre place.
+[8:36] Le choix ne dépend pas du langage le plus élégant.
+[8:42] Il dépend des objectifs du projet, des compétences de l'équipe et des contraintes techniques.
+[8:51] Merci.
+[8:53] Merci.
+[8:55] Merci.
