@@ -16,6 +16,7 @@ import json, re, sys
 WPS = 2.2          # words per second when reading (≈ 130 words a minute)
 LEAD = 0.8         # silence before the first word of a slide
 CLICK_PAUSE = 1.0  # short pause the reader leaves at a click
+GESTE_PAUSE = 2.0  # an action on screen (typing a command, compiling) takes a little longer
 TAIL = 1.2         # silence after the last word, before the next slide
 # a [clic] on a slide, or a [geste : …] on a live-coding screen: both fire where their words are said
 ACTION = r'\[(?:clic|geste\b[^\]]*)\]'
@@ -34,11 +35,11 @@ def estimate(script):
             pos, clicks = LEAD, []
             for p in s["voice"]:
                 # a paragraph can hold several [clic]; each one fires where it stands in the text
-                parts = re.split(ACTION, p)
+                parts = re.split(f"({ACTION})", p)
                 pos += words(parts[0]) / WPS
-                for part in parts[1:]:
+                for mark, part in zip(parts[1::2], parts[2::2]):
                     clicks.append(round(pos, 2))
-                    pos += CLICK_PAUSE + words(part) / WPS
+                    pos += (CLICK_PAUSE if mark == "[clic]" else GESTE_PAUSE) + words(part) / WPS
             dur = round(pos + TAIL, 2)
         out.append({"id": s["id"], "kind": s.get("kind", "slide"), "start": round(t, 2), "duration": dur, "clicks": clicks, "audio": None})
         t += dur

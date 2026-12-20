@@ -285,7 +285,7 @@ s7(true); notes("7b", "Diapositive 7, après l'insert · 5:24 – 5:44 · clics 
 // =============== 8 · learning cost ===============
 slide(); head(`Critère 4 · ${CRIT[3]}`, "Le coût d'entrée pour un développeur JS", 4);
 const LIST = (items, sign, col) => items.map((t, i) => ({ text: `${sign}  `, options: { bold: true, color: col } })).flatMap((m, i) => [m, { text: items[i], options: { breakLine: i < items.length - 1 } }]);
-[["elm", ["Petit langage", "Messages d'erreur très clairs"], ["Tout est nouveau", "Décodeurs JSON, ports", "Aucune échappatoire"]],
+[["elm", ["Petit langage", "Messages d'erreur très clairs"], ["Tout est nouveau", "Décodeurs JSON, ports", "Pas de retour au JS"]],
  ["res", ["Syntaxe proche de JavaScript"], ["Concepts d'OCaml", "Bindings à écrire", "Moins de ressources"]],
  ["ts", ["Opérationnel le premier jour"], ["Génériques avancés", "Style fonctionnel non imposé"]]].forEach(([l, plus, minus], i) => {
   at(i + 1);

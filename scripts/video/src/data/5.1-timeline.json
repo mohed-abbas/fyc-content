@@ -1,0 +1,199 @@
+{
+ "fps": 30,
+ "source": "audio",
+ "slides": [
+  {
+   "id": 0,
+   "kind": "slide",
+   "start": 0.0,
+   "duration": 5.0,
+   "clicks": [],
+   "audio": null
+  },
+  {
+   "id": 1,
+   "kind": "slide",
+   "start": 5.0,
+   "duration": 43.17,
+   "clicks": [
+    18.37,
+    32.02
+   ],
+   "audio": "prep/5.1-01.wav"
+  },
+  {
+   "id": 2,
+   "kind": "slide",
+   "start": 48.17,
+   "duration": 43.0,
+   "clicks": [
+    6.3,
+    18.7,
+    34.24
+   ],
+   "audio": "prep/5.1-02.wav"
+  },
+  {
+   "id": 3,
+   "kind": "slide",
+   "start": 91.17,
+   "duration": 10.61,
+   "clicks": [],
+   "audio": "prep/5.1-03.wav"
+  },
+  {
+   "id": "A",
+   "kind": "ecran",
+   "start": 101.78,
+   "duration": 20.33,
+   "clicks": [
+    9.94
+   ],
+   "audio": "prep/5.1-A.wav"
+  },
+  {
+   "id": "3b",
+   "kind": "slide",
+   "start": 122.11,
+   "duration": 35.95,
+   "clicks": [
+    0.18,
+    13.93
+   ],
+   "audio": "prep/5.1-03bis.wav"
+  },
+  {
+   "id": 4,
+   "kind": "slide",
+   "start": 158.06,
+   "duration": 59.81,
+   "clicks": [
+    6.83,
+    19.47,
+    37.27
+   ],
+   "audio": "prep/5.1-04.wav"
+  },
+  {
+   "id": 5,
+   "kind": "slide",
+   "start": 217.87,
+   "duration": 19.74,
+   "clicks": [
+    15.17
+   ],
+   "audio": "prep/5.1-05.wav"
+  },
+  {
+   "id": 6,
+   "kind": "slide",
+   "start": 237.61,
+   "duration": 56.19,
+   "clicks": [
+    13.84,
+    26.0,
+    34.42
+   ],
+   "audio": "prep/5.1-06.wav"
+  },
+  {
+   "id": 7,
+   "kind": "slide",
+   "start": 293.8,
+   "duration": 13.77,
+   "clicks": [],
+   "audio": "prep/5.1-07.wav"
+  },
+  {
+   "id": "B",
+   "kind": "ecran",
+   "start": 307.57,
+   "duration": 54.01,
+   "clicks": [
+    7.37,
+    16.63,
+    19.03,
+    26.81,
+    31.39,
+    41.55,
+    46.17
+   ],
+   "audio": "prep/5.1-B.wav"
+  },
+  {
+   "id": "7b",
+   "kind": "slide",
+   "start": 361.58,
+   "duration": 24.04,
+   "clicks": [
+    0.18,
+    3.78,
+    5.46,
+    10.0
+   ],
+   "audio": "prep/5.1-07bis.wav"
+  },
+  {
+   "id": 8,
+   "kind": "slide",
+   "start": 385.62,
+   "duration": 87.39,
+   "clicks": [
+    7.46,
+    33.24,
+    60.09,
+    80.26
+   ],
+   "audio": "prep/5.1-08.wav"
+  },
+  {
+   "id": 9,
+   "kind": "slide",
+   "start": 473.01,
+   "duration": 94.18,
+   "clicks": [
+    12.42,
+    41.32,
+    55.31,
+    79.29
+   ],
+   "audio": "prep/5.1-09.wav"
+  },
+  {
+   "id": 10,
+   "kind": "slide",
+   "start": 567.19,
+   "duration": 74.83,
+   "clicks": [
+    8.26,
+    25.83,
+    47.54,
+    59.93
+   ],
+   "audio": "prep/5.1-10.wav"
+  },
+  {
+   "id": 11,
+   "kind": "slide",
+   "start": 642.02,
+   "duration": 28.79,
+   "clicks": [
+    2.19,
+    11.85,
+    18.35
+   ],
+   "audio": "prep/5.1-11.wav"
+  },
+  {
+   "id": 12,
+   "kind": "slide",
+   "start": 670.81,
+   "duration": 14.8,
+   "clicks": [
+    7.85
+   ],
+   "audio": "prep/5.1-12.wav"
+  }
+ ],
+ "total": 685.61
+}

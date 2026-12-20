@@ -1,0 +1,660 @@
+WEBVTT
+Language: fr
+
+00:00:05.000 --> 00:00:09.220
+Vous avez vu Elm, ReScript
+et TypeScript un par un,
+
+00:00:09.560 --> 00:00:12.900
+et vous avez codé la même
+Todo List dans les trois.
+
+00:00:13.580 --> 00:00:16.040
+Il est temps de les mettre côte à côte.
+
+00:00:16.820 --> 00:00:19.260
+L'objectif n'est
+pas de désigner un gagnant.
+
+00:00:19.820 --> 00:00:22.700
+C'est de savoir lequel
+choisir selon le projet.
+
+00:00:24.180 --> 00:00:28.460
+On les compare sur six critères :
+le typage, l'immuabilité,
+
+00:00:28.880 --> 00:00:31.440
+la gestion des erreurs, l'apprentissage,
+
+00:00:32.020 --> 00:00:36.160
+l'écosystème et l'interopérabilité
+avec JavaScript et React.
+
+00:00:36.860 --> 00:00:39.540
+Chaque critère reçoit une note sur cinq.
+
+00:00:39.960 --> 00:00:43.880
+Ces notes sont une appréciation
+de notre équipe, pas une mesure.
+
+00:00:44.620 --> 00:00:47.640
+Ce qui compte, ce sont
+les arguments derrière.
+
+00:00:48.170 --> 00:00:50.990
+Premier critère, le typage :
+
+00:00:51.490 --> 00:00:54.150
+ce que le compilateur
+attrape avant l'exécution.
+
+00:00:54.550 --> 00:00:56.390
+Elm est le plus strict.
+
+00:00:56.930 --> 00:00:59.130
+La valeur null n'existe
+pas dans le langage.
+
+00:00:59.430 --> 00:01:02.290
+Une valeur qui peut
+manquer a le type Maybe,
+
+00:01:02.690 --> 00:01:06.370
+et le compilateur vous oblige
+à traiter le cas où elle manque.
+
+00:01:07.450 --> 00:01:10.450
+ReScript hérite du système
+de types d'OCaml.
+
+00:01:11.090 --> 00:01:12.490
+Pas de null non plus :
+
+00:01:13.150 --> 00:01:14.710
+l'absence passe par le type option.
+
+00:01:14.790 --> 00:01:20.890
+Et l'inférence est si poussée que vous
+n'écrivez presque aucune annotation.
+
+00:01:22.370 --> 00:01:25.130
+TypeScript part d'un autre principe.
+
+00:01:25.430 --> 00:01:27.610
+Il ajoute des types par-dessus JavaScript,
+
+00:01:28.100 --> 00:01:30.750
+et ce typage est volontairement incomplet.
+
+00:01:31.170 --> 00:01:32.470
+Regardez ce code.
+
+00:01:32.550 --> 00:01:34.530
+Le tableau est vide.
+
+00:01:35.070 --> 00:01:36.770
+On lit sa première case,
+
+00:01:38.450 --> 00:01:41.390
+et TypeScript la considère
+comme une Tache.
+
+00:01:41.780 --> 00:01:43.060
+Vérifions.
+
+00:01:43.780 --> 00:01:48.860
+Voici le même code dans le Playground
+TypeScript, en mode strict :
+
+00:01:49.480 --> 00:01:51.240
+rien n'est souligné.
+
+00:01:51.920 --> 00:01:53.480
+Je l'exécute…
+
+00:01:55.900 --> 00:01:59.760
+TypeError : impossible
+de lire titre sur undefined.
+
+00:01:59.920 --> 00:02:01.700
+Ça compile, et ça plante.
+
+00:02:02.110 --> 00:02:06.110
+En Elm, la même opération
+renvoie un Maybe.
+
+00:02:06.550 --> 00:02:08.190
+En ReScript, une option.
+
+00:02:09.170 --> 00:02:13.910
+Le cas du tableau vide est traité,
+ou le code ne compile pas.
+
+00:02:16.430 --> 00:02:16.850
+D'où les notes.
+
+00:02:16.930 --> 00:02:22.450
+Cinq pour Elm et ReScript,
+où la sécurité est imposée
+
+00:02:22.530 --> 00:02:24.290
+par le compilateur.
+
+00:02:24.770 --> 00:02:25.990
+Quatre pour TypeScript.
+
+00:02:26.070 --> 00:02:30.930
+En mode strict, il attrape l'essentiel,
+mais sa sécurité dépend aussi
+
+00:02:31.010 --> 00:02:34.250
+de la configuration et de
+la discipline de l'équipe.
+
+00:02:34.950 --> 00:02:37.490
+Un seul any, et le contrôle disparaît.
+
+00:02:38.060 --> 00:02:39.540
+Deuxième critère,
+
+00:02:39.960 --> 00:02:40.960
+l'immuabilité :
+
+00:02:41.480 --> 00:02:44.260
+peut-on modifier une donnée
+après l'avoir créée ?
+
+00:02:45.140 --> 00:02:46.840
+En Elm, non.
+
+00:02:47.040 --> 00:02:49.580
+Il n'existe aucune syntaxe
+pour modifier une valeur.
+
+00:02:50.500 --> 00:02:54.800
+Pour marquer une tâche comme faite,
+on construit une nouvelle tâche,
+
+00:02:54.880 --> 00:02:56.740
+et l'ancienne reste intacte.
+
+00:02:57.780 --> 00:03:03.600
+En ReScript, les données sont immuables
+par défaut, et on écrit la même fonction.
+
+00:03:04.540 --> 00:03:07.300
+Mais le langage garde des portes ouvertes.
+
+00:03:07.980 --> 00:03:11.200
+Les tableaux sont ceux
+de JavaScript, donc modifiables,
+
+00:03:11.940 --> 00:03:14.860
+et un champ peut être déclaré mutable.
+
+00:03:15.580 --> 00:03:20.040
+En TypeScript, rien n'empêche
+un push, même sur une constante.
+
+00:03:20.880 --> 00:03:26.760
+Le mot-clé const interdit de réaffecter
+la variable, pas de modifier son contenu.
+
+00:03:27.220 --> 00:03:29.160
+Le mot-clé readonly aide,
+
+00:03:29.860 --> 00:03:30.960
+mais seulement à la compilation.
+
+00:03:31.040 --> 00:03:35.700
+Ici, l'immuabilité est une discipline,
+
+00:03:35.780 --> 00:03:37.520
+pas une règle.
+
+00:03:37.870 --> 00:03:41.690
+Une précision,
+car la confusion est fréquente.
+
+00:03:42.110 --> 00:03:44.730
+L'immuabilité ne rend pas Elm plus rapide.
+
+00:03:45.190 --> 00:03:50.750
+Elle le rend plus fiable : aucune
+fonction ne peut modifier vos données
+
+00:03:50.830 --> 00:03:52.210
+dans votre dos.
+
+00:03:53.290 --> 00:03:57.530
+Notes : cinq, quatre, deux.
+
+00:03:57.610 --> 00:04:00.710
+Troisième critère, la gestion des erreurs.
+
+00:04:00.790 --> 00:04:02.030
+Deux questions :
+
+00:04:03.530 --> 00:04:06.470
+comment le langage
+représente-t-il un échec,
+
+00:04:07.030 --> 00:04:08.070
+et que se passe-t-il
+
+00:04:08.570 --> 00:04:10.490
+quand on oublie un cas ?
+
+00:04:11.830 --> 00:04:13.890
+Prenons une saisie à convertir en nombre.
+
+00:04:13.970 --> 00:04:16.430
+En Elm, String.toInt
+
+00:04:16.890 --> 00:04:18.170
+renvoie un Maybe :
+
+00:04:18.930 --> 00:04:23.310
+réussite ou échec, et vous
+devez traiter les deux.
+
+00:04:23.950 --> 00:04:25.450
+En ReScript,
+
+00:04:26.490 --> 00:04:28.750
+Int.fromString renvoie une option.
+
+00:04:29.210 --> 00:04:30.610
+Même principe.
+
+00:04:32.470 --> 00:04:35.870
+En TypeScript, parseInt
+renvoie toujours un number.
+
+00:04:35.950 --> 00:04:38.990
+Si la saisie est invalide,
+
+00:04:39.610 --> 00:04:42.970
+vous obtenez NaN,
+sans aucun avertissement.
+
+00:04:43.530 --> 00:04:48.790
+Et pour les vraies erreurs, TypeScript
+s'appuie sur les exceptions de JavaScript,
+
+00:04:50.250 --> 00:04:53.250
+que le type d'une
+fonction n'annonce jamais.
+
+00:04:53.800 --> 00:04:55.160
+Deuxième question :
+
+00:04:56.860 --> 00:04:58.500
+le cas oublié.
+
+00:04:59.240 --> 00:05:04.920
+On ajoute un statut Archivée, mais
+on oublie de le traiter dans l'affichage.
+
+00:05:05.200 --> 00:05:07.140
+Que dit le compilateur ?
+
+00:05:07.570 --> 00:05:09.070
+Elm d'abord.
+
+00:05:10.470 --> 00:05:13.410
+J'ajoute Archivée au type, et je compile.
+
+00:05:15.190 --> 00:05:17.330
+Refusé.
+
+00:05:18.270 --> 00:05:22.030
+Elm nomme le cas manquant
+et explique comment corriger.
+
+00:05:24.450 --> 00:05:26.310
+Même ajout en ReScript.
+
+00:05:26.850 --> 00:05:32.550
+Ça compile, mais avec l'avertissement 8,
+et le même exemple : Archivée.
+
+00:05:34.630 --> 00:05:37.890
+En TypeScript, j'ajoute
+archivée à l'union.
+
+00:05:39.210 --> 00:05:41.690
+Aucun message.
+
+00:05:42.090 --> 00:05:46.790
+À l'exécution, l'écran
+afficherait undefined.
+
+00:05:49.370 --> 00:05:52.670
+J'active le mode strict et je relance.
+
+00:05:53.990 --> 00:05:55.230
+Cette fois,
+
+00:05:55.630 --> 00:06:01.130
+l'erreur TS2366 apparaît, parce
+que la fonction déclare son type de retour.
+
+00:06:01.580 --> 00:06:05.420
+En résumé : Elm bloque.
+
+00:06:05.500 --> 00:06:06.940
+ReScript prévient.
+
+00:06:07.880 --> 00:06:10.060
+TypeScript dépend de sa configuration.
+
+00:06:11.740 --> 00:06:13.700
+Cinq pour Elm.
+
+00:06:13.800 --> 00:06:18.500
+Quatre pour ReScript :
+il a option et result,
+
+00:06:18.580 --> 00:06:22.860
+mais garde les exceptions,
+et son avertissement ne bloque pas par défaut.
+
+00:06:23.620 --> 00:06:25.260
+Trois pour TypeScript.
+
+00:06:25.620 --> 00:06:27.200
+Quatrième critère,
+
+00:06:27.820 --> 00:06:28.840
+l'apprentissage :
+
+00:06:29.360 --> 00:06:31.980
+le coût d'entrée pour un
+développeur JavaScript.
+
+00:06:32.580 --> 00:06:38.220
+Elm est un petit langage, avec des messages
+d'erreur parmi les plus clairs
+
+00:06:38.300 --> 00:06:40.020
+qui existent.
+
+00:06:40.660 --> 00:06:41.820
+Mais tout est nouveau :
+
+00:06:42.280 --> 00:06:46.060
+la syntaxe, l'architecture
+Model, Update, View,
+
+00:06:46.640 --> 00:06:48.080
+les décodeurs JSON,
+
+00:06:48.520 --> 00:06:49.520
+les ports.
+
+00:06:50.600 --> 00:06:52.300
+Et si on bloque,
+
+00:06:52.860 --> 00:06:55.480
+on ne peut pas revenir
+au JavaScript habituel.
+
+00:06:56.380 --> 00:06:58.120
+Les premières semaines sont lentes.
+
+00:06:59.400 --> 00:07:02.540
+ReScript a une syntaxe
+proche de JavaScript,
+
+00:07:03.040 --> 00:07:04.060
+ce qui rassure.
+
+00:07:04.140 --> 00:07:06.720
+La difficulté est ailleurs.
+
+00:07:07.440 --> 00:07:08.640
+Les variants,
+
+00:07:09.500 --> 00:07:12.280
+l'inférence et le pattern
+matching viennent d'OCaml,
+
+00:07:12.360 --> 00:07:17.940
+et il faut écrire des bindings
+pour chaque bibliothèque JavaScript.
+
+00:07:19.500 --> 00:07:22.880
+Les ressources pour apprendre
+sont aussi moins nombreuses.
+
+00:07:25.960 --> 00:07:28.360
+TypeScript se prend
+en main le premier jour :
+
+00:07:28.700 --> 00:07:31.520
+un fichier JavaScript est déjà
+presque du TypeScript.
+
+00:07:31.680 --> 00:07:34.240
+La profondeur vient plus tard,
+
+00:07:35.380 --> 00:07:38.060
+avec les génériques
+et les unions discriminées.
+
+00:07:38.660 --> 00:07:44.440
+Et le style fonctionnel s'apprend à part,
+car le compilateur ne vous y pousse pas.
+
+00:07:45.740 --> 00:07:49.780
+Notes : deux, trois, quatre.
+
+00:07:49.860 --> 00:07:52.780
+C'est le premier critère
+où l'ordre s'inverse.
+
+00:07:55.490 --> 00:08:01.670
+Cinquième critère, l'écosystème :
+bibliothèques, outils, communauté, recrutement.
+
+00:08:02.210 --> 00:08:04.810
+En entreprise, c'est
+souvent lui qui décide.
+
+00:08:05.730 --> 00:08:09.450
+Elm a un catalogue de paquets
+réduit, mais cohérent,
+
+00:08:09.830 --> 00:08:12.390
+et une documentation excellente.
+
+00:08:12.910 --> 00:08:14.390
+Ses outils sont solides :
+
+00:08:15.190 --> 00:08:16.930
+elm-format pour la mise en forme,
+
+00:08:17.550 --> 00:08:18.910
+elm-test pour les tests,
+
+00:08:19.670 --> 00:08:21.170
+elm-review pour l'analyse du code.
+
+00:08:21.250 --> 00:08:24.970
+Le problème apparaît quand
+une bibliothèque manque :
+
+00:08:25.050 --> 00:08:27.330
+il faut alors passer par JavaScript.
+
+00:08:28.270 --> 00:08:32.350
+Nous reviendrons sur la gouvernance
+du langage dans la vidéo suivante.
+
+00:08:34.250 --> 00:08:39.090
+ReScript peut utiliser tout npm,
+à condition d'écrire les bindings.
+
+00:08:39.590 --> 00:08:42.390
+Ceux de React sont
+officiels et bien maintenus.
+
+00:08:42.930 --> 00:08:46.090
+Sa communauté est plus petite,
+mais active.
+
+00:08:48.310 --> 00:08:51.150
+TypeScript n'a pas de
+concurrent sur ce terrain.
+
+00:08:51.590 --> 00:08:54.390
+Presque tous les paquets
+npm ont des types,
+
+00:08:54.470 --> 00:08:57.030
+fournis par leurs auteurs
+ou par la communauté.
+
+00:08:57.810 --> 00:08:58.810
+Angular,
+
+00:08:58.970 --> 00:09:01.890
+React, Vue et Node le prennent en charge.
+
+00:09:03.150 --> 00:09:05.850
+Les éditeurs le comprennent nativement.
+
+00:09:06.830 --> 00:09:09.470
+Et c'est le profil
+le plus simple à recruter.
+
+00:09:13.010 --> 00:09:14.670
+Notes : deux, quatre, cinq.
+
+00:09:14.750 --> 00:09:20.170
+Retenez une chose :
+un écosystème ne se rattrape
+
+00:09:20.250 --> 00:09:22.190
+pas par la qualité du langage.
+
+00:09:22.270 --> 00:09:26.750
+Il se construit avec le temps
+et le nombre d'utilisateurs.
+
+00:09:27.190 --> 00:09:30.010
+Sixième critère, l'interopérabilité :
+
+00:09:30.510 --> 00:09:34.230
+intégrer le langage dans un projet
+JavaScript ou React existant.
+
+00:09:35.410 --> 00:09:37.550
+Elm vit dans son propre monde.
+
+00:09:37.910 --> 00:09:41.350
+Pour parler à JavaScript,
+il passe par des ports :
+
+00:09:41.750 --> 00:09:44.990
+des messages envoyés et reçus,
+jamais un appel direct.
+
+00:09:45.950 --> 00:09:49.390
+On peut monter une application
+Elm dans une page React,
+
+00:09:49.750 --> 00:09:52.030
+mais on maintient alors
+deux mondes séparés.
+
+00:09:52.870 --> 00:09:54.770
+ReScript est conçu pour ça.
+
+00:09:55.310 --> 00:09:58.950
+Une déclaration suffit pour appeler
+une fonction JavaScript existante.
+
+00:09:59.510 --> 00:10:03.130
+Le code compilé est un module
+JavaScript lisible,
+
+00:10:03.450 --> 00:10:06.410
+qu'on importe depuis
+n'importe quel fichier.
+
+00:10:07.390 --> 00:10:12.550
+Un composant React écrit en ReScript
+s'utilise comme les autres.
+
+00:10:14.650 --> 00:10:18.370
+TypeScript, lui, reste
+du JavaScript avec des types.
+
+00:10:18.950 --> 00:10:24.750
+On migre un projet fichier par fichier,
+et les deux langages cohabitent dans le même
+
+00:10:24.830 --> 00:10:25.830
+dossier.
+
+00:10:27.550 --> 00:10:30.590
+Notes : deux, cinq, cinq.
+
+00:10:30.670 --> 00:10:33.330
+Pour une équipe déjà sur React,
+
+00:10:33.990 --> 00:10:36.450
+c'est le critère qui rend
+ReScript intéressant :
+
+00:10:37.130 --> 00:10:41.610
+plus de garanties, sans tout réécrire.
+
+00:10:42.020 --> 00:10:44.080
+Voici les six notes réunies.
+
+00:10:44.620 --> 00:10:47.900
+Lisez ce tableau par tendance
+plutôt que ligne par ligne.
+
+00:10:48.560 --> 00:10:50.180
+Sur les trois premiers critères,
+
+00:10:50.740 --> 00:10:53.400
+ceux des garanties, Elm est en tête.
+
+00:10:54.220 --> 00:10:56.060
+Sur les trois derniers,
+
+00:10:56.700 --> 00:10:58.140
+ceux de l'adoption,
+
+00:10:58.640 --> 00:10:59.760
+TypeScript passe devant.
+
+00:11:00.940 --> 00:11:02.980
+ReScript n'est jamais dernier.
+
+00:11:03.880 --> 00:11:08.300
+C'est le compromis :
+presque les garanties d'Elm,
+
+00:11:08.500 --> 00:11:10.440
+presque l'intégration de TypeScript.
+
+00:11:10.810 --> 00:11:13.250
+Aucun langage ne gagne partout.
+
+00:11:13.850 --> 00:11:17.950
+Le bon choix dépend donc
+de ce que le projet valorise.
+
+00:11:18.990 --> 00:11:20.770
+C'est le sujet de la prochaine vidéo :
+
+00:11:21.430 --> 00:11:25.170
+trois profils de projet,
+et le langage qui convient à chacun.

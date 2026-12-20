@@ -1,0 +1,362 @@
+{
+ "video": "5.1",
+ "title": "Comparaison sur six critères",
+ "meta": {
+  "Chapitre": "5 · Comparaison",
+  "Intervenant": "Mohed Abbas",
+  "Durée visée": "10 minutes environ (environ 1 240 mots de voix, plus les pauses sur le code et les deux inserts)",
+  "Type": "Diapositives animées + deux inserts en direct (écran réel, ~1 min au total)",
+  "Vient après": "4.2 La Todo List en TypeScript",
+  "Annonce": "5.2 Quel langage pour quel projet ?",
+  "Objectif pour l'apprenant": "Comparer Elm, ReScript et TypeScript sur six critères et justifier chaque note par un exemple concret."
+ },
+ "seqs": [
+  {
+   "n": 1,
+   "title": "Introduction"
+  },
+  {
+   "n": 2,
+   "title": "Typage"
+  },
+  {
+   "n": 3,
+   "title": "Immuabilité"
+  },
+  {
+   "n": 4,
+   "title": "Gestion des erreurs"
+  },
+  {
+   "n": 5,
+   "title": "Apprentissage"
+  },
+  {
+   "n": 6,
+   "title": "Écosystème"
+  },
+  {
+   "n": 7,
+   "title": "Interopérabilité JS / React"
+  },
+  {
+   "n": 8,
+   "title": "Synthèse"
+  }
+ ],
+ "slides": [
+  {
+   "id": 0,
+   "seq": 0,
+   "kind": "slide",
+   "title": "Carton de titre",
+   "screen": "",
+   "voice": [],
+   "words": 0,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 5,
+   "start": 0
+  },
+  {
+   "id": 1,
+   "seq": 1,
+   "kind": "slide",
+   "title": "Six critères",
+   "screen": "- Titre : « Six critères, une note sur 5 ».\n- Grille de six cartes numérotées, qui apparaissent une par une pendant l'énumération : Typage · Immuabilité · Gestion des erreurs · Apprentissage · Écosystème · Interopérabilité JS / React.\n- En bas, en petit : « Notes d'équipe, pas une mesure ».",
+   "voice": [
+    "Vous avez vu Elm, ReScript et TypeScript un par un, et vous avez codé la même Todo List dans les trois. Il est temps de les mettre côte à côte.",
+    "L'objectif n'est pas de désigner un gagnant. C'est de savoir lequel choisir selon le projet.",
+    "[clic] On les compare sur six critères : le typage, l'immuabilité, la gestion des erreurs, l'apprentissage, l'écosystème et l'interopérabilité avec JavaScript et React.",
+    "[clic] Chaque critère reçoit une note sur cinq. Ces notes sont une appréciation de notre équipe, pas une mesure. Ce qui compte, ce sont les arguments derrière."
+   ],
+   "words": 93,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 0,
+   "d": 45,
+   "start": 5
+  },
+  {
+   "id": 2,
+   "seq": 2,
+   "kind": "slide",
+   "title": "Trois approches du typage",
+   "screen": "- Trois cartes côte à côte, une par langage, avec sa chip.\n- Elm : « Pas de null. L'absence s'écrit `Maybe`. »\n- ReScript : « Pas de null. L'absence s'écrit `option`. Inférence presque totale. »\n- TypeScript : « Typage graduel par-dessus JavaScript. Volontairement incomplet. »",
+   "voice": [
+    "Premier critère, le typage : ce que le compilateur attrape avant l'exécution.",
+    "[clic] Elm est le plus strict. La valeur null n'existe pas dans le langage. Une valeur qui peut manquer a le type Maybe, et le compilateur vous oblige à traiter le cas où elle manque.",
+    "[clic] ReScript hérite du système de types d'OCaml. Pas de null non plus : l'absence passe par le type option. Et l'inférence est si poussée que vous n'écrivez presque aucune annotation.",
+    "[clic] TypeScript part d'un autre principe. Il ajoute des types par-dessus JavaScript, et ce typage est volontairement incomplet."
+   ],
+   "words": 93,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 0,
+   "d": 50,
+   "start": 50
+  },
+  {
+   "id": 3,
+   "seq": 2,
+   "kind": "slide",
+   "title": "Ça compile, et ça plante",
+   "screen": "Panneau de code charbon, seul à l'écran avant l'insert :\n\n```ts\nconst taches: Tache[] = [];\nconst premiere = taches[0];       // type : Tache\npremiere.titre.toUpperCase();     // compile… puis plante\n```\n\nAu retour de l'insert, deux lignes plus petites apparaissent en dessous :\n\n```elm\nList.head taches   -- Maybe Tache : le cas vide est obligatoire\n```\n```rescript\ntaches->Array.get(0)   // option<tache> : même chose\n```\n\nNote : **Elm 5 · ReScript 5 · TypeScript 4**",
+   "voice": [
+    "[diapositive 3] Regardez ce code. Le tableau est vide. On lit sa première case, et TypeScript la considère comme une Tache."
+   ],
+   "words": 19,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 3,
+   "d": 20,
+   "start": 100
+  },
+  {
+   "id": "A",
+   "seq": 2,
+   "kind": "ecran",
+   "title": "Playground TypeScript",
+   "screen": "1. Le même code dans le Playground, mode strict : aucun soulignement. Survol de `premiere` → `const premiere: Tache`.\n2. Clic sur **Run** : l'onglet Logs affiche `Cannot read properties of undefined (reading 'titre')`.",
+   "voice": [
+    "[écran A] Vérifions. Voici le même code dans le Playground TypeScript, en mode strict : rien n'est souligné. [geste : Run] Je l'exécute… TypeError : impossible de lire titre sur undefined. Ça compile, et ça plante."
+   ],
+   "words": 31,
+   "clicks": 0,
+   "gestes": [
+    "Run"
+   ],
+   "codes": 0,
+   "d": 25,
+   "start": 120
+  },
+  {
+   "id": "3b",
+   "seq": 2,
+   "kind": "slide",
+   "title": "Ça compile, et ça plante (suite)",
+   "screen": "Panneau de code charbon, seul à l'écran avant l'insert :\n\n```ts\nconst taches: Tache[] = [];\nconst premiere = taches[0];       // type : Tache\npremiere.titre.toUpperCase();     // compile… puis plante\n```\n\nAu retour de l'insert, deux lignes plus petites apparaissent en dessous :\n\n```elm\nList.head taches   -- Maybe Tache : le cas vide est obligatoire\n```\n```rescript\ntaches->Array.get(0)   // option<tache> : même chose\n```\n\nNote : **Elm 5 · ReScript 5 · TypeScript 4**",
+   "voice": [
+    "[retour diapositive 3] [clic] En Elm, la même opération renvoie un Maybe. En ReScript, une option. Le cas du tableau vide est traité, ou le code ne compile pas.",
+    "[clic] D'où les notes. Cinq pour Elm et ReScript, où la sécurité est imposée par le compilateur. Quatre pour TypeScript. En mode strict, il attrape l'essentiel, mais sa sécurité dépend aussi de la configuration et de la discipline de l'équipe. Un seul any, et le contrôle disparaît."
+   ],
+   "words": 71,
+   "clicks": 2,
+   "gestes": [],
+   "codes": 0,
+   "d": 35,
+   "start": 145
+  },
+  {
+   "id": 4,
+   "seq": 3,
+   "kind": "slide",
+   "title": "Marquer une tâche comme faite",
+   "screen": "Trois panneaux de code, un par langage :\n\n```elm\nbasculer : Tache -> Tache\nbasculer t =\n    { t | statut = Faite }\n```\n```rescript\nlet basculer = t => {...t, statut: Faite}\n\ntaches->Array.push(t)   // compile : tableau JS\n```\n```ts\nconst basculer = (t: Tache): Tache =>\n  ({ ...t, statut: \"faite\" });\n\ntaches.push(t);   // compile, même avec const\n```",
+   "voice": [
+    "Deuxième critère, l'immuabilité : peut-on modifier une donnée après l'avoir créée ?",
+    "[clic] En Elm, non. Il n'existe aucune syntaxe pour modifier une valeur. Pour marquer une tâche comme faite, on construit une nouvelle tâche, et l'ancienne reste intacte.",
+    "[clic] En ReScript, les données sont immuables par défaut, et on écrit la même fonction. Mais le langage garde des portes ouvertes. Les tableaux sont ceux de JavaScript, donc modifiables, et un champ peut être déclaré mutable.",
+    "[clic] En TypeScript, rien n'empêche un push, même sur une constante. Le mot-clé const interdit de réaffecter la variable, pas de modifier son contenu. Le mot-clé readonly aide, mais seulement à la compilation. Ici, l'immuabilité est une discipline, pas une règle."
+   ],
+   "words": 114,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 3,
+   "d": 65,
+   "start": 180
+  },
+  {
+   "id": 5,
+   "seq": 3,
+   "kind": "slide",
+   "title": "Encadré",
+   "screen": "Encadré pervenche clair : « L'immuabilité apporte la fiabilité, pas la vitesse. »\n\nNote : **Elm 5 · ReScript 4 · TypeScript 2**",
+   "voice": [
+    "[diapositive 5] Une précision, car la confusion est fréquente. L'immuabilité ne rend pas Elm plus rapide. Elle le rend plus fiable : aucune fonction ne peut modifier vos données dans votre dos.",
+    "[clic] Notes : cinq, quatre, deux."
+   ],
+   "words": 35,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 20,
+   "start": 245
+  },
+  {
+   "id": 6,
+   "seq": 4,
+   "kind": "slide",
+   "title": "Convertir une saisie",
+   "screen": "Trois lignes de code alignées :\n\n```elm\nString.toInt saisie      -- Maybe Int\n```\n```rescript\nInt.fromString(saisie)   // option<int>\n```\n```ts\nparseInt(saisie)         // number… ou NaN\n```",
+   "voice": [
+    "Troisième critère, la gestion des erreurs. Deux questions : comment le langage représente-t-il un échec, et que se passe-t-il quand on oublie un cas ?",
+    "[clic] Prenons une saisie à convertir en nombre. En Elm, String.toInt renvoie un Maybe : réussite ou échec, et vous devez traiter les deux.",
+    "[clic] En ReScript, Int.fromString renvoie une option. Même principe.",
+    "[clic] En TypeScript, parseInt renvoie toujours un number. Si la saisie est invalide, vous obtenez NaN, sans aucun avertissement. Et pour les vraies erreurs, TypeScript s'appuie sur les exceptions de JavaScript, que le type d'une fonction n'annonce jamais."
+   ],
+   "words": 93,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 3,
+   "d": 55,
+   "start": 265
+  },
+  {
+   "id": 7,
+   "seq": 4,
+   "kind": "slide",
+   "title": "Le statut « Archivée » oublié",
+   "screen": "Avant l'insert : la situation en deux lignes (« 1. On ajoute `Archivee` au type `Statut` » · « 2. On oublie de le traiter dans `libelle` ») et la question « Que dit le compilateur ? ».\n\nAu retour de l'insert, la question laisse place à trois lignes, une par clic, chacune avec sa chip, l'extrait du message vu à l'écran et un verdict :\n- Elm : `Missing possibilities include: Archivee` · « Bloque ».\n- ReScript : `Warning number 8` · « Prévient ».\n- TypeScript : `TS2366`, en mode strict seulement · « Dépend de la configuration ».\n\nNote : **Elm 5 · ReScript 4 · TypeScript 3**",
+   "voice": [
+    "[diapositive 7] Deuxième question : le cas oublié. On ajoute un statut Archivée, mais on oublie de le traiter dans l'affichage. Que dit le compilateur ?"
+   ],
+   "words": 24,
+   "clicks": 0,
+   "gestes": [],
+   "codes": 0,
+   "d": 10,
+   "start": 320
+  },
+  {
+   "id": "B",
+   "seq": 4,
+   "kind": "ecran",
+   "title": "Les trois compilateurs",
+   "screen": "1. Elm : décommenter `| Archivee` dans `Statut.elm`, lancer `npx elm make src/Statut.elm --output=/dev/null` → `MISSING PATTERNS`.\n2. ReScript : décommenter `| Archivee` dans `Statut.res`, lancer `npx rescript` → compile, `Warning number 8`.\n3. TypeScript : ajouter `| \"archivee\"` à l'union, lancer `npx tsc` → rien. Passer `\"strict\"` à `true` dans `tsconfig.json`, relancer → `TS2366`.",
+   "voice": [
+    "[écran B] Elm d'abord. J'ajoute Archivée au type, et je compile. [geste : elm make] Refusé. Elm nomme le cas manquant et explique comment corriger.",
+    "[geste : ReScript] Même ajout en ReScript. [geste : npx rescript] Ça compile, mais avec l'avertissement 8, et le même exemple : Archivée.",
+    "[geste : TypeScript] En TypeScript, j'ajoute archivée à l'union. [geste : npx tsc] Aucun message. À l'exécution, l'écran afficherait undefined. [geste : strict: true] J'active le mode strict et je relance. [geste : npx tsc] Cette fois, l'erreur TS2366 apparaît, parce que la fonction déclare son type de retour."
+   ],
+   "words": 69,
+   "clicks": 0,
+   "gestes": [
+    "elm make",
+    "ReScript",
+    "npx rescript",
+    "TypeScript",
+    "npx tsc",
+    "strict: true",
+    "npx tsc"
+   ],
+   "codes": 0,
+   "d": 95,
+   "start": 330
+  },
+  {
+   "id": "7b",
+   "seq": 4,
+   "kind": "slide",
+   "title": "Le statut « Archivée » oublié (suite)",
+   "screen": "Avant l'insert : la situation en deux lignes (« 1. On ajoute `Archivee` au type `Statut` » · « 2. On oublie de le traiter dans `libelle` ») et la question « Que dit le compilateur ? ».\n\nAu retour de l'insert, la question laisse place à trois lignes, une par clic, chacune avec sa chip, l'extrait du message vu à l'écran et un verdict :\n- Elm : `Missing possibilities include: Archivee` · « Bloque ».\n- ReScript : `Warning number 8` · « Prévient ».\n- TypeScript : `TS2366`, en mode strict seulement · « Dépend de la configuration ».\n\nNote : **Elm 5 · ReScript 4 · TypeScript 3**",
+   "voice": [
+    "[retour diapositive 7] [clic] En résumé : Elm bloque. [clic] ReScript prévient. [clic] TypeScript dépend de sa configuration.",
+    "[clic] Cinq pour Elm. Quatre pour ReScript : il a option et result, mais garde les exceptions, et son avertissement ne bloque pas par défaut. Trois pour TypeScript."
+   ],
+   "words": 39,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 25,
+   "start": 425
+  },
+  {
+   "id": 8,
+   "seq": 5,
+   "kind": "slide",
+   "title": "Le coût d'entrée",
+   "screen": "Trois colonnes, chacune avec deux listes courtes « Facile » / « Difficile » :\n- Elm. Facile : petit langage, messages d'erreur très clairs. Difficile : tout est nouveau, décodeurs JSON, ports, pas de retour au JS.\n- ReScript. Facile : syntaxe proche de JavaScript. Difficile : concepts d'OCaml, bindings à écrire, moins de ressources.\n- TypeScript. Facile : opérationnel le premier jour. Difficile : génériques avancés, style fonctionnel non imposé.\n\nNote : **Elm 2 · ReScript 3 · TypeScript 4**",
+   "voice": [
+    "Quatrième critère, l'apprentissage : le coût d'entrée pour un développeur JavaScript.",
+    "[clic] Elm est un petit langage, avec des messages d'erreur parmi les plus clairs qui existent. Mais tout est nouveau : la syntaxe, l'architecture Model, Update, View, les décodeurs JSON, les ports. Et si on bloque, on ne peut pas revenir au JavaScript habituel. Les premières semaines sont lentes.",
+    "[clic] ReScript a une syntaxe proche de JavaScript, ce qui rassure. La difficulté est ailleurs. Les variants, l'inférence et le pattern matching viennent d'OCaml, et il faut écrire des bindings pour chaque bibliothèque JavaScript. Les ressources pour apprendre sont aussi moins nombreuses.",
+    "[clic] TypeScript se prend en main le premier jour : un fichier JavaScript est déjà presque du TypeScript. La profondeur vient plus tard, avec les génériques et les unions discriminées. Et le style fonctionnel s'apprend à part, car le compilateur ne vous y pousse pas.",
+    "[clic] Notes : deux, trois, quatre. C'est le premier critère où l'ordre s'inverse."
+   ],
+   "words": 156,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 80,
+   "start": 450
+  },
+  {
+   "id": 9,
+   "seq": 6,
+   "kind": "slide",
+   "title": "Trois situations très différentes",
+   "screen": "Trois cartes, quatre points chacune :\n- Elm : catalogue réduit · cohérent · documentation excellente · elm-format, elm-test, elm-review.\n- ReScript : tout npm via des bindings · bindings React officiels · communauté plus petite · active.\n- TypeScript : types pour presque tout npm · Angular, React, Vue, Node · support natif des éditeurs · le plus simple à recruter.\n\nPhrase en bas : « Un écosystème ne se rattrape pas par la qualité du langage. »\n\nNote : **Elm 2 · ReScript 4 · TypeScript 5**",
+   "voice": [
+    "Cinquième critère, l'écosystème : bibliothèques, outils, communauté, recrutement. En entreprise, c'est souvent lui qui décide.",
+    "[clic] Elm a un catalogue de paquets réduit, mais cohérent, et une documentation excellente. Ses outils sont solides : elm-format pour la mise en forme, elm-test pour les tests, elm-review pour l'analyse du code. Le problème apparaît quand une bibliothèque manque : il faut alors passer par JavaScript. Nous reviendrons sur la gouvernance du langage dans la vidéo suivante.",
+    "[clic] ReScript peut utiliser tout npm, à condition d'écrire les bindings. Ceux de React sont officiels et bien maintenus. Sa communauté est plus petite, mais active.",
+    "[clic] TypeScript n'a pas de concurrent sur ce terrain. Presque tous les paquets npm ont des types, fournis par leurs auteurs ou par la communauté. Angular, React, Vue et Node le prennent en charge. Les éditeurs le comprennent nativement. Et c'est le profil le plus simple à recruter.",
+    "[clic] Notes : deux, quatre, cinq. Retenez une chose : un écosystème ne se rattrape pas par la qualité du langage. Il se construit avec le temps et le nombre d'utilisateurs."
+   ],
+   "words": 175,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 0,
+   "d": 85,
+   "start": 530
+  },
+  {
+   "id": 10,
+   "seq": 7,
+   "kind": "slide",
+   "title": "Parler à JavaScript",
+   "screen": "Trois panneaux de code :\n\n```elm\nport sauvegarder : String -> Cmd msg\n-- un message envoyé, jamais un appel direct\n```\n```rescript\n@module(\"date-fns\")\nexternal format: (Date.t, string) => string = \"format\"\n```\n```ts\n// tsconfig.json : \"allowJs\": true\n// .js et .ts cohabitent, migration fichier par fichier\n```\n\nNote : **Elm 2 · ReScript 5 · TypeScript 5**",
+   "voice": [
+    "Sixième critère, l'interopérabilité : intégrer le langage dans un projet JavaScript ou React existant.",
+    "[clic] Elm vit dans son propre monde. Pour parler à JavaScript, il passe par des ports : des messages envoyés et reçus, jamais un appel direct. On peut monter une application Elm dans une page React, mais on maintient alors deux mondes séparés.",
+    "[clic] ReScript est conçu pour ça. Une déclaration suffit pour appeler une fonction JavaScript existante. Le code compilé est un module JavaScript lisible, qu'on importe depuis n'importe quel fichier. Un composant React écrit en ReScript s'utilise comme les autres.",
+    "[clic] TypeScript, lui, reste du JavaScript avec des types. On migre un projet fichier par fichier, et les deux langages cohabitent dans le même dossier.",
+    "[clic] Notes : deux, cinq, cinq. Pour une équipe déjà sur React, c'est le critère qui rend ReScript intéressant : plus de garanties, sans tout réécrire."
+   ],
+   "words": 143,
+   "clicks": 4,
+   "gestes": [],
+   "codes": 3,
+   "d": 80,
+   "start": 615
+  },
+  {
+   "id": 11,
+   "seq": 8,
+   "kind": "slide",
+   "title": "Tableau final",
+   "screen": "Le tableau du poster, à l'identique : six lignes, trois colonnes, cases colorées selon la note.\n\n| Critère | Elm | ReScript | TypeScript |\n|---|---|---|---|\n| Typage | 5 | 5 | 4 |\n| Immuabilité | 5 | 4 | 2 |\n| Gestion des erreurs | 5 | 4 | 3 |\n| Apprentissage | 2 | 3 | 4 |\n| Écosystème | 2 | 4 | 5 |\n| Interopérabilité JS / React | 2 | 5 | 5 |\n\nAnimations :\n1. Le tableau apparaît.\n2. Les trois premières lignes s'encadrent, avec l'étiquette « Garanties ».\n3. Les trois dernières s'encadrent, avec l'étiquette « Adoption ».\n4. La colonne ReScript s'encadre.",
+   "voice": [
+    "Voici les six notes réunies.",
+    "[clic] Lisez ce tableau par tendance plutôt que ligne par ligne. Sur les trois premiers critères, ceux des garanties, Elm est en tête.",
+    "[clic] Sur les trois derniers, ceux de l'adoption, TypeScript passe devant.",
+    "[clic] ReScript n'est jamais dernier. C'est le compromis : presque les garanties d'Elm, presque l'intégration de TypeScript."
+   ],
+   "words": 53,
+   "clicks": 3,
+   "gestes": [],
+   "codes": 0,
+   "d": 30,
+   "start": 695
+  },
+  {
+   "id": 12,
+   "seq": 8,
+   "kind": "slide",
+   "title": "À retenir",
+   "screen": "- Elm mène sur les garanties.\n- TypeScript mène sur l'adoption.\n- ReScript n'est jamais dernier : c'est le compromis.\n\nPuis « Vidéo suivante : 5.2 Quel langage pour quel projet ? ».",
+   "voice": [
+    "[diapositive 12] Aucun langage ne gagne partout. Le bon choix dépend donc de ce que le projet valorise. [clic] C'est le sujet de la prochaine vidéo : trois profils de projet, et le langage qui convient à chacun."
+   ],
+   "words": 35,
+   "clicks": 1,
+   "gestes": [],
+   "codes": 0,
+   "d": 20,
+   "start": 725
+  }
+ ],
+ "total": 745
+}

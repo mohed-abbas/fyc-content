@@ -31,6 +31,21 @@ npx remotion render FYC-3-1-rescript ../../membres/C-mohed/videos/3.1.mp4 --brow
 
 `remotion studio` ouvre un aperçu interactif dans le navigateur (lecture, image par image). Le Chrome du Mac sert au rendu : rien d'autre à télécharger.
 
+### Vidéo 5.1
+
+Ses diapositives viennent de `../deck/build-deck.js`, qui lit le storyboard : ses deux arguments passent après `--`, et sa sortie est le JSON des scènes.
+
+```bash
+python3 ../deck/parse_script.py ../5.1-comparaison-six-criteres.md > ../../membres/C-mohed/build/5.1.json
+node export-scenes.js ../deck/build-deck.js 5.1 ../../membres/C-mohed/build/5.1.json src/data/5.1.json -- ../5.1-storyboard.html src/data/5.1.json
+python3 timeline.py estimate ../../membres/C-mohed/build/5.1.json src/data/5.1-timeline.json
+npx remotion render FYC-5-1-comparaison ../../membres/C-mohed/videos/5.1-apercu-sans-voix.mp4 --browser-executable="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+Les deux écrans réels du script (`[écran A]`, le Playground TypeScript ; `[écran B]`, les trois compilateurs) sont dessinés par `src/Insert.jsx` à partir de `src/ecrans/5.1.mjs`, comme les écrans de la 3.2 : rien à filmer. Les fichiers sont ceux de `../5.1-demos`, et les messages des compilateurs ont été relevés tels quels (Elm 0.19.3, ReScript 12.3.1, TypeScript 7.1.2). Chaque action entre crochets de la voix (`[Run]`, `[elm make]`, `[npx tsc]`…) déclenche l'étape suivante de l'écran.
+
+Une voix par passage, dans `public/audio/5.1/` : `5.1-01` … `5.1-12` pour les diapositives, `5.1-A` et `5.1-B` pour les deux écrans, `5.1-03bis` et `5.1-07bis` pour la fin des diapositives 3 et 7, après l'écran (à partir de `[retour diapositive N]`). Soit 16 fichiers.
+
 ## Les voix
 
 Un fichier par diapositive dans `public/audio/3.1/` : `3.1-01.m4a` … `3.1-08.m4a` (le carton de titre n'a pas de voix). Enregistrement avec Dictaphone (Mémos vocaux), qualité « Sans perte ». Lire le texte du script tel quel, sans pause particulière aux `[clic]`.

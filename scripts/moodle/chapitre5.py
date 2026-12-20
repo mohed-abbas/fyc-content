@@ -58,7 +58,7 @@ PAGE = f"""
 <b>Durée :</b> environ 45 min, dont 16 minutes de vidéo. <b>Prérequis :</b> les chapitres 2, 3 et 4 (la Todo List dans les trois langages).''')}
 
 {h(1, "Six critères, une note sur 5")}
-{vlink("49659", "Vidéo 5.1 · Comparaison sur six critères", "vidéo à venir · environ 10 min", "Les parties 1 à 8 de cette fiche couvrent le même contenu.")}
+{vlink("49659", "Vidéo 5.1 · Comparaison sur six critères", "11 min 25 · sous-titres en français", "Les parties 1 à 8 de cette fiche reprennent la vidéo à votre rythme.")}
 <p>L'objectif n'est pas de désigner un gagnant, mais de savoir lequel choisir selon le projet. Les trois premiers critères mesurent les <b>garanties</b> : ce que le compilateur empêche. Les trois derniers mesurent l'<b>adoption</b> : ce que coûte le langage à une équipe et à un projet existant.</p>
 {note("Les notes sont une <b>appréciation de notre équipe</b>, pas une mesure. Ce qui compte, ce sont les arguments donnés pour chacune, et vous pouvez ne pas être d'accord.", "#FBEFCB")}
 
@@ -97,7 +97,7 @@ premiere.titre.toUpperCase();     // compile… puis plante
 
 {h(5, "Apprentissage : le coût d'entrée")}
 {table(["", "Facile", "Difficile"], [
- [chip("elm"), "un petit langage ; des messages d'erreur parmi les plus clairs", "tout est nouveau : syntaxe, architecture, décodeurs JSON, ports ; aucune échappatoire vers JavaScript"],
+ [chip("elm"), "un petit langage ; des messages d'erreur parmi les plus clairs", "tout est nouveau : syntaxe, architecture, décodeurs JSON, ports ; pas de retour au JavaScript habituel"],
  [chip("res"), "une syntaxe proche de JavaScript", "les concepts d'OCaml, les bindings à écrire, moins de ressources pour apprendre"],
  [chip("ts"), "opérationnel le premier jour : du JavaScript est déjà presque du TypeScript", "les génériques avancés ; le style fonctionnel, que rien n'impose"]])}
 <p>C'est le premier critère où l'ordre s'inverse : ce qui protège le plus coûte le plus à apprendre.</p>
@@ -191,7 +191,7 @@ Q = [
    ("TypeScript", False, "TypeScript ne signale l'oubli (TS2366) qu'en mode strict : il dépend de la configuration."),
    ("Aucun des trois", False, "Elm refuse toujours un " + c("case") + " non exhaustif.")]),
  ("5.07 Le coût d'entrée", "Sur le critère « Apprentissage », pourquoi Elm reçoit-il la note la plus basse ?", [
-   ("Tout est nouveau pour un développeur JavaScript, sans échappatoire vers JavaScript", True, "Syntaxe, architecture, décodeurs JSON et ports s'apprennent ensemble."),
+   ("Tout est nouveau pour un développeur JavaScript, sans retour possible au JavaScript habituel", True, "Syntaxe, architecture, décodeurs JSON et ports s'apprennent ensemble."),
    ("Ses messages d'erreur sont difficiles à comprendre", False, "C'est l'inverse : ils sont parmi les plus clairs qui existent."),
    ("C'est un très gros langage", False, "Elm est un petit langage."),
    ("Il n'a pas de documentation", False, "Sa documentation est excellente.")]),

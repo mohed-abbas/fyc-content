@@ -74,7 +74,10 @@ _model = None
 # words whisper should expect (names it would otherwise misspell)
 PROMPT = "Euh, alors... ReScript, OCaml, BuckleScript, Reason, Inria, JavaScript."
 PROMPTS = {"3.2": PROMPT + " Taches.res, App.res, reducteur, useReducer, useState, Basculer, Supprimer, Archivee, "
-           "Array.map, Array.filter, Match_failure, rescript.json, Pastille.jsx, binding, Vite."}
+           "Array.map, Array.filter, Match_failure, rescript.json, Pastille.jsx, binding, Vite.",
+           "5.1": PROMPT + " Elm, ReScript, TypeScript, Maybe, option, Result, null, any, NaN, parseInt, String.toInt, "
+           "Int.fromString, Playground, TypeError, Archivée, elm make, npx rescript, npx tsc, TS2366, strict, "
+           "immuabilité, interopérabilité, écosystème, React, npm, bindings, OCaml, JSX."}
 def words(path):
     global _model
     from faster_whisper import WhisperModel
@@ -200,6 +203,14 @@ def mmss(t):
     return f"{int(t // 60)}:{t % 60:04.1f}"
 
 
+def label(n):
+    """File label of a unit: slide 3 → 03, its second half after an insert (3b) → 03bis, insert A → A."""
+    if isinstance(n, int):
+        return f"{n:02d}"
+    m = re.fullmatch(r"(\d+)b", n)
+    return f"{int(m.group(1)):02d}bis" if m else n
+
+
 def main(video, script_path):
     global PROMPT
     PROMPT = PROMPTS.get(video, PROMPT)
@@ -209,14 +220,15 @@ def main(video, script_path):
     report = [f"# Voix de la vidéo {video} : rapport de synchronisation", ""]
     for slide, tm in zip(script["slides"], tl["slides"]):
         n = slide["id"]
+        lab = label(n)
         # the latest take wins: 3.1-01.aifc, 3.1-01-f.aifc, 3.1-01-bis.m4a … (re-recordings can keep the old file)
-        src = sorted((p for p in glob.glob(os.path.join(audio_dir, f"{video}-{n:02d}*"))
-                      if re.fullmatch(rf"{re.escape(video)}-{n:02d}([-_ .].*)?\.[A-Za-z0-9]+", os.path.basename(p))),
+        src = sorted((p for p in glob.glob(os.path.join(audio_dir, f"{video}-{lab}*"))
+                      if re.fullmatch(rf"{re.escape(video)}-{lab}([-_ .].*)?\.[A-Za-z0-9]+", os.path.basename(p))),
                      key=os.path.getmtime)
         # a long passage can come in parts: 3.2-04a, 3.2-04b … (latest take of each letter), joined in order
         parts = {}
-        for p in sorted(glob.glob(os.path.join(audio_dir, f"{video}-{n:02d}[a-z]*")), key=os.path.getmtime):
-            m = re.fullmatch(rf"{re.escape(video)}-{n:02d}([a-z])([-_ .].*)?\.[A-Za-z0-9]+", os.path.basename(p))
+        for p in sorted(glob.glob(os.path.join(audio_dir, f"{video}-{lab}[a-z]*")), key=os.path.getmtime):
+            m = re.fullmatch(rf"{re.escape(video)}-{lab}([a-z])([-_ .].*)?\.[A-Za-z0-9]+", os.path.basename(p))
             if m:
                 parts[m.group(1)] = p
         if parts and (not src or max(map(os.path.getmtime, parts.values())) > os.path.getmtime(src[-1])):
@@ -225,7 +237,7 @@ def main(video, script_path):
             src = src[-1:]
         if not n or not src:
             continue
-        dst = os.path.join(audio_dir, "prep", f"{video}-{n:02d}.wav")
+        dst = os.path.join(audio_dir, "prep", f"{video}-{lab}.wav")
         floor = noise_floor(src[0])
         if len(src) == 1:
             dur = clean(src[0], dst)
@@ -239,9 +251,9 @@ def main(video, script_path):
         json.dump(ws, open(dst.replace(".wav", ".words.json"), "w", encoding="utf-8"), ensure_ascii=False)
         clicks = [None if j is None else round(max(0.0, snap(ws[j]["s"], sil) - CLICK_EARLY), 2)
                   for j in click_words(slide["voice"], ws)]
-        tm.update({"duration": round(dur, 2), "clicks": clicks, "audio": f"prep/{video}-{n:02d}.wav"})
+        tm.update({"duration": round(dur, 2), "clicks": clicks, "audio": f"prep/{video}-{lab}.wav"})
         heard = " ".join(w["w"] for w in ws)
-        report += [f"## Diapositive {n} · {slide['title']} ({mmss(dur)})", "",
+        report += [f"## {'Écran' if slide.get('kind') == 'ecran' else 'Diapositive'} {n} · {slide['title']} ({mmss(dur)})", "",
                    f"Prise utilisée : {' + '.join(f'`{os.path.basename(q)}`' for q in src)} · bruit de fond {floor:.0f} dB · niveau d'origine {loudness(src[0]):.0f} LUFS", "",
                    "Clics : " + ", ".join(f"{k + 1} à {mmss(c)}" if c is not None else f"{k + 1} non trouvé" for k, c in enumerate(clicks)), "",
                    "À réécouter (temps dans l'enregistrement nettoyé, qui commence 0,4 s avant le premier mot) :", ""]

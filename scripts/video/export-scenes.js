@@ -5,12 +5,16 @@
 // click it appears on (shape names k<click>s<step>_<n>, the same ones animate.py reads).
 // Images are copied to public/ so Remotion can load them.
 //
-// Usage: node export-scenes.js <chapitreN.js> <video, e.g. 3.1> <script.json from parse_script.py> <out.json>
+// Usage: node export-scenes.js <chapitreN.js> <video, e.g. 3.1> <script.json from parse_script.py> <out.json> [-- <deck args>]
+// A deck with its own arguments (video 5.1: build-deck.js <storyboard.html> <out>) gets them after "--";
+// its <out> must then be the same out.json.
 const fs = require("fs");
 const path = require("path");
 const Module = require("module");
 
-const [CHAPTER, VIDEO, SCRIPT_JSON, OUT] = process.argv.slice(2);
+const SEP = process.argv.indexOf("--");
+const [CHAPTER, VIDEO, SCRIPT_JSON, OUT] = process.argv.slice(2, SEP < 0 ? undefined : SEP);
+const DECK_ARGS = SEP < 0 ? null : process.argv.slice(SEP + 1).map(a => path.resolve(a));
 const PUBLIC = path.join(__dirname, "public");
 fs.mkdirSync(PUBLIC, { recursive: true });
 
@@ -30,8 +34,8 @@ function image(p) {
 // text runs → [{text, bold, color, font, size(pt), breakLine}]
 function runs(t, o) {
   const list = typeof t === "string" ? [{ text: t, options: {} }] : t;
-  return list.map(r => ({ text: r.text, bold: r.options.bold, color: r.options.color, font: r.options.fontFace,
-    size: r.options.fontSize, breakLine: r.options.breakLine }));
+  return list.map(({ text, options: o = {} }) => ({ text, bold: o.bold, color: o.color, font: o.fontFace,
+    size: o.fontSize, breakLine: o.breakLine }));
 }
 
 class FakePres {
@@ -73,5 +77,5 @@ Module._resolveFilename = function (req, ...rest) {
 };
 require.cache["pptxgenjs-recorder"] = { id: "pptxgenjs-recorder", filename: "pptxgenjs-recorder", loaded: true, exports: FakePres };
 
-process.argv = [process.argv[0], path.resolve(CHAPTER), VIDEO, path.resolve(SCRIPT_JSON), path.resolve(OUT)];
+process.argv = [process.argv[0], path.resolve(CHAPTER), ...(DECK_ARGS || [VIDEO, path.resolve(SCRIPT_JSON), path.resolve(OUT)])];
 require(path.resolve(CHAPTER));

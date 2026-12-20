@@ -5,6 +5,7 @@ import { loadFont as loadRoboto } from "@remotion/google-fonts/Roboto";
 import { loadFont as loadMono } from "@remotion/google-fonts/RobotoMono";
 import { Slide } from "./Slide";
 import { Ecran } from "./Ecran";
+import { Insert } from "./Insert";
 
 loadRoboto("normal", { weights: ["400", "700"], subsets: ["latin", "latin-ext"] });
 loadMono("normal", { weights: ["400"], subsets: ["latin", "latin-ext"] });
@@ -31,8 +32,12 @@ function EcranAt({ tm, live, first }) {
   const opacity = first ? 1 : interpolate(frame, [0, OVER], [0, 1], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ opacity }}>
-      <Ecran screen={live.screens[tm.id]} beats={[0, ...tm.clicks]} duration={tm.duration} video={live.video} number={tm.id}
-        terminal={live.terminal} consoleLines={live.consoleLines} />
+      {live.inserts ? (
+        <Insert ins={live.inserts[tm.id]} beats={[0, ...tm.clicks]} duration={tm.duration} video={live.video} id={tm.id} />
+      ) : (
+        <Ecran screen={live.screens[tm.id]} beats={[0, ...tm.clicks]} duration={tm.duration} video={live.video} number={tm.id}
+          terminal={live.terminal} consoleLines={live.consoleLines} />
+      )}
     </AbsoluteFill>
   );
 }

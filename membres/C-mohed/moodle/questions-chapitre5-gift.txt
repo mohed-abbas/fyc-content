@@ -45,7 +45,7 @@ $CATEGORY: $course$/top/Chapitre 5 - Comparaison
 }
 
 ::5.07 Le coût d'entrée::[html]Sur le critère « Apprentissage », pourquoi Elm reçoit-il la note la plus basse ? {
-	=Tout est nouveau pour un développeur JavaScript, sans échappatoire vers JavaScript#Syntaxe, architecture, décodeurs JSON et ports s'apprennent ensemble.
+	=Tout est nouveau pour un développeur JavaScript, sans retour possible au JavaScript habituel#Syntaxe, architecture, décodeurs JSON et ports s'apprennent ensemble.
 	~Ses messages d'erreur sont difficiles à comprendre#C'est l'inverse \: ils sont parmi les plus clairs qui existent.
 	~C'est un très gros langage#Elm est un petit langage.
 	~Il n'a pas de documentation#Sa documentation est excellente.
