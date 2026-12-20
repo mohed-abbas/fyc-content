@@ -178,10 +178,15 @@ CHAPITRES.update({
 HEAD_BG, BOX_BG, MUTED = "#809AEF", "#DCE3FB", "#6B645B"
 
 
+def _maj(s):
+    return s[:1].upper() + s[1:]
+
+
 def section_intro(ch, c):
-    return (f'<p style="margin:0 0 6px">{c["intro"]}</p>'
-            f'<p style="margin:0;color:{MUTED};font-size:0.92em"><b>Durée :</b> {c["duree"]} · <b>Prérequis :</b> {c["prerequis"]} · '
-            f'<b>Ordre conseillé :</b> {c["ordre"]}.</p>')
+    lignes = [("Durée", c["duree"]), ("Prérequis", c["prerequis"]), ("Ordre conseillé", c["ordre"])]
+    return (f'<p style="margin:0 0 8px">{c["intro"]}</p>'
+            f'<p style="margin:0;color:{MUTED};font-size:0.92em;line-height:1.6">'
+            + "<br>".join(f"<b>{k} :</b> {_maj(v)}" for k, v in lignes) + "</p>")
 
 
 def player(v):
