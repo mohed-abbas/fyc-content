@@ -57,3 +57,20 @@ Puis, depuis ce dossier :
 ```
 
 `sync.py` nettoie chaque enregistrement (`public/audio/3.1/prep/`, −16 LUFS, silences rognés), retrouve les mots avec faster-whisper (modèle « small », en local), place chaque clic sur les premiers mots qui suivent son `[clic]`, et écrit un rapport (`build/3.1-rapport-voix.md`) avec les hésitations à réécouter. Les diapositives sans enregistrement gardent leur durée estimée. `.venv` est un Python 3.13 (faster-whisper ne s'installe pas encore sous 3.15).
+
+### Bande-annonce (vidéo 0)
+
+Composition `FYC-0-bande-annonce` (70,2 s, musique et effets sonores, tout le texte à l'écran), dans `src/trailer/` : `motif.jsx` (rubans, étoiles), `scenes.jsx` (les sept scènes et, en bas, leurs effets sonores `SFX`, calés sur les mêmes constantes de temps que les animations), `Trailer.jsx` (enchaînement : transition à bord courbe sur chaque coupe, effets, musique en fond).
+
+- Musique (non versionnée : la licence Pixabay interdit de redistribuer le morceau seul ; le télécharger depuis le lien sous le nom `public/audio/trailer/hitslab-soft-ambient-background-music-454933.mp3`, puis lancer `trailer_music.py`) : « Soft Ambient Background Music », HitsLab ([Pixabay](https://pixabay.com/music/ambient-soft-ambient-background-music-454933/), licence Pixabay, sans mention obligatoire), en une seule prise. `trailer_music.py` la cale sur sa grille de mesures (108 BPM) : chaque scène dure un nombre entier de mesures, chaque coupe tombe sur un temps fort. Elle passe en fond (−4,5 dB) et baisse, sans s'arrêter, sur « undefined ».
+- Deux versions : `FYC-0-bande-annonce` (les noms de l'équipe en texte) et `FYC-0-bande-annonce-equipe` (un portrait rond par membre dans la scène finale, en duotone gris et pervenche pour que les quatre photos forment un ensemble). Les photos vont dans `public/equipe/` et se déclarent dans `TRAILER_EQUIPE` (`src/Root.jsx`) ; sans photo, les initiales s'affichent.
+- Effets sonores : synthétisés par `trailer_sfx.py` (clics de clavier, ticks, pops, souffles, un coup sourd, des carillons en ré majeur, la tonalité de la musique).
+
+```bash
+.venv/bin/python trailer_music.py
+.venv/bin/python trailer_sfx.py
+npx remotion render FYC-0-bande-annonce /tmp/bande-annonce-brute.mp4
+# mastering : −16 LUFS comme les voix du cours, crête sous −1 dBFS
+ffmpeg -i /tmp/bande-annonce-brute.mp4 -c:v copy -af "volume=3.6dB,alimiter=limit=0.84:attack=3:release=60:level=false" -c:a aac -b:a 192k -movflags +faststart ../../membres/C-mohed/videos/0-bande-annonce.mp4
+# version avec les photos : même chose avec FYC-0-bande-annonce-equipe → 0-bande-annonce-equipe.mp4
+```

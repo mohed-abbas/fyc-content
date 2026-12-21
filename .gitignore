@@ -13,3 +13,8 @@ elm-stuff/
 
 # Système
 .DS_Store
+
+# Musique de la bande-annonce (Pixabay) : la licence interdit de la redistribuer seule.
+# Télécharger le morceau (lien dans scripts/video/README.md) puis lancer trailer_music.py.
+scripts/video/public/audio/trailer/hitslab-soft-ambient-background-music-454933.mp3
+scripts/video/public/audio/trailer/musique-bande-annonce.wav
