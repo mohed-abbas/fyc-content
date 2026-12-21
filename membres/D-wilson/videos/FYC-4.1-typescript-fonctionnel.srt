@@ -1,0 +1,482 @@
+1
+00:00:05,640 --> 00:00:10,660
+Donc dans cette partie
+on va voir un autre langage
+
+2
+00:00:10,740 --> 00:00:12,400
+qui est TypeScript.
+
+3
+00:00:12,540 --> 00:00:14,280
+Qu'est-ce que c'est TypeScript ?
+
+4
+00:00:14,360 --> 00:00:20,420
+TypeScript c'est juste du JavaScript mais
+avec du typage, pour ajouter des types.
+
+5
+00:00:22,700 --> 00:00:25,500
+TypeScript, comment ça fonctionne ?
+
+6
+00:00:25,580 --> 00:00:28,440
+C'est qu'en TypeScript,
+
+7
+00:00:29,100 --> 00:00:32,200
+tout est dans le code.
+
+8
+00:00:32,420 --> 00:00:34,920
+TypeScript sert juste à valider.
+
+9
+00:00:35,460 --> 00:00:38,580
+On peut l'adopter fichier par fichier.
+
+10
+00:00:38,960 --> 00:00:44,440
+Les types ne servent qu'à la compilation
+et le compilateur vérifie juste le code.
+
+11
+00:00:44,520 --> 00:00:48,260
+Ensuite, il retire les types
+et exécute le JavaScript ordinaire.
+
+12
+00:00:49,820 --> 00:00:53,240
+Contrairement à Elm, rien
+n'impose le style fonctionnel.
+
+13
+00:00:53,720 --> 00:00:59,200
+Il est peut-être choisi ou pas.
+
+14
+00:01:00,100 --> 00:01:02,680
+Les mutations, les null,
+
+15
+00:01:03,140 --> 00:01:05,280
+les branches oubliées : tout reste permis.
+
+16
+00:01:05,960 --> 00:01:10,320
+Sauf si on demande
+au compilateur de l'interdire.
+
+17
+00:01:10,580 --> 00:01:12,240
+Et on va voir dans cette vidéo comment.
+
+18
+00:01:16,580 --> 00:01:20,820
+La première étape, c'est d'avoir
+un tsconfig.json dans lequel on va mettre
+
+19
+00:01:20,900 --> 00:01:24,660
+une option qui s'appelle compilerOptions
+
+20
+00:01:24,740 --> 00:01:30,580
+et on va mettre l'option strict à true.
+
+21
+00:01:31,640 --> 00:01:37,500
+Cela va permettre d'activer plusieurs
+vérifications et la plus importante ici c'est
+
+22
+00:01:37,580 --> 00:01:40,840
+que le undefined et le null
+deviennent des types à part.
+
+23
+00:01:40,920 --> 00:01:46,520
+Par exemple avec une variable qui cherche
+
+24
+00:01:46,600 --> 00:01:49,420
+des tâches dans un tableau.
+
+25
+00:01:50,800 --> 00:01:54,580
+Une variable s'appelle
+trouvee et on veut l'afficher.
+
+26
+00:01:54,980 --> 00:01:56,940
+Ici on a une erreur du TypeScript.
+
+27
+00:01:57,120 --> 00:02:01,420
+Pourquoi ? Parce que TypeScript
+ici peut être undefined.
+
+28
+00:02:02,080 --> 00:02:06,160
+L'absence de valeur est dans le type,
+comme Maybe et option.
+
+29
+00:02:06,440 --> 00:02:10,180
+Pour compiler, il faut traiter
+le cas où la tâche n'existe pas.
+
+30
+00:02:10,260 --> 00:02:14,060
+C'est l'équivalent du Maybe,
+d'Elm et de l'option ReScript,
+
+31
+00:02:14,140 --> 00:02:16,020
+l'absence de valeur est dans le type.
+
+32
+00:02:19,140 --> 00:02:22,400
+La faute de frappe est une erreur.
+
+33
+00:02:22,600 --> 00:02:27,340
+En TypeScript, il n'y a pas de
+variants comme Elm et ReScript.
+
+34
+00:02:27,560 --> 00:02:33,620
+Quand on écrit un type somme
+avec une union de chaînes littérales,
+
+35
+00:02:33,820 --> 00:02:37,500
+un statut vaut "active", "faite"
+ou "archivee", et rien d'autre.
+
+36
+00:02:40,080 --> 00:02:46,000
+Une faute de frappe, comme "fait"
+sans e, et le compilateur refuse.
+
+37
+00:02:47,600 --> 00:02:49,360
+Il propose même la bonne valeur.
+
+38
+00:02:49,440 --> 00:02:52,840
+En JavaScript, cette tâche aurait
+un statut que personne ne sait afficher.
+
+39
+00:02:55,880 --> 00:02:59,620
+C'est le type somme du chapitre 1,
+écrit avec des chaînes.
+
+40
+00:02:59,700 --> 00:03:02,600
+À l'exécution, ce sont de simples
+chaînes sans conversion.
+
+41
+00:03:07,080 --> 00:03:09,820
+Quand chaque cas transporte
+des données différentes,
+
+42
+00:03:09,900 --> 00:03:11,860
+on utilise une union discriminée.
+
+43
+00:03:12,040 --> 00:03:17,580
+Chaque action est un objet et un champ
+commun, type, dit de quel cas il s'agit.
+
+44
+00:03:18,240 --> 00:03:22,860
+Ajouter porte un titre, mais
+basculer et supprimer portent un id.
+
+45
+00:03:24,060 --> 00:03:26,560
+Dans un switch sur action,
+
+46
+00:03:26,640 --> 00:03:32,620
+action.type va affiner
+le type dans chaque branche.
+
+47
+00:03:32,920 --> 00:03:36,920
+Dans le cas de basculer,
+action n'a pas de titre.
+
+48
+00:03:38,520 --> 00:03:41,180
+Ce qui fait que le compilateur le refuse,
+
+49
+00:03:41,260 --> 00:03:43,980
+parce qu'on a dit précédemment
+qu'il avait un id.
+
+50
+00:03:45,020 --> 00:03:48,940
+C'est le type Msg d'Elm,
+ou un variant ReScript.
+
+51
+00:03:49,020 --> 00:03:51,800
+C'est aussi la forme
+des actions d'un reducer React.
+
+52
+00:03:51,880 --> 00:03:54,420
+qu'on utilise dans la vidéo suivante.
+
+53
+00:03:58,560 --> 00:04:01,280
+En TypeScript, un objet
+se modifie par défaut.
+
+54
+00:04:01,360 --> 00:04:05,300
+Le mot clé readonly devant
+chaque champ l'interdit.
+
+55
+00:04:07,360 --> 00:04:09,680
+Changer le champ d'une tâche est refusé.
+
+56
+00:04:10,660 --> 00:04:13,140
+Ici, on crée une nouvelle
+tâche avec la décomposition.
+
+57
+00:04:13,220 --> 00:04:15,440
+On prend la tâche,
+puis le champ qui change.
+
+58
+00:04:16,520 --> 00:04:21,180
+Ici, c'est refusé puisqu'il a
+marqué readonly le champ statut.
+
+59
+00:04:22,380 --> 00:04:24,140
+Un tableau, c'est pareil.
+
+60
+00:04:25,040 --> 00:04:27,760
+Si on met ReadonlyArray,
+
+61
+00:04:27,840 --> 00:04:31,520
+on empêche
+
+62
+00:04:31,600 --> 00:04:35,200
+de modifier les tâches du tableau.
+
+63
+00:04:35,280 --> 00:04:36,480
+Par contre,
+
+64
+00:04:37,040 --> 00:04:42,100
+les actions push, splice, sort… map
+et filter restent, puisqu'ils renvoient
+
+65
+00:04:42,180 --> 00:04:43,180
+une nouvelle liste.
+
+66
+00:04:45,700 --> 00:04:49,220
+Enfin, as const fige une valeur littérale.
+
+67
+00:04:49,300 --> 00:04:52,700
+Ce tableau devient une liste en lecture
+seule de trois chaînes précises.
+
+68
+00:04:52,780 --> 00:04:55,960
+On peut même en déduire le type
+filtre sans l'écrire deux fois.
+
+69
+00:04:58,620 --> 00:05:00,580
+Reste le cas oublié.
+
+70
+00:05:00,900 --> 00:05:05,620
+TypeScript n'a pas de pattern matching,
+mais un switch et le type never suffisent.
+
+71
+00:05:05,880 --> 00:05:08,400
+never est le type qui n'a aucune valeur.
+
+72
+00:05:12,040 --> 00:05:16,260
+Dans chaque case, TypeScript retire
+la valeur traitée du type de statut.
+
+73
+00:05:16,340 --> 00:05:20,740
+Dans le default, s'il ne reste rien,
+statut est de type never et l'affectation
+
+74
+00:05:20,820 --> 00:05:21,820
+passe.
+
+75
+00:05:21,960 --> 00:05:27,140
+Par contre, si on ajoute "archivee" au type
+sans le traiter, il reste une valeur.
+
+76
+00:05:27,220 --> 00:05:30,480
+Le compilateur refuse
+et il nomme le cas oublié.
+
+77
+00:05:30,920 --> 00:05:32,260
+C'est écrit juste ici.
+
+78
+00:05:34,500 --> 00:05:40,360
+La méthode consiste à ne pas mettre
+de default et ne pas mettre le type
+
+79
+00:05:40,440 --> 00:05:41,840
+de retour explicite.
+
+80
+00:05:41,920 --> 00:05:45,980
+En mode strict, une fonction qui peut
+finir sans rien renvoyer est refusée.
+
+81
+00:05:46,080 --> 00:05:49,640
+Et on le voit dans la vidéo 4.2 du cours.
+
+82
+00:05:50,840 --> 00:05:52,980
+Ces vérifications ont une limite.
+
+83
+00:05:53,820 --> 00:05:55,660
+readonly n'existe qu'à la compilation.
+
+84
+00:05:55,740 --> 00:05:58,500
+Dans le JavaScript produit, il a disparu.
+
+85
+00:05:59,140 --> 00:06:02,800
+Et une conversion vers any
+suffit à le contourner.
+
+86
+00:06:03,060 --> 00:06:04,100
+Ce code compile.
+
+87
+00:06:04,460 --> 00:06:07,740
+En Elm, aucune donnée
+ne se modifie nulle part.
+
+88
+00:06:07,840 --> 00:06:13,340
+En TypeScript, l'immuabilité est une
+discipline d'équipe que le compilateur aide
+
+89
+00:06:13,420 --> 00:06:14,420
+à tenir.
+
+90
+00:06:15,360 --> 00:06:20,440
+Si une donnée doit vraiment rester figée
+à l'exécution, Object.freeze le garantit.
+
+91
+00:06:20,520 --> 00:06:23,860
+Et pour l'équipe,
+une règle de lint interdit any.
+
+92
+00:06:26,620 --> 00:06:31,420
+La seconde limite du any,
+c'est JSON.parse, qui renvoie any.
+
+93
+00:06:31,500 --> 00:06:37,200
+Le compilateur ne vérifie plus rien
+et as Tache affirme le type sans
+
+94
+00:06:37,280 --> 00:06:38,280
+vérifier.
+
+95
+00:06:41,240 --> 00:06:43,740
+Si le serveur envoie une tâche sans titre,
+
+96
+00:06:43,820 --> 00:06:46,640
+tout compile et l'erreur
+arrive chez l'utilisateur.
+
+97
+00:06:47,480 --> 00:06:51,320
+Pour les données qui viennent de l'extérieur,
+on préfère le type unknown qui oblige
+
+98
+00:06:51,400 --> 00:06:54,240
+à vérifier la forme des données
+avant de s'en servir.
+
+99
+00:06:54,320 --> 00:06:58,560
+Elm, lui, impose cette
+vérification avec ses décodeurs.
+
+100
+00:07:01,200 --> 00:07:05,460
+Résumons ce qu'on vient de voir :
+le mode strict est le point de départ.
+
+101
+00:07:05,960 --> 00:07:08,760
+Sans lui, undefined passe partout.
+
+102
+00:07:09,880 --> 00:07:13,320
+Unions discriminées, readonly
+et never redonnent les types somme,
+
+103
+00:07:13,400 --> 00:07:15,680
+la lecture seule et l'exhaustivité.
+
+104
+00:07:16,060 --> 00:07:20,240
+Ces garanties s'arrêtent
+à la compilation et any les désactive.
+
+105
+00:07:22,240 --> 00:07:27,000
+Dans la vidéo suivante, on va appliquer
+tout cela à une Todo List en TypeScript
+
+106
+00:07:27,080 --> 00:07:29,820
+et en React. À tout de suite !

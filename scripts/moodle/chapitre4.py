@@ -53,7 +53,7 @@ PAGE = f"""
 <b>Durée :</b> environ 1 h, dont 17 minutes de vidéo. <b>Prérequis :</b> le chapitre 1 (types somme, exhaustivité, immuabilité) ; les chapitres 2 et 3 pour les comparaisons.''')}
 
 {h(1, "TypeScript en une phrase")}
-{vlink("49657", "Vidéo 4.1 · TypeScript en style fonctionnel", "vidéo à venir · environ 7 min 45", "Les parties 1 à 6 de cette fiche couvrent le même contenu.")}
+{vlink("49657", "Vidéo 4.1 · TypeScript en style fonctionnel", "7 min 31 · sous-titres en français", "Les parties 1 à 6 de cette fiche reprennent la vidéo à votre rythme, avec le code à copier.")}
 <p>{chip("ts")} est <b>JavaScript avec des types</b>. Tout code JavaScript est déjà du TypeScript valide : on peut l'adopter fichier par fichier, sans réécrire l'existant. Le compilateur vérifie les types, puis les <b>efface</b> : ce qui s'exécute dans le navigateur est du JavaScript ordinaire.</p>
 <p>Contrairement à Elm, rien n'impose le style fonctionnel : mutation, {c("null")}, branche oubliée, tout reste permis par défaut. Les garanties des chapitres 2 et 3 existent aussi en TypeScript, mais il faut les demander.</p>
 
