@@ -94,6 +94,7 @@ PAGE = f"""
 <li><b>Le quiz</b> du chapitre, pour vérifier les notions avant de passer au suivant.</li>
 </ol>
 <p>Les termes techniques sont liés au <b>glossaire</b> du cours : un clic sur un mot souligné ouvre sa définition.</p>
+{note("<b>Les chapitres s'ouvrent dans l'ordre.</b> Le quiz s'ouvre quand vous avez ouvert toutes les vidéos et la fiche de cours du chapitre. Le chapitre suivant s'ouvre quand vous avez terminé une tentative du quiz, quelle que soit votre note.")}
 
 {h(5, "Évaluation")}
 <ul>
