@@ -8,7 +8,7 @@
 | **Type** | Face caméra, ouverture et carton de fin repris de la bande-annonce |
 | **Vient après** | Vidéo 0 · Bande-annonce du cours |
 | **Annonce** | Chapitre 1 · Les bases fonctionnelles |
-| **Remplace** | `présentation.mp4` (1 min 48), activité « Présentation video » sur Moodle |
+| **Remplace** | `présentation.mp4` (1 min 48), activité « Présentation de l'équipe » sur Moodle |
 | **Objectif pour l'apprenant** | Savoir qui enseigne quoi, quelle question pose le cours, et comment le suivre. |
 
 ## Pourquoi refaire la vidéo
@@ -168,7 +168,7 @@ Le montage se fait dans le projet Remotion de la bande-annonce ([`scripts/video`
 3. Noms en bas d'écran au style de la bande-annonce, avec la couleur de chaque langage (Elm vert, ReScript saumon, TypeScript jaune, chapitre 1 pervenche).
 4. Sous-titres français `.vtt`, générés par transcription puis relus.
 5. Rendu `FYC-0-equipe.mp4`, 1920 × 1080.
-6. Sur Moodle, section Présentation : une page avec lecteur, comme la bande-annonce, placée juste après elle. Elle remplace l'activité « Présentation video », qui est retirée. Le Mode d'emploi pointe vers les deux vidéos.
+6. Sur Moodle, section Présentation : une page avec lecteur, comme la bande-annonce, placée juste après elle. Elle remplace l'activité « Présentation de l'équipe », qui est retirée. Le Mode d'emploi pointe vers les deux vidéos.
 
 ## Planning et points à valider
 
