@@ -1,0 +1,502 @@
+1
+00:00:05,600 --> 00:00:08,560
+Une fonction est pure si
+elle respecte deux règles.
+
+2
+00:00:08,640 --> 00:00:13,440
+Pour les mêmes entrées, elle renvoie
+toujours le même résultat et elle ne modifie
+
+3
+00:00:13,520 --> 00:00:14,980
+rien en dehors d'elle-même.
+
+4
+00:00:16,040 --> 00:00:17,160
+Voici un exemple.
+
+5
+00:00:17,240 --> 00:00:19,500
+Cette fonction compte
+les tâches qui restent à faire.
+
+6
+00:00:19,780 --> 00:00:24,540
+Elle ne lit que son argument, elle ne modifie
+pas la liste, elle renvoie un nombre.
+
+7
+00:00:24,620 --> 00:00:30,160
+Appelez-la 100 fois avec la même liste,
+vous obtiendrez 100 fois le même résultat.
+
+8
+00:00:30,600 --> 00:00:34,200
+Cette propriété porte un nom,
+la transparence référentielle.
+
+9
+00:00:34,280 --> 00:00:38,780
+Cela signifie que chaque appel à restantes
+avec cette liste peut être directement
+
+10
+00:00:38,860 --> 00:00:43,740
+remplacé par son résultat, ici 1, sans
+modifier le comportement du programme.
+
+11
+00:00:44,540 --> 00:00:47,300
+C'est pour ça qu'une fonction
+pure est si simple à tester.
+
+12
+00:00:47,380 --> 00:00:51,240
+Pas de contexte à préparer,
+pas d'état à remettre à zéro, une entrée,
+
+13
+00:00:51,320 --> 00:00:52,920
+une sortie attendue, et c'est tout.
+
+14
+00:00:53,000 --> 00:00:55,280
+C'est aussi ce qui la rend facile à lire.
+
+15
+00:00:58,600 --> 00:01:00,600
+Voici maintenant trois façons.
+
+16
+00:01:01,240 --> 00:01:02,860
+La première dépend de l'heure.
+
+17
+00:01:02,940 --> 00:01:06,240
+Le même appel renvoie faux
+aujourd'hui et vrai demain.
+
+18
+00:01:06,320 --> 00:01:09,540
+Pour la tester, il faudrait
+contrôler l'horloge.
+
+19
+00:01:10,200 --> 00:01:12,800
+La deuxième lit une variable
+déclarée ailleurs.
+
+20
+00:01:12,880 --> 00:01:17,540
+Ce résultat dépend d'un état caché
+que n'importe quelle autre partie du programme
+
+21
+00:01:17,620 --> 00:01:18,620
+peut changer.
+
+22
+00:01:19,340 --> 00:01:23,200
+La troisième modifie directement
+la tâche qu'on lui donne.
+
+23
+00:01:23,280 --> 00:01:28,040
+Résultat, celui qui l'utilise voit
+ses données changer sans l'avoir prévu.
+
+24
+00:01:28,120 --> 00:01:32,680
+C'est exactement le problème rencontré
+avec le tri dans la vidéo précédente.
+
+25
+00:01:33,640 --> 00:01:35,640
+La solution est souvent simple.
+
+26
+00:01:35,720 --> 00:01:39,280
+Donnez directement à la fonction
+ce dont elle a besoin.
+
+27
+00:01:39,360 --> 00:01:42,020
+Ici, on lui passe l'heure en argument.
+
+28
+00:01:42,120 --> 00:01:44,440
+Elle redevient ainsi une fonction pure.
+
+29
+00:01:47,440 --> 00:01:50,740
+Troisième idée, ne pas modifier
+les données directement.
+
+30
+00:01:50,820 --> 00:01:54,600
+Une fois créée,
+une donnée reste telle quelle.
+
+31
+00:01:54,680 --> 00:01:57,880
+Si on veut la changer, on crée
+simplement une nouvelle version.
+
+32
+00:01:58,900 --> 00:02:02,700
+Pour une tâche, au lieu de modifier
+directement le champ « faite »,
+
+33
+00:02:02,780 --> 00:02:05,980
+on crée une copie et on change
+uniquement ce champ.
+
+34
+00:02:06,760 --> 00:02:10,700
+Pour une liste, au lieu d'ajouter
+directement un élément avec push,
+
+35
+00:02:10,780 --> 00:02:14,420
+on crée une nouvelle liste avec les
+anciennes tâches et la nouvelle.
+
+36
+00:02:15,360 --> 00:02:19,660
+Pour trier une liste, sort
+modifie le tableau d'origine,
+
+37
+00:02:19,740 --> 00:02:23,780
+tandis que toSorted crée
+un nouveau tableau déjà trié.
+
+38
+00:02:23,860 --> 00:02:26,960
+Cette deuxième méthode est déjà
+disponible depuis 2023.
+
+39
+00:02:27,580 --> 00:02:31,600
+Et la fonction basculer devient pure,
+elle renvoie une nouvelle tâche.
+
+40
+00:02:31,680 --> 00:02:34,000
+L'ancienne reste intacte.
+
+41
+00:02:35,920 --> 00:02:39,140
+JavaScript ne vous aide
+pas beaucoup à tenir ces règles.
+
+42
+00:02:40,180 --> 00:02:43,820
+Avec const, on ne peut pas donner
+une nouvelle valeur à la variable,
+
+43
+00:02:43,900 --> 00:02:46,180
+mais on peut toujours
+modifier son contenu.
+
+44
+00:02:46,260 --> 00:02:50,980
+Par exemple, push fonctionne très bien
+sur un tableau déclaré avec const.
+
+45
+00:02:52,140 --> 00:02:54,200
+Object.freeze va plus loin.
+
+46
+00:02:54,280 --> 00:02:58,840
+Il empêche de modifier le tableau,
+donc push provoque une erreur.
+
+47
+00:02:58,920 --> 00:03:02,860
+Mais attention, il ne bloque
+que le premier niveau.
+
+48
+00:03:02,940 --> 00:03:05,800
+Les objets à l'intérieur
+restent modifiables.
+
+49
+00:03:05,880 --> 00:03:08,720
+C'est pourquoi la dernière
+ligne fonctionne sans erreur.
+
+50
+00:03:09,520 --> 00:03:13,780
+En JavaScript, c'est donc à vous
+de vous imposer ces règles.
+
+51
+00:03:14,170 --> 00:03:19,460
+Dans Elm, c'est une règle du langage
+et il n'existe tout simplement aucune syntaxe
+
+52
+00:03:19,540 --> 00:03:21,360
+pour modifier une valeur.
+
+53
+00:03:23,760 --> 00:03:26,900
+Un programme sans effet de bord
+ne pourrait pas faire grand-chose.
+
+54
+00:03:27,180 --> 00:03:32,480
+Il faut bien afficher des informations,
+appeler un serveur ou enregistrer
+
+55
+00:03:32,560 --> 00:03:33,240
+des données.
+
+56
+00:03:33,320 --> 00:03:35,480
+Tout cela, ce sont des effets de bord.
+
+57
+00:03:35,560 --> 00:03:40,820
+On y retrouve aussi tout ce qui dépend
+de l'extérieur, comme l'heure ou le hasard.
+
+58
+00:03:41,480 --> 00:03:46,540
+L'objectif n'est donc pas de supprimer
+les effets de bord, mais de les isoler.
+
+59
+00:03:46,620 --> 00:03:49,180
+Au centre, on place
+une nouvelle fonction pure.
+
+60
+00:03:49,260 --> 00:03:54,120
+Elle reçoit l'état actuel et une action,
+puis renvoie le nouvel état.
+
+61
+00:03:54,400 --> 00:03:56,900
+Toute la logique
+de l'application se trouve ici.
+
+62
+00:03:57,020 --> 00:04:02,280
+On peut donc la tester facilement
+sans navigateur ni serveur.
+
+63
+00:04:02,380 --> 00:04:05,480
+Autour, on garde une couche
+aussi simple que possible.
+
+64
+00:04:05,560 --> 00:04:09,360
+Son rôle est de gérer les effets
+de bord, afficher le nouvel état,
+
+65
+00:04:09,740 --> 00:04:12,960
+envoyer des requêtes ou
+enregistrer des données.
+
+66
+00:04:13,680 --> 00:04:18,320
+L'objectif, ce n'est donc pas de supprimer
+les effets de bord, mais de les isoler.
+
+67
+00:04:18,400 --> 00:04:20,780
+Au centre, on place une fonction pure.
+
+68
+00:04:20,900 --> 00:04:23,420
+Elle reçoit l'état actuel et une action.
+
+69
+00:04:23,500 --> 00:04:26,220
+Puis, renvoie le nouvel état.
+
+70
+00:04:26,480 --> 00:04:29,120
+Toute la logique
+de l'application se trouve ici.
+
+71
+00:04:29,200 --> 00:04:33,000
+On peut donc la tester facilement,
+sans navigateur ni serveur.
+
+72
+00:04:33,260 --> 00:04:36,540
+Autour, on garde une couche
+aussi simple que possible.
+
+73
+00:04:36,660 --> 00:04:38,940
+Son rôle est de gérer les effets de bord.
+
+74
+00:04:39,060 --> 00:04:44,860
+Afficher le nouvel état, envoyer
+des requêtes ou enregistrer des données.
+
+75
+00:04:46,660 --> 00:04:49,380
+Dernière idée,
+les fonctions d'ordre supérieur.
+
+76
+00:04:49,460 --> 00:04:52,180
+Ce sont simplement des fonctions
+qui prennent d'autres fonctions,
+
+77
+00:04:52,260 --> 00:04:54,560
+en argument, ou qui en renvoient.
+
+78
+00:04:54,640 --> 00:04:56,960
+Vous les utilisez déjà
+sans forcément le savoir.
+
+79
+00:04:57,980 --> 00:05:02,580
+filter permet de garder uniquement
+les éléments qui répondent à une condition.
+
+80
+00:05:02,680 --> 00:05:05,680
+Ici, on garde les tâches
+qui ne sont pas encore faites.
+
+81
+00:05:06,940 --> 00:05:10,380
+map permet de transformer
+chaque élément d'une liste.
+
+82
+00:05:10,460 --> 00:05:13,780
+Ici, on récupère le titre de chaque tâche.
+
+83
+00:05:14,900 --> 00:05:19,060
+reduce permet de résumer toute
+une liste en une seule valeur.
+
+84
+00:05:19,140 --> 00:05:21,860
+Ici, on compte le nombre
+de tâches terminées.
+
+85
+00:05:21,940 --> 00:05:23,140
+Et surtout,
+
+86
+00:05:23,560 --> 00:05:26,640
+aucune de ces trois méthodes
+ne modifie la liste de départ.
+
+87
+00:05:26,720 --> 00:05:29,840
+Elles renvoient toutes
+un nouveau résultat.
+
+88
+00:05:32,720 --> 00:05:36,720
+Une fois qu'on a plusieurs petites
+fonctions pures, on peut les assembler.
+
+89
+00:05:36,800 --> 00:05:38,700
+C'est ce qu'on appelle la composition.
+
+90
+00:05:38,780 --> 00:05:41,000
+Ici, pipe enchaîne plusieurs fonctions.
+
+91
+00:05:41,080 --> 00:05:44,320
+Le résultat de l'une devient
+l'entrée de la suivante.
+
+92
+00:05:44,880 --> 00:05:47,180
+On obtient ainsi titresRestants,
+
+93
+00:05:47,260 --> 00:05:49,840
+une nouvelle fonction créée
+à partir de deux autres.
+
+94
+00:05:49,920 --> 00:05:55,020
+On peut tester chaque étape séparément
+et lire l'ensemble facilement.
+
+95
+00:05:56,200 --> 00:06:00,640
+Elm et ReScript proposent chacun
+un opérateur pour enchaîner les fonctions.
+
+96
+00:06:00,720 --> 00:06:05,700
+En Elm, il permet de transmettre
+le résultat d'une fonction à la suivante.
+
+97
+00:06:05,780 --> 00:06:07,560
+En ReScript, il joue le même rôle.
+
+98
+00:06:07,640 --> 00:06:11,840
+En JavaScript, un opérateur
+équivalent est encore à l'étude.
+
+99
+00:06:11,920 --> 00:06:14,280
+On le retrouve dans les
+prochains chapitres.
+
+100
+00:06:17,180 --> 00:06:22,260
+À retenir, une fonction pure dépend
+uniquement de ses paramètres et ne modifie
+
+101
+00:06:22,340 --> 00:06:27,960
+aucune donnée, au lieu de modifier une donnée
+existante, on en crée une nouvelle.
+
+102
+00:06:28,320 --> 00:06:32,300
+Enfin, les effets de bord
+sont regroupés à l'extérieur,
+
+103
+00:06:32,380 --> 00:06:35,960
+dans une couche légère qui entoure
+le cœur de l'application.
+
+104
+00:06:36,680 --> 00:06:42,420
+Dans la prochaine vidéo, on va remplacer le
+champ « faite » par un vrai type de données.
+
+105
+00:06:42,500 --> 00:06:47,580
+On verra comment le compilateur peut
+vérifier que tous les cas sont bien pris
+
+106
+00:06:47,660 --> 00:06:48,660
+en compte.

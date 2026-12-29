@@ -1,0 +1,302 @@
+1
+00:00:04,780 --> 00:00:09,380
+Je me présente, je m'appelle Ilia.
+On va commencer par trois bugs que vous avez
+
+2
+00:00:09,460 --> 00:00:10,700
+sans doute déjà rencontrés.
+
+3
+00:00:10,880 --> 00:00:15,940
+Le premier, on charge une liste de tâches
+et on affiche le titre de la première.
+
+4
+00:00:16,020 --> 00:00:19,960
+Si la liste est vide, taches[0]
+
+5
+00:00:20,540 --> 00:00:23,540
+vaut undefined par défaut,
+
+6
+00:00:24,040 --> 00:00:27,800
+l'application s'arrête, donc impossible
+de lire le titre sur undefined.
+
+7
+00:00:28,400 --> 00:00:32,700
+Donc l'application ne vous a
+pas prévenu avant l'exécution.
+
+8
+00:00:35,080 --> 00:00:39,720
+Alors la deuxième fonction, elle renvoie les
+trois premières tâches, triées par échéance,
+
+9
+00:00:39,800 --> 00:00:43,740
+mais la méthode sort ne crée
+pas de nouveau tableau,
+
+10
+00:00:43,820 --> 00:00:45,760
+elle trie celui qu'on lui passe.
+
+11
+00:00:46,420 --> 00:00:50,540
+Résultat, dans l'application, la liste
+affichée change d'ordre sans que personne
+
+12
+00:00:50,620 --> 00:00:51,620
+ne l'ait demandé.
+
+13
+00:00:54,480 --> 00:01:00,280
+Le troisième, une fonction associe un libellé
+à chaque statut de tâche et on ajoute
+
+14
+00:01:00,360 --> 00:01:01,800
+un statut « archivée ».
+
+15
+00:01:02,440 --> 00:01:07,260
+La fonction n'a pas de branche,
+elle renvoie undefined et l'interface affiche
+
+16
+00:01:07,340 --> 00:01:10,600
+un texte vide. Donc aucune
+erreur et aucun avertissement.
+
+17
+00:01:11,880 --> 00:01:17,220
+Ces trois bugs ont un point commun :
+JavaScript les accepte tous
+
+18
+00:01:17,300 --> 00:01:22,200
+et on les retrouve à l'exécution,
+parfois chez l'utilisateur.
+
+19
+00:01:24,800 --> 00:01:30,560
+La programmation fonctionnelle typée
+répond à chacun de ces bugs par une règle.
+
+20
+00:01:31,280 --> 00:01:35,680
+Donc à la base, les fonctions pures,
+une fonction pure renvoie toujours le même
+
+21
+00:01:35,760 --> 00:01:40,320
+résultat pour les mêmes entrées
+et ne modifie rien autour d'elle.
+
+22
+00:01:40,400 --> 00:01:44,940
+On peut la tester seule et la lire
+sans connaître le reste du programme.
+
+23
+00:01:46,120 --> 00:01:49,680
+Contre la valeur absente,
+l'absence devient un type.
+
+24
+00:01:49,760 --> 00:01:55,560
+En Elm, une valeur qui peut
+manquer a le type Maybe
+
+25
+00:01:55,640 --> 00:01:59,580
+et le compilateur vous oblige
+à traiter le cas où elle manque.
+
+26
+00:02:00,480 --> 00:02:04,780
+Contre la donnée modifiée ailleurs,
+on ne modifie pas une donnée,
+
+27
+00:02:04,860 --> 00:02:07,680
+on en crée une nouvelle :
+le tableau d'origine reste intact.
+
+28
+00:02:08,760 --> 00:02:12,980
+Avec le type somme, le type liste tous
+les statuts possibles et le compilateur
+
+29
+00:02:13,060 --> 00:02:15,280
+vérifie que chaque
+fonction les traite tous.
+
+30
+00:02:16,760 --> 00:02:21,640
+L'idée, c'est de déplacer les erreurs
+de l'exécution vers la compilation.
+
+31
+00:02:21,760 --> 00:02:24,460
+Le compilateur devient
+votre premier relecteur.
+
+32
+00:02:25,300 --> 00:02:30,960
+Ce n'est pas une garantie : un programme
+qui compile peut encore être faux,
+
+33
+00:02:31,180 --> 00:02:35,880
+par exemple calculer un mauvais total,
+mais toute une famille d'erreurs disparaît
+
+34
+00:02:35,960 --> 00:02:37,760
+avant même qu'on lance l'application.
+
+35
+00:02:39,240 --> 00:02:43,960
+Ce cours étudie trois langages qui appliquent
+ces idées à des degrés différents.
+
+36
+00:02:44,040 --> 00:02:45,900
+On peut les placer sur une seule ligne.
+
+37
+00:02:47,300 --> 00:02:50,640
+Elm, un langage purement
+fonctionnel, créé en 2012,
+
+38
+00:02:50,720 --> 00:02:53,060
+conçu uniquement pour les interfaces web.
+
+39
+00:02:53,140 --> 00:02:56,920
+Tout est imposé, pas de null,
+pas de mutation, une seule architecture.
+
+40
+00:02:57,000 --> 00:03:00,180
+En échange, le compilateur
+garantit pas mal de choses.
+
+41
+00:03:01,300 --> 00:03:07,180
+ReScript reprend le système de types d'OCaml
+avec une syntaxe proche de JavaScript.
+
+42
+00:03:07,300 --> 00:03:10,960
+Il produit du JavaScript lisible
+et s'utilise avec du React.
+
+43
+00:03:11,980 --> 00:03:16,600
+Alors, TypeScript, c'est JavaScript
+avec des types, le typage est graduel,
+
+44
+00:03:16,680 --> 00:03:20,960
+et le style fonctionnel, c'est
+plus un choix qu'une obligation.
+
+45
+00:03:21,100 --> 00:03:25,240
+Donc, c'est aussi
+le plus répandu des trois.
+
+46
+00:03:26,280 --> 00:03:29,000
+Alors, aucun des trois n'est
+le meilleur, dans l'absolu.
+
+47
+00:03:29,080 --> 00:03:34,060
+Plus on va vers Elm, plus le compilateur
+protège, plus on va vers TypeScript,
+
+48
+00:03:34,140 --> 00:03:37,580
+plus l'intégration à un projet
+existant est simple.
+
+49
+00:03:37,820 --> 00:03:41,720
+Le chapitre 5 les compare
+précisément sur 6 critères.
+
+50
+00:03:43,160 --> 00:03:44,420
+Voici le parcours.
+
+51
+00:03:45,120 --> 00:03:47,680
+Ce premier chapitre pose les bases.
+
+52
+00:03:48,600 --> 00:03:53,320
+Dans les chapitres 2, 3, 4, on va
+prendre chaque langage tour à tour.
+
+53
+00:03:53,740 --> 00:03:57,540
+Dans chacun, on code la même application,
+donc une liste de tâches.
+
+54
+00:03:57,620 --> 00:04:01,740
+Et dans chacun, on regarde ce qui
+se passe quand on oublie un cas.
+
+55
+00:04:02,460 --> 00:04:05,820
+Pour le chapitre 5, on va faire
+une comparaison des trois langages.
+
+56
+00:04:05,900 --> 00:04:10,460
+Le chapitre 6, je vais vous faire
+pratiquer sur une même liste de tâches.
+
+57
+00:04:10,540 --> 00:04:12,920
+Et le chapitre 7,
+on va faire une conclusion.
+
+58
+00:04:14,280 --> 00:04:20,320
+À retenir, JavaScript laisse passer
+des bugs qu'un compilateur peut détecter.
+
+59
+00:04:20,460 --> 00:04:25,580
+Deux : les fonctions pures, les données
+qu'on ne modifie pas et les types somme
+
+60
+00:04:25,660 --> 00:04:27,220
+en suppriment une grande partie.
+
+61
+00:04:27,300 --> 00:04:32,420
+Et trois : Elm, ReScript et TypeScript
+appliquent ces idées à des degrés différents.
+
+62
+00:04:33,180 --> 00:04:37,300
+Dans la prochaine vidéo, on regarde
+de près les premières de ces idées,
+
+63
+00:04:37,380 --> 00:04:41,500
+les fonctions pures, les données qu'on
+ne modifie pas et les effets de bord.

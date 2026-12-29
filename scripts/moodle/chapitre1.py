@@ -49,10 +49,10 @@ PAGE = f"""
 <li>placer les effets de bord à la périphérie d'une application ;</li>
 <li>modéliser un état avec un type somme, et dire ce qu'est l'exhaustivité.</li>
 </ul>
-<b>Durée :</b> environ 1 heure, dont 20 minutes de vidéo. <b>Prérequis :</b> JavaScript (fonctions fléchées, tableaux, objets).''')}
+<b>Durée :</b> environ 1 heure, dont 17 minutes de vidéo. <b>Prérequis :</b> JavaScript (fonctions fléchées, tableaux, objets).''')}
 
 {h(1, "Pourquoi la programmation fonctionnelle sur le Web")}
-{vlink("49653", "Vidéo 1.1 · Pourquoi la programmation fonctionnelle sur le Web", "vidéo à venir · environ 5 min 35", "La partie 1 de cette fiche couvre le même contenu.")}
+{vlink("49653", "Vidéo 1.1 · Pourquoi la programmation fonctionnelle sur le Web", "4 min 44 · sous-titres en français", "La partie 1 de cette fiche reprend la vidéo à votre rythme, avec le code à copier.")}
 <p>Trois bugs reviennent sans cesse dans les applications JavaScript. Le langage les accepte tous : on les découvre à l'exécution, parfois chez l'utilisateur.</p>
 <p><b>La valeur absente.</b> Si la liste est vide, {c("taches[0]")} vaut {c("undefined")}, et l'application s'arrête.</p>
 {code('''const taches = await chargerTaches();   // [] si la liste est vide
@@ -80,7 +80,7 @@ libelle("archivee");   // undefined''')}
 <p>Les trois langages du cours appliquent ces idées à des degrés différents. {chip("elm")} est purement fonctionnel et conçu uniquement pour les interfaces web : pas de {c("null")}, pas de mutation, une seule architecture. {chip("res")} reprend le système de types d'OCaml avec une syntaxe proche de JavaScript, et produit du JavaScript lisible qui s'utilise avec React. {chip("ts")} ajoute des types à JavaScript : le typage est graduel et le style fonctionnel y est un choix, pas une obligation. Plus on va vers Elm, plus le compilateur protège ; plus on va vers TypeScript, plus l'intégration à un projet existant est simple. Le chapitre 5 les compare sur six critères.</p>
 
 {h(2, "Les fonctions pures")}
-{vlink("49652", "Vidéo 1.2 · Fonctions pures, immuabilité, effets de bord", "vidéo à venir · environ 7 min 30", "Les parties 2 à 5 de cette fiche couvrent le même contenu.")}
+{vlink("49652", "Vidéo 1.2 · Fonctions pures, immuabilité, effets de bord", "6 min 52 · sous-titres en français", "Les parties 2 à 5 de cette fiche reprennent la vidéo à votre rythme, avec le code à copier.")}
 <p>Une fonction est <b>pure</b> si elle respecte deux règles :</p>
 <ol><li>pour les mêmes entrées, elle renvoie toujours le même résultat ;</li><li>elle ne modifie rien en dehors d'elle-même.</li></ol>
 {code('''const restantes = (taches) =>
@@ -164,7 +164,7 @@ const titresRestants = pipe(
 <p>Chaque étape se teste séparément, et l'ensemble se lit de haut en bas. {chip("elm")} et {chip("res")} ont un opérateur pour l'écrire directement ({c("|>")} en Elm, {c("->")} en ReScript) ; en JavaScript, un opérateur équivalent est encore à l'étude.</p>
 
 {h(6, "Types somme et pattern matching")}
-{vlink("49651", "Vidéo 1.3 · Types somme et pattern matching", "vidéo à venir · environ 7 min 15", "La partie 6 de cette fiche couvre le même contenu.")}
+{vlink("49651", "Vidéo 1.3 · Types somme et pattern matching", "5 min 12 · sous-titres en français", "La partie 6 de cette fiche reprend la vidéo à votre rythme, avec le code à copier.")}
 <p>On combine des types de deux façons. Un <b>type produit</b> réunit plusieurs champs : une tâche a un identifiant <i>et</i> un titre <i>et</i> un statut. Un <b>type somme</b> liste des cas : un statut est {c("Active")} <i>ou</i> {c("Faite")} <i>ou</i> {c("Archivee")}, et rien d'autre.</p>
 <p>Pour un statut, un booléen ne sait dire que deux choses, et une chaîne de caractères accepte n'importe quoi ({c('"Faite "')} avec un espace, {c('"fini"')}). Un type somme ne laisse passer que les valeurs prévues :</p>
 {code('type Statut = Active | Faite | Archivee', "elm")}

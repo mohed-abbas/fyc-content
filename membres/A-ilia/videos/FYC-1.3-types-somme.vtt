@@ -1,0 +1,305 @@
+WEBVTT
+Language: fr
+
+00:00:05.780 --> 00:00:10.860
+Pour décrire des données, on peut associer
+des types de deux manières différentes.
+
+00:00:11.160 --> 00:00:13.960
+La première, vous la connaissez
+déjà, c'est l'objet.
+
+00:00:14.040 --> 00:00:17.300
+Une tâche possède un identifiant,
+un titre et un statut.
+
+00:00:17.380 --> 00:00:21.720
+On parle de type produit car le nombre
+de tâches possibles correspond au produit
+
+00:00:21.800 --> 00:00:24.820
+du nombre de valeurs
+possibles pour chaque champ.
+
+00:00:24.940 --> 00:00:28.540
+La seconde est moins courante
+en JavaScript, c'est le type somme.
+
+00:00:28.920 --> 00:00:31.480
+Un statut peut être
+soit Active, soit Faite.
+
+00:00:31.560 --> 00:00:35.500
+Une valeur de ce type correspond
+obligatoirement à l'un des cas définis et à rien
+
+00:00:35.580 --> 00:00:39.500
+d'autre. Ici, il existe
+deux valeurs possibles.
+
+00:00:39.580 --> 00:00:41.640
+C'est la somme des différents cas.
+
+00:00:42.780 --> 00:00:46.960
+Dans les langages fonctionnels typés,
+le type somme est un outil fondamental.
+
+00:00:47.040 --> 00:00:51.180
+C'est grâce à lui que nous allons pouvoir
+éliminer deux des trois bugs présents
+
+00:00:51.260 --> 00:00:52.300
+dans la vidéo 1.1.
+
+00:00:53.360 --> 00:00:57.260
+Prenons le statut d'une tâche et voyons
+trois façons de le représenter.
+
+00:00:58.060 --> 00:01:02.300
+Un booléen, comme dans la vidéo précédente,
+ne peut représenter que deux états,
+
+00:01:02.380 --> 00:01:03.160
+faite ou pas faite.
+
+00:01:03.240 --> 00:01:06.260
+Mais quand on a besoin d'un
+troisième état, il ne suffit pas.
+
+00:01:06.340 --> 00:01:09.600
+Une chaîne de caractères : on peut
+écrire n'importe quoi, par exemple,
+
+00:01:09.680 --> 00:01:12.160
+« Faite » avec un espace
+en trop ou « fini ».
+
+00:01:12.240 --> 00:01:16.020
+Le programme les accepte, mais
+ne les reconnaît pas comme « Faite ».
+
+00:01:16.180 --> 00:01:19.720
+Un type somme, on définit
+à l'avance les statuts autorisés,
+
+00:01:19.800 --> 00:01:22.220
+et les compilateurs rejettent
+toutes les autres valeurs.
+
+00:01:22.300 --> 00:01:25.260
+On retrouve cette même idée
+dans les trois langages du cours.
+
+00:01:25.340 --> 00:01:31.260
+Un type Statut en Elm,
+un variant en ReScript ou une union
+
+00:01:31.340 --> 00:01:33.140
+de chaînes de caractères en TypeScript.
+
+00:01:33.360 --> 00:01:37.840
+Dans la communauté Elm, l'objectif
+est simple, empêcher de créer les états
+
+00:01:37.920 --> 00:01:39.800
+qui ne devraient pas exister.
+
+00:01:41.860 --> 00:01:46.120
+Le type somme permet aussi de régler
+le problème des valeurs manquantes.
+
+00:01:46.240 --> 00:01:48.120
+Le premier bug est dans la première vidéo.
+
+00:01:48.800 --> 00:01:53.600
+En Elm, récupérer le premier élément
+d'une liste ne renvoie pas directement
+
+00:01:53.680 --> 00:01:55.920
+une tâche, mais un Maybe Tache.
+
+00:01:56.000 --> 00:02:00.700
+Cela signifie qu'il y a deux possibilités :
+Just, si une tâche existe, ou Nothing,
+
+00:02:00.780 --> 00:02:02.600
+si la liste est vide.
+
+00:02:03.180 --> 00:02:06.860
+ReScript fait la même chose
+avec le type option : Some ou None.
+
+00:02:07.240 --> 00:02:10.820
+En TypeScript, le type de retour
+peut aussi être undefined.
+
+00:02:10.900 --> 00:02:14.640
+Par exemple, la méthode at renvoie
+soit une tâche, soit undefined.
+
+00:02:14.720 --> 00:02:18.860
+En mode strict, il faut vérifier
+le résultat avant de l'utiliser.
+
+00:02:19.440 --> 00:02:23.660
+Maybe n'a rien de spécial, c'est tout
+simplement un type somme avec deux
+
+00:02:23.740 --> 00:02:28.080
+possibilités : Just, qui contient une valeur,
+ou Nothing quand il n'y en a pas.
+
+00:02:28.160 --> 00:02:31.460
+L'absence devient donc
+un cas prévu dans le type.
+
+00:02:31.540 --> 00:02:34.480
+Le compilateur vous oblige
+à le prendre en compte.
+
+00:02:37.380 --> 00:02:41.820
+Une fois les différents cas définis,
+on utilise le pattern matching
+
+00:02:41.900 --> 00:02:43.220
+pour les traiter.
+
+00:02:43.300 --> 00:02:48.100
+On regarde la valeur et on exécute
+le bon code selon le cas rencontré.
+
+00:02:48.980 --> 00:02:52.980
+En Elm, c'est l'expression case,
+une branche par statut.
+
+00:02:53.960 --> 00:02:57.880
+En ReScript, c'est switch
+avec une syntaxe très proche.
+
+00:02:58.720 --> 00:03:03.660
+En TypeScript, c'est le switch
+de JavaScript appliqué à l'union de chaînes.
+
+00:03:06.480 --> 00:03:09.920
+Le pattern matching ne sert
+pas seulement à choisir une branche,
+
+00:03:10.000 --> 00:03:12.120
+il permet aussi d'accéder à la valeur.
+
+00:03:12.400 --> 00:03:16.260
+Avec Maybe, le cas Just donne
+accès directement à la tâche,
+
+00:03:16.340 --> 00:03:21.520
+le cas Nothing vous oblige à prévoir
+quoi afficher si la liste est vide.
+
+00:03:22.580 --> 00:03:24.800
+ReScript fait pareil avec Some et None.
+
+00:03:24.880 --> 00:03:28.860
+Impossible d'utiliser la tâche sans avoir
+d'abord traité le cas où elle n'existe
+
+00:03:28.940 --> 00:03:29.940
+pas.
+
+00:03:32.840 --> 00:03:35.460
+Revenons au troisième bug, le cas oublié.
+
+00:03:35.540 --> 00:03:38.680
+On ajoute un nouveau statut,
+Archivée. Avec un booléen,
+
+00:03:38.760 --> 00:03:39.720
+ce n'est pas possible.
+
+00:03:39.800 --> 00:03:42.920
+Avec le type somme,
+il suffit d'ajouter une ligne.
+
+00:03:43.980 --> 00:03:46.640
+La fonction libelle a toujours deux cas.
+
+00:03:46.720 --> 00:03:50.420
+Elle ne sait pas quoi afficher
+pour une tâche archivée.
+
+00:03:51.180 --> 00:03:53.860
+La question est simple, qui vous avertit ?
+
+00:03:53.940 --> 00:03:56.820
+Le compilateur connaît tous
+les statuts définis dans le type.
+
+00:03:56.900 --> 00:04:01.800
+Il peut donc vérifier que chaque case
+ou switch les prend bien tous en compte.
+
+00:04:01.880 --> 00:04:04.520
+Cette vérification
+s'appelle l'exhaustivité.
+
+00:04:05.340 --> 00:04:07.940
+Les trois langages ne réagissent
+pas de la même façon.
+
+00:04:08.020 --> 00:04:12.440
+Vous verrez la différence dans chaque
+chapitre lorsqu'on ajoutera le statut Archivée
+
+00:04:12.520 --> 00:04:13.960
+à la liste des tâches.
+
+00:04:17.020 --> 00:04:21.900
+Mon conseil, évitez les branches
+par défaut : _ en Elm et en ReScript,
+
+00:04:21.980 --> 00:04:23.100
+default en TypeScript.
+
+00:04:23.180 --> 00:04:26.980
+Elles récupèrent tous les cas restants,
+même ceux que vous ajouterez plus tard.
+
+00:04:27.060 --> 00:04:31.140
+Par exemple, une tâche archivée pourrait
+être affichée comme une tâche terminée,
+
+00:04:31.420 --> 00:04:33.700
+sans que le compilateur vous avertisse.
+
+00:04:33.780 --> 00:04:37.340
+Il faut écrire une branche
+pour chaque cas.
+
+00:04:37.540 --> 00:04:40.760
+C'est ainsi que le compilateur
+pourra détecter les oublis.
+
+00:04:43.840 --> 00:04:48.600
+À retenir, un type somme définit tous
+les cas possibles et aucun autre.
+
+00:04:48.680 --> 00:04:53.620
+L'absence est prévue dans le type
+au lieu d'être une valeur spéciale.
+
+00:04:53.700 --> 00:04:57.440
+Enfin, le pattern matching
+permet de traiter chaque cas.
+
+00:04:57.520 --> 00:05:01.520
+Sans branche par défaut, le compilateur
+peut vérifier qu'on n'a rien oublié.
+
+00:05:02.300 --> 00:05:04.300
+Malheureusement, ce chapitre est terminé.
+
+00:05:04.380 --> 00:05:08.160
+Dans le prochain, nous découvrons Elm,
+le plus strict des trois langages,
+
+00:05:08.240 --> 00:05:10.180
+en commençant par son architecture.

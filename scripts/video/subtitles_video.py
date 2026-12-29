@@ -62,6 +62,65 @@ FIXES = {"4.1": [
 ]}
 
 
+# Vidéos 1.1 à 1.3 (Ilia) : aux endroits où la voix dit le contraire de la diapositive, le sous-titre donne
+# la version juste. Ces lignes sont marquées « # sens ».
+LANGS = [(r"\bELM\b", "Elm"), (r"\b(RESTRIP|Restrip|restript|RedStrip|Rescript)\b", "ReScript"), (r"\b(typescript)\b", "TypeScript"),
+         (r"\b[Jj]avascript\b", "JavaScript"), (r"^A retenir", "À retenir"), (r"\b(SOM|Somme)\b", "somme")]
+FIXES["1.1"] = LANGS + [
+    (r"Lilia, donc on va commencer par 3 bugs", "Ilia. On va commencer par trois bugs"),
+    (r"donc tâche est égal à 0,", "taches[0]"), (r"^donc undefined par préférence,", "vaut undefined par défaut,"),  # sens
+    (r"elle renvoie trois premières tâches triées par échange", "elle renvoie les trois premières tâches, triées par échéance"),
+    (r"la méthode ne sort pas et crée un nouveau tableau", "la méthode sort ne crée pas de nouveau tableau"),  # sens
+    (r"sans que la personne$", "sans que personne"), (r"un statut archivé\.", "un statut « archivée »."), (r"elle envoie undefined", "elle renvoie undefined"),
+    (r"un texte vite donc aucune erreur et aucune avertissement", "un texte vide. Donc aucune erreur et aucun avertissement"),
+    (r"sont des points communs donc JavaScript les accepte tous", "ont un point commun : JavaScript les accepte tous"),
+    (r"autour d'elles", "autour d'elle"), (r"On peut tester seul et lire", "On peut la tester seule et la lire"), (r"« maybe »", "Maybe"),
+    (r"on crée une nouvelle, le tableau d'origine reste un pack", "on en crée une nouvelle : le tableau d'origine reste intact"),
+    (r"^Le type somme, le type liste", "Avec le type somme, le type liste"), (r"et les compilateurs$", "et le compilateur"), (r"^vérifient que", "vérifie que"), (r"premier relais", "premier relecteur"),
+    (r"une garantie, mais dans un programme", "une garantie : un programme"), (r"à des règles différentes", "à des degrés différents"),
+    (r"pas de nul\b", "pas de null"), (r"computateur", "compilateur"), (r"système de type Docalm", "système de types d'OCaml"),
+    (r"c'est plus qu'un choix, qu'une obligation", "c'est plus un choix qu'une obligation"),  # sens
+    (r"l'un des trois les plus répandus, également", "le plus répandu des trois"), (r"tour par tour", "tour à tour"),
+    (r"des 3 langages", "des trois langages"), (r"une même liste des tâches", "une même liste de tâches"),
+    (r"^2\. Les", "Deux : les"), (r"^en supprimant", "en suppriment"), (r"^Et 3\. ", "Et trois : "), (r"les premiers de ces idées", "les premières de ces idées"),
+]
+FIXES["1.2"] = LANGS + [
+    (r"vous en tiendrez", "vous obtiendrez"), (r"chaque appel à restant\b", "chaque appel à restantes"), (r"comme 1,", "ici 1,"),
+    (r"C'est comme ça qu'une", "C'est pour ça qu'une"), (r"ce qui rend facile", "ce qui la rend facile"),
+    (r"Donnez directement la fonction, ce dont", "Donnez directement à la fonction ce dont"), (r"telle qu'elle", "telle quelle"),
+    (r"champ « faites »", "champ « faite »"), (r"les anciens, tâches et les nouvelles", "les anciennes tâches et la nouvelle"),
+    (r"une liste avec « sort », modifie", "une liste, sort modifie"), (r"tandis qu'avec tout sort, crée", "tandis que toSorted crée"),
+    (r"tenir ses règles", "tenir ces règles"), (r"Avec cons,", "Avec const,"), (r"avec constance", "avec const"), (r"\bPush\b|« push »", "push"),
+    (r"Objet ?\.freeze", "Object.freeze"), (r"il ne bloque pas que les premiers niveaux", "il ne bloque que le premier niveau"),  # sens
+    (r"L'objectif est donc pas", "L'objectif n'est donc pas"), (r"Elle renvoie l'état actuel", "Elle reçoit l'état actuel"),  # sens
+    (r"la logistique s'applique, se trouve ici", "la logique de l'application se trouve ici"), (r"la logistique de", "la logique de"),
+    (r"On ne peut donc la tester", "On peut donc la tester"),  # sens
+    (r"ou de reenregistrer", "ou enregistrer"), (r"^afficher le nouvel état, renvoyer des requêtes ou de enregistrer", "Afficher le nouvel état, envoyer des requêtes ou enregistrer"),
+    (r"le titre de chaque tâche$", "le titre de chaque tâche."), (r"^un argument ou", "en argument, ou"), (r"^Filter\b", "filter"), (r"^Map\b", "map"), (r"^Reduce\b", "reduce"),
+    (r"Elle renvoie tous", "Elles renvoient toutes"), (r"l'entrée de la chaîne", "l'entrée de la suivante"), (r"ainsi type restant\.", "ainsi titresRestants,"),
+    (r"^Une nouvelle fonction créée", "une nouvelle fonction créée"), (r"et les lire l'ensemble", "et lire l'ensemble"),
+    (r"on crée une nouvelle\.", "on en crée une nouvelle."), (r"une coute légère qui regroupe", "une couche légère qui entoure"), (r"le champ fait\b", "le champ « faite »"),
+]
+FIXES["1.3"] = LANGS + [
+    (r"type de produit", "type produit"), (r"possibles pour chaque tâche", "possibles pour chaque champ"),
+    (r"moins courant en Java,", "moins courante en JavaScript,"), (r"soit active, soit désactivé", "soit Active, soit Faite"),  # sens
+    (r"la somme des différents types", "la somme des différents cas"), (r"^dans la vidéo\.", "dans la vidéo 1.1."), (r"façons de le présenter", "façons de le représenter"),
+    (r"Un boolean, dans", "Un booléen, comme dans"), (r"ne peut présenter que", "ne peut représenter que"), (r"^fait ou pas fait", "faite ou pas faite"),
+    (r"il ne s'en fait pas", "il ne suffit pas"), (r"Une chaîne de caractère,", "Une chaîne de caractères :"), (r"« faites »", "« Faite »"),
+    (r"^comme statut en", "Un type Statut en"), (r"un myBadTache", "un Maybe Tache"),
+    (r"possibilités, just, si une tache existe, ou nothing,", "possibilités : Just, si une tâche existe, ou Nothing,"), (r"la liste est liée", "la liste est vide"),
+    (r"option, some ou node", "option : Some ou None"), (r"at revoit soit une tache", "at renvoie soit une tâche"), (r"mode string", "mode strict"),
+    (r"un type some avec", "un type somme avec"), (r"^possibilités, juste qu'il contient une valeur ou nothing", "possibilités : Just, qui contient une valeur, ou Nothing"),
+    (r"L'absence ne devient donc pas un cas", "L'absence devient donc un cas"),  # sens
+    (r"On garde la valeur et on exécute le bon compte", "On regarde la valeur et on exécute le bon code"), (r"\bSwitch\b", "switch"), (r"union de chaine\b", "union de chaînes"),
+    (r"pattern Matching", "pattern matching"), (r"somme et Nod\b", "Some et None"),
+    (r"un nouveau statut archivé avec boolean\.", "un nouveau statut, Archivée. Avec un booléen,"), (r"^Ce n'est pas possible\.", "ce n'est pas possible."),
+    (r"lorsqu'on ajoutera le statut archivé\b", "lorsqu'on ajoutera le statut Archivée"),
+    (r"par défaut comme les tirées du bas en Elm,", "par défaut : _ en Elm et en ReScript,"), (r"^ReScript ou TypeScript\.", "default en TypeScript."),  # sens
+    (r"vous l'avertisse", "vous avertisse"), (r"compilateur pourrait détecter", "compilateur pourra détecter"),
+]
+
+
 def transcribe(mp4, prompt):
     from faster_whisper import WhisperModel
     model = WhisperModel(MODEL, device="cpu", compute_type="int8")
