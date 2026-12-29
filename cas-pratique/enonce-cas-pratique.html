@@ -61,7 +61,7 @@ footer{color:var(--gris);font-size:13px;padding:26px 0 40px}
   <li>Un résumé sous la liste compte les tâches actives : « Aucune tâche restante », « 1 tâche restante », « 3 tâches restantes ».</li>
   <li>Un titre vide (ou fait seulement d'espaces) est refusé, ainsi qu'un titre déjà présent dans la liste, sans tenir compte des majuscules. Le titre enregistré est nettoyé de ses espaces au début et à la fin.</li>
 </ol>
-<div class="warn"><b>Une contrainte qui compte dans la note.</b> Quand vous examinez un statut ou un filtre (<code>case</code> en Elm, <code>switch</code> en ReScript et en TypeScript), écrivez <b>une branche par cas</b>, sans branche par défaut (<code>_</code>, <code>default</code>). C'est elle qui permet au compilateur de vous signaler un cas oublié.</div>
+<div class="warn"><b>Une contrainte qui compte dans la note.</b> Quand vous examinez un statut ou un filtre (<code>case</code> en Elm, <code>switch</code> en ReScript et en TypeScript), écrivez <b>une branche par cas</b>, sans branche par défaut (<code>_</code>, <code>default</code>). C'est elle qui permet au compilateur de vous signaler un cas oublié.<br><b>Seule exception :</b> en TypeScript, le <code>default</code> qui contient la vérification <code>never</code> demandée en partie 3 (question 2). Il ne cache aucun cas : il fait échouer la compilation s'il en manque un.</div>
 
 <h2>Partie 1 · Modéliser en Elm</h2>
 <div class="part">
@@ -101,7 +101,7 @@ npm install
 npx tsc               # vérifie les types (aucune sortie = aucune erreur)
 npx vite              # lance l'application sur http://localhost:5173</pre>
   <div class="q"><div><b>1. Un modèle en lecture seule.</b><p><code>type Statut = "active" | "faite" | "archivee"</code>, une <code>Tache</code> dont les champs sont <code>readonly</code>, une liste de type <code>ReadonlyArray&lt;Tache&gt;</code>, et les mêmes fonctions pures que dans les parties 1 et 2.</p></div><div class="p">2 pts</div></div>
-  <div class="q"><div><b>2. L'exhaustivité avec <code>never</code>.</b><p>Dans <code>libelle</code> et <code>archiver</code>, faites vérifier par le compilateur que chaque statut est traité (une variable de type <code>never</code> dans le <code>default</code>). Montrez dans le compte rendu l'erreur obtenue quand on retire un cas.</p></div><div class="p">2 pts</div></div>
+  <div class="q"><div><b>2. L'exhaustivité avec <code>never</code>.</b><p>Dans <code>libelle</code> et <code>archiver</code>, faites vérifier par le compilateur que chaque statut est traité (une variable de type <code>never</code> dans le <code>default</code>, le seul <code>default</code> accepté sur un statut). Montrez dans le compte rendu l'erreur obtenue quand on retire un cas.</p></div><div class="p">2 pts</div></div>
   <div class="q"><div><b>3. Le composant.</b><p>Même interface qu'en partie 2, avec <code>useReducer</code> et des actions en union discriminée (<code>{ type: "ajouter"; titre: string }</code>…).</p></div><div class="p">1 pt</div></div>
   <div class="q"><div><b>4. La grille et la recommandation.</b><p>Remplissez la grille des six critères du cours (typage, immuabilité, gestion des erreurs, apprentissage, écosystème, interopérabilité JS / React) : une note de 1 à 5 par langage et une phrase tirée de <b>votre</b> expérience des trois parties. Puis répondez en dix lignes au scénario ci-dessous.</p></div><div class="p">2 pts</div></div>
   <div class="note"><b>Scénario.</b> Une équipe de trois développeurs JavaScript maintient le back-office React d'une PME. Ils veulent moins de bugs en production, sans arrêter les livraisons ni réécrire l'existant. Quel langage leur recommandez-vous pour les nouveaux écrans, et pourquoi ?</div>
@@ -113,11 +113,12 @@ npx vite              # lance l'application sur http://localhost:5173</pre>
   <li>Une archive par partie, déposée dans l'activité Devoir : <code>NOM-partie1.zip</code>, <code>NOM-partie2.zip</code>, <code>NOM-partie3.zip</code>.</li>
   <li>Sans le dossier <code>node_modules</code> ni <code>elm-stuff</code>.</li>
   <li>Le code doit compiler sans erreur ni avertissement. Un projet qui ne compile pas perd la moitié des points de la partie.</li>
-  <li>Le corrigé (code et vidéos 6.1 et 6.2) s'ouvre après la date de dépôt.</li>
+  <li>Ajoutez vos trois archives au même devoir, puis cliquez sur « Envoyer le devoir ». L'envoi est définitif.</li>
+  <li>Pas de date limite. Le corrigé (code et vidéos 6.1 et 6.2) s'ouvre dès que votre devoir est envoyé.</li>
 </ul>
 </div>
 
 </main>
-<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Énoncé du 18 décembre 2026.</div></footer>
+<footer><div class="wrap">Projet FYC · 5IW2 · Ilia Choumitzky, Wilson San, Mohed Abbas, Iles Asma · Mentor : Amin Nairi · Énoncé du 29 décembre 2026.</div></footer>
 </body>
 </html>

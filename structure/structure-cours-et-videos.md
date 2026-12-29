@@ -97,7 +97,7 @@ Le « TP noté » actuel (un bloc de 3 h, sur 20) devient le cas pratique demand
 | 2 · Porter | ReScript + React | Même modèle en ReScript ; composant React ; traiter l'avertissement 8 ; appeler une fonction JavaScript existante | 6 |
 | 3 · Comparer | TypeScript | Version en mode strict ; exhaustivité avec `never` ; données `readonly` ; remplir la grille des six critères ; recommander un langage pour un scénario imposé (10 lignes) | 7 |
 
-Livrables : une archive par partie déposée dans l'activité Devoir. Le code corrigé et les vidéos 6.1 et 6.2 sont ouverts après la date de dépôt (restriction d'accès Moodle).
+Livrables : une archive par partie déposée dans l'activité Devoir. Pas de date limite : le code corrigé et les vidéos 6.1 et 6.2 s'ouvrent dès que l'apprenant a envoyé son devoir (restriction d'accès Moodle).
 
 ## 6. Gabarit des vidéos
 
