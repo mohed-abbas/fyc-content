@@ -1,0 +1,2690 @@
+{
+ "video": "2.2",
+ "title": "La Todo List en Elm",
+ "width": 1280,
+ "height": 720,
+ "slides": [
+  {
+   "background": "809AEF",
+   "hidden": false,
+   "notes": "Carton de titre · 0:00 – 0:05 · carton fixe, sans voix\n\n(pas de voix)",
+   "items": [
+    {
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "click": 0,
+     "step": 1,
+     "src": "titre-fond.png",
+     "alt": ""
+    },
+    {
+     "type": "roundRect",
+     "x": 1077,
+     "y": 56,
+     "w": 133,
+     "h": 102,
+     "click": 0,
+     "step": 1,
+     "radius": 0.1568627450980392,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "image",
+     "x": 1097,
+     "y": 72,
+     "w": 92.85,
+     "h": 70,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 150,
+     "w": 202.4,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Chapitre 2 · Elm"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.5,
+     "fill": "F5EDE1"
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 214,
+     "w": 400,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.2"
+      }
+     ],
+     "size": 72,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 326,
+     "w": 820,
+     "h": 200,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "La Todo List en Elm"
+      }
+     ],
+     "size": 45,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 540,
+     "w": 600,
+     "h": 32,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Iles Asma · ESGI Paris"
+      }
+     ],
+     "size": 18,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 610,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 154,
+     "y": 610,
+     "w": 112,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ReScript",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F6B8A6",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 278,
+     "y": 610,
+     "w": 130,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "TypeScript",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F3D27E",
+     "line": "292521",
+     "lineWidth": 1.1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 1 · 0:05 – 0:40 · clics : les quatre étapes · ensuite, écrans de code enregistrés à part\n\n[diapositive 1] Dans la vidéo précédente, on a vu les quatre pièces d'une application Elm. Maintenant, on les assemble : on construit la Todo List du cours, de bout en bout.\n\n[clic] D'abord, ajouter une tâche.\n\n[clic] Ensuite, la marquer comme faite, et la supprimer.\n\n[clic] Puis filtrer la liste.\n\n[clic] Et pour finir, on ajoute le statut Archivée, celui du chapitre 1, pour voir ce que le compilateur en pense.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "LIVE CODING"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ce qu'on va construire"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1168,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 176,
+     "w": 600,
+     "h": 400,
+     "click": 0,
+     "step": 1,
+     "radius": 0.045,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "image",
+     "x": 96,
+     "y": 196,
+     "w": 552,
+     "h": 340.6,
+     "click": 0,
+     "step": 1,
+     "src": "todo-elm-finale.png",
+     "alt": "La Todo List terminée : champ de saisie, trois filtres, trois tâches"
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 190,
+     "w": 504,
+     "h": 80,
+     "click": 1,
+     "step": 1,
+     "radius": 0.2,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 726,
+     "y": 208,
+     "w": 44,
+     "h": 44,
+     "click": 1,
+     "step": 1,
+     "fill": "A9DCC4",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 726,
+     "y": 208,
+     "w": 44,
+     "h": 44,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 790,
+     "y": 190,
+     "w": 400,
+     "h": 80,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter une tâche"
+      }
+     ],
+     "size": 18,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 286,
+     "w": 504,
+     "h": 80,
+     "click": 2,
+     "step": 1,
+     "radius": 0.2,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 726,
+     "y": 304,
+     "w": 44,
+     "h": 44,
+     "click": 2,
+     "step": 1,
+     "fill": "A9DCC4",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 726,
+     "y": 304,
+     "w": 44,
+     "h": 44,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 790,
+     "y": 286,
+     "w": 400,
+     "h": 80,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "La basculer et la supprimer"
+      }
+     ],
+     "size": 18,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 382,
+     "w": 504,
+     "h": 80,
+     "click": 3,
+     "step": 1,
+     "radius": 0.2,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 726,
+     "y": 400,
+     "w": 44,
+     "h": 44,
+     "click": 3,
+     "step": 1,
+     "fill": "A9DCC4",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 726,
+     "y": 400,
+     "w": 44,
+     "h": 44,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 790,
+     "y": 382,
+     "w": 400,
+     "h": 80,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Filtrer la liste"
+      }
+     ],
+     "size": 18,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 478,
+     "w": 504,
+     "h": 80,
+     "click": 4,
+     "step": 1,
+     "radius": 0.2,
+     "fill": "DCE3FB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 726,
+     "y": 496,
+     "w": 44,
+     "h": 44,
+     "click": 4,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 726,
+     "y": 496,
+     "w": 44,
+     "h": 44,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 790,
+     "y": 478,
+     "w": 400,
+     "h": 80,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter le statut Archivée"
+      }
+     ],
+     "size": 18,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.2 · La Todo List en Elm"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 2 · 0:40 – 2:45 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 2] Voici le point de départ. Le modèle contient les tâches, le texte saisi et le prochain identifiant, avec deux tâches de départ.\n\n[geste : faire défiler jusqu'à Msg et update] Un seul message pour l'instant, SaisieModifiee, et la vue affiche le formulaire et la liste. On peut taper, mais rien ne s'ajoute encore.\n\n[geste : ajouter « | Ajouter » au type Msg, enregistrer, compiler] Première étape : ajouter une tâche. Je commence par le message. J'ajoute Ajouter au type Msg, et je compile.\n\n[geste : montrer le message d'erreur dans le terminal] Le compilateur refuse : dans le case de update, il manque une possibilité, Ajouter. C'est l'exhaustivité du chapitre 1.\n\n[geste : écrire la branche Ajouter dans update] J'écris donc la branche. Si la saisie est vide, une fois les espaces retirés, je renvoie le modèle tel quel. Sinon, je renvoie un nouveau modèle : la liste avec une tâche de plus à la fin, la saisie vidée, et l'identifiant suivant.\n\n[geste : ajouter onSubmit Ajouter au formulaire, compiler, recharger le navigateur] Il reste à envoyer le message. Sur le formulaire, onSubmit Ajouter. Je compile, je recharge.\n\n[geste : ajouter « Préparer la vidéo » dans le navigateur] Je tape une tâche, j'appuie sur Entrée : elle s'ajoute, et le champ se vide.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 2 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le point de départ, puis Ajouter"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichier : etapes/Main-1.elm"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Faire défiler jusqu'à Msg et update"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter « | Ajouter » au type Msg, enregistrer, compiler"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Montrer le message d'erreur dans le terminal"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire la branche Ajouter dans update"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 466,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter onSubmit Ajouter au formulaire, compiler, recharger le navigateur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 526,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter « Préparer la vidéo » dans le navigateur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 3 · 2:45 – 4:35 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 3] Deuxième étape : marquer une tâche comme faite, et la supprimer. Toujours dans le même ordre : d'abord les messages.\n\n[geste : ajouter Basculer Int et Supprimer Int au type Msg] Basculer et Supprimer transportent l'identifiant de la tâche concernée.\n\n[geste : écrire les deux branches dans update] Pour basculer, je transforme la liste avec List.map : chaque tâche passe dans la fonction basculerSi. Pour supprimer, je garde avec List.filter toutes les tâches dont l'identifiant est différent. Aucune liste n'est modifiée : map et filter en renvoient une nouvelle.\n\n[geste : écrire basculerSi et basculer sous update] basculerSi change le statut de la tâche qui a le bon identifiant, et laisse les autres intactes. basculer est un case sur le statut : Active devient Faite, Faite redevient Active. Deux fonctions pures, de trois lignes chacune.\n\n[geste : ajouter onClick sur le titre et le bouton × dans vueTache, compiler, recharger] Dans la vue, un clic sur le titre envoie Basculer, et un petit bouton envoie Supprimer. Je compile, je recharge.\n\n[geste : cliquer sur une tâche, puis sur ×] Un clic, la tâche est barrée et passe à Terminée. Un autre clic, elle revient. Et la croix la supprime.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 3 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Basculer et supprimer"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichier : etapes/Main-2.elm"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter Basculer Int et Supprimer Int au type Msg"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire les deux branches dans update"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire basculerSi et basculer sous update"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter onClick sur le titre et le bouton × dans vueTache, compiler, recharger"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 466,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Cliquer sur une tâche, puis sur ×"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 4 · 4:35 – 6:35 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 4] Troisième étape : filtrer. Un filtre a trois valeurs possibles : c'est un type somme.\n\n[geste : écrire le type Filtre, ajouter le champ filtre au modèle, compiler] Je l'ajoute au modèle, et je compile tout de suite.\n\n[geste : montrer l'erreur sur init] Nouvelle erreur, différente : init ne correspond plus au type Model, il lui manque le champ filtre. Le compilateur ne laisse pas un état incomplet passer.\n\n[geste : ajouter filtre = Toutes dans init, puis ChangerFiltre Filtre dans Msg et sa branche] Au départ, on affiche toutes les tâches. Puis le message ChangerFiltre, qui transporte le filtre choisi, et sa branche dans update, qui remplace simplement le champ.\n\n[geste : écrire visible] La fonction visible dit si une tâche passe le filtre. Encore un case, une branche par filtre.\n\n[geste : coller les boutons de filtre dans la vue, filtrer la liste, compiler, recharger] Je colle les trois boutons de filtre. Chacun envoie ChangerFiltre avec sa valeur, et le bouton actif est mis en évidence. Enfin, la liste passe par List.filter avant d'être affichée. Je compile, je recharge.\n\n[geste : cliquer sur Actives, Faites, puis Toutes] Actives, Faites, Toutes : la liste suit. Le modèle garde toutes les tâches ; le filtre ne change que l'affichage.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 4 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Filtrer la liste"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichier : etapes/Main-3.elm"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire le type Filtre, ajouter le champ filtre au modèle, compiler"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Montrer l'erreur sur init"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter filtre = Toutes dans init, puis ChangerFiltre Filtre dans Msg et sa branche"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire visible"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 466,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Coller les boutons de filtre dans la vue, filtrer la liste, compiler, recharger"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 526,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Cliquer sur Actives, Faites, puis Toutes"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 5 · 6:35 – 8:35 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 5] Dernière étape, celle qu'on attendait depuis le chapitre 1. Le produit évolue : on veut pouvoir archiver une tâche. J'ajoute donc un troisième statut, Archivee.\n\n[geste : ajouter « | Archivee » au type Statut, compiler] Une ligne. Je compile.\n\n[geste : faire défiler les deux erreurs] Deux erreurs. La première est dans basculer : que devient une tâche archivée quand on clique dessus ? La seconde est dans libelle : quel texte afficher pour une tâche archivée ? Le compilateur a trouvé seul les deux endroits qui ne savent pas traiter ce nouveau cas.\n\n[geste : regarder la fonction visible] Remarquez ce qu'il ne signale pas : la fonction visible. Elle compare les statuts avec un double égal, elle n'en fait pas la liste. Elle compile, et c'est voulu : une tâche archivée n'est ni active ni faite.\n\n[geste : écrire la branche Archivee dans basculer] Je réponds aux deux questions. Une tâche archivée ne bascule pas : elle reste archivée.\n\n[geste : écrire la branche Archivee dans libelle, compiler, recharger] Et son libellé, c'est « Archivée ». Je compile : plus aucune erreur.\n\nPour l'instant, aucun bouton ne permet d'archiver une tâche. Ce sera votre travail dans la partie 1 du cas pratique, en partant exactement de ce code.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 5 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter Archivée"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichier : etapes/Main-4.elm"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter « | Archivee » au type Statut, compiler"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Faire défiler les deux erreurs"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Regarder la fonction visible"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire la branche Archivee dans basculer"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 466,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire la branche Archivee dans libelle, compiler, recharger"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 6 · 8:35 – 9:20 · clic : le bandeau du chapitre suivant\n\n[diapositive 6] À retenir. Une application Elm se construit message par message : on déclare le message, le compilateur réclame sa branche dans update, puis on le branche dans la vue. Chaque cas ajouté à un type somme fait apparaître toutes les fonctions qui ne le traitent pas, avant même d'ouvrir le navigateur. Et les fonctions pures restent courtes, et se lisent seules.\n\n[clic] Le code de cette vidéo est le point de départ de la partie 1 du cas pratique. Dans le chapitre suivant, on retrouve la même Todo List en ReScript, avec React.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.2 · À RETENIR"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Message par message"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 176,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 176,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "On construit message par message : le type Msg, la branche dans update, puis l'événement dans la vue."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 294,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 324,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 324,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 294,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Chaque cas ajouté à un type somme fait apparaître toutes les fonctions qui ne le traitent pas."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 412,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 442,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 442,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 412,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Les fonctions pures (basculer, visible, libelle) restent courtes et se lisent seules."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 548,
+     "w": 1136,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "radius": 0.21052631578947367,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 548,
+     "w": 300,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Chapitre suivant"
+      }
+     ],
+     "size": 16.5,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 400,
+     "y": 548,
+     "w": 782,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3.1 · ReScript   ·   Cas pratique, partie 1"
+      }
+     ],
+     "size": 18.75,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "right",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.2 · La Todo List en Elm"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  }
+ ],
+ "script": {
+  "video": "2.2",
+  "title": "La Todo List en Elm",
+  "meta": {
+   "Chapitre": "2 · Elm",
+   "Intervenant": "Iles Asma",
+   "Durée visée": "environ 9:20 (≈ 780 mots de voix, plus le temps de frappe et de compilation)",
+   "Type": "Live coding, encadré par trois diapositives",
+   "Vient après": "2.1 L'architecture Elm : Model, Update, View",
+   "Annonce": "Chapitre 3 · 3.1 ReScript, et la partie 1 du cas pratique",
+   "Objectif pour l'apprenant": "Voir une application Elm complète se construire message par message, et voir le compilateur signaler chaque cas oublié, jusqu'au statut Archivée."
+  },
+  "seqs": [
+   {
+    "n": 1,
+    "title": "Ce qu'on va construire"
+   },
+   {
+    "n": 2,
+    "title": "Le point de départ et le premier message"
+   },
+   {
+    "n": 3,
+    "title": "Basculer et supprimer"
+   },
+   {
+    "n": 4,
+    "title": "Filtrer"
+   },
+   {
+    "n": 5,
+    "title": "Le statut Archivée"
+   },
+   {
+    "n": 6,
+    "title": "À retenir"
+   }
+  ],
+  "slides": [
+   {
+    "id": 0,
+    "seq": 0,
+    "kind": "slide",
+    "title": "Carton de titre",
+    "screen": "",
+    "voice": [],
+    "words": 0,
+    "clicks": 0,
+    "gestes": [],
+    "codes": 0,
+    "d": 5,
+    "start": 0
+   },
+   {
+    "id": 1,
+    "seq": 1,
+    "kind": "slide",
+    "title": "Ce qu'on va construire",
+    "screen": "À gauche, une capture de l'application terminée (champ de saisie, trois filtres, deux tâches). À droite, le plan en quatre étapes, une par clic :\n1. Ajouter une tâche\n2. La basculer et la supprimer\n3. Filtrer la liste\n4. Ajouter le statut Archivée",
+    "voice": [
+     "[diapositive 1] Dans la vidéo précédente, on a vu les quatre pièces d'une application Elm. Maintenant, on les assemble : on construit la Todo List du cours, de bout en bout.",
+     "[clic] D'abord, ajouter une tâche.",
+     "[clic] Ensuite, la marquer comme faite, et la supprimer.",
+     "[clic] Puis filtrer la liste.",
+     "[clic] Et pour finir, on ajoute le statut Archivée, celui du chapitre 1, pour voir ce que le compilateur en pense."
+    ],
+    "words": 65,
+    "clicks": 4,
+    "gestes": [],
+    "codes": 0,
+    "d": 35,
+    "start": 5
+   },
+   {
+    "id": 2,
+    "seq": 2,
+    "kind": "ecran",
+    "title": "Le point de départ, puis Ajouter",
+    "screen": "Fichier de départ : `src/Main.elm` (identique à `etapes/Main-0.elm`). Fichier d'arrivée : `etapes/Main-1.elm`.\n\nOn ajoute une ligne au type `Msg` :\n\n```elm\ntype Msg\n    = SaisieModifiee String\n    | Ajouter\n```\n\nLe compilateur répond :\n\n```\n-- MISSING PATTERNS ----------------------------------------------- src/Main.elm\n\nThis `case` does not have branches for all possibilities:\n...\nMissing possibilities include:\n\n    Ajouter\n```\n\nOn écrit la branche, puis on branche le formulaire :\n\n```elm\n        Ajouter ->\n            if String.isEmpty (String.trim model.saisie) then\n                model\n\n            else\n                { model\n                    | taches = model.taches ++ [ Tache model.prochainId model.saisie Active ]\n                    , saisie = \"\"\n                    , prochainId = model.prochainId + 1\n                }\n```\n\n```elm\n        , Html.form [ onSubmit Ajouter ]\n```",
+    "voice": [
+     "[écran 2] Voici le point de départ. Le modèle contient les tâches, le texte saisi et le prochain identifiant, avec deux tâches de départ.",
+     "[geste : faire défiler jusqu'à Msg et update] Un seul message pour l'instant, SaisieModifiee, et la vue affiche le formulaire et la liste. On peut taper, mais rien ne s'ajoute encore.",
+     "[geste : ajouter « | Ajouter » au type Msg, enregistrer, compiler] Première étape : ajouter une tâche. Je commence par le message. J'ajoute Ajouter au type Msg, et je compile.",
+     "[geste : montrer le message d'erreur dans le terminal] Le compilateur refuse : dans le case de update, il manque une possibilité, Ajouter. C'est l'exhaustivité du chapitre 1.",
+     "[geste : écrire la branche Ajouter dans update] J'écris donc la branche. Si la saisie est vide, une fois les espaces retirés, je renvoie le modèle tel quel. Sinon, je renvoie un nouveau modèle : la liste avec une tâche de plus à la fin, la saisie vidée, et l'identifiant suivant.",
+     "[geste : ajouter onSubmit Ajouter au formulaire, compiler, recharger le navigateur] Il reste à envoyer le message. Sur le formulaire, onSubmit Ajouter. Je compile, je recharge.",
+     "[geste : ajouter « Préparer la vidéo » dans le navigateur] Je tape une tâche, j'appuie sur Entrée : elle s'ajoute, et le champ se vide."
+    ],
+    "words": 156,
+    "clicks": 0,
+    "gestes": [
+     "faire défiler jusqu'à Msg et update",
+     "ajouter « | Ajouter » au type Msg, enregistrer, compiler",
+     "montrer le message d'erreur dans le terminal",
+     "écrire la branche Ajouter dans update",
+     "ajouter onSubmit Ajouter au formulaire, compiler, recharger le navigateur",
+     "ajouter « Préparer la vidéo » dans le navigateur"
+    ],
+    "codes": 4,
+    "d": 125,
+    "start": 40
+   },
+   {
+    "id": 3,
+    "seq": 3,
+    "kind": "ecran",
+    "title": "Basculer et supprimer",
+    "screen": "Fichier d'arrivée : `etapes/Main-2.elm`.\n\n```elm\n    | Basculer Int\n    | Supprimer Int\n```\n\n```elm\n        Basculer id ->\n            { model | taches = List.map (basculerSi id) model.taches }\n\n        Supprimer id ->\n            { model | taches = List.filter (\\tache -> tache.id /= id) model.taches }\n```\n\n```elm\nbasculerSi : Int -> Tache -> Tache\nbasculerSi id tache =\n    if tache.id == id then\n        { tache | statut = basculer tache.statut }\n\n    else\n        tache\n\n\nbasculer : Statut -> Statut\nbasculer statut =\n    case statut of\n        Active ->\n            Faite\n\n        Faite ->\n            Active\n```\n\nDans `vueTache` : `onClick (Basculer tache.id)` sur le titre, et un bouton `×` avec `onClick (Supprimer tache.id)`.",
+    "voice": [
+     "[écran 3] Deuxième étape : marquer une tâche comme faite, et la supprimer. Toujours dans le même ordre : d'abord les messages.",
+     "[geste : ajouter Basculer Int et Supprimer Int au type Msg] Basculer et Supprimer transportent l'identifiant de la tâche concernée.",
+     "[geste : écrire les deux branches dans update] Pour basculer, je transforme la liste avec List.map : chaque tâche passe dans la fonction basculerSi. Pour supprimer, je garde avec List.filter toutes les tâches dont l'identifiant est différent. Aucune liste n'est modifiée : map et filter en renvoient une nouvelle.",
+     "[geste : écrire basculerSi et basculer sous update] basculerSi change le statut de la tâche qui a le bon identifiant, et laisse les autres intactes. basculer est un case sur le statut : Active devient Faite, Faite redevient Active. Deux fonctions pures, de trois lignes chacune.",
+     "[geste : ajouter onClick sur le titre et le bouton × dans vueTache, compiler, recharger] Dans la vue, un clic sur le titre envoie Basculer, et un petit bouton envoie Supprimer. Je compile, je recharge.",
+     "[geste : cliquer sur une tâche, puis sur ×] Un clic, la tâche est barrée et passe à Terminée. Un autre clic, elle revient. Et la croix la supprime."
+    ],
+    "words": 148,
+    "clicks": 0,
+    "gestes": [
+     "ajouter Basculer Int et Supprimer Int au type Msg",
+     "écrire les deux branches dans update",
+     "écrire basculerSi et basculer sous update",
+     "ajouter onClick sur le titre et le bouton × dans vueTache, compiler, recharger",
+     "cliquer sur une tâche, puis sur ×"
+    ],
+    "codes": 3,
+    "d": 110,
+    "start": 165
+   },
+   {
+    "id": 4,
+    "seq": 4,
+    "kind": "ecran",
+    "title": "Filtrer la liste",
+    "screen": "Fichier d'arrivée : `etapes/Main-3.elm`.\n\n```elm\ntype Filtre\n    = Toutes\n    | Actives\n    | Faites\n```\n\nUn champ `filtre : Filtre` dans `Model`. À la compilation, avant d'avoir touché à `init` :\n\n```\n-- TYPE MISMATCH -------------------------------------------------- src/Main.elm\n\nSomething is off with the body of the `init` definition:\n...\nHint: Looks like the filtre field is missing.\n```\n\nPuis `filtre = Toutes` dans `init`, un message `ChangerFiltre Filtre` et sa branche.\n\n```elm\nvisible : Filtre -> Tache -> Bool\nvisible filtre tache =\n    case filtre of\n        Toutes ->\n            True\n\n        Actives ->\n            tache.statut == Active\n\n        Faites ->\n            tache.statut == Faite\n```\n\nDans la vue, trois boutons (`boutonFiltre`, collés depuis `Main-3.elm`) et la liste filtrée :\n\n```elm\n        , ul [] (List.map vueTache (List.filter (visible model.filtre) model.taches))\n```",
+    "voice": [
+     "[écran 4] Troisième étape : filtrer. Un filtre a trois valeurs possibles : c'est un type somme.",
+     "[geste : écrire le type Filtre, ajouter le champ filtre au modèle, compiler] Je l'ajoute au modèle, et je compile tout de suite.",
+     "[geste : montrer l'erreur sur init] Nouvelle erreur, différente : init ne correspond plus au type Model, il lui manque le champ filtre. Le compilateur ne laisse pas un état incomplet passer.",
+     "[geste : ajouter filtre = Toutes dans init, puis ChangerFiltre Filtre dans Msg et sa branche] Au départ, on affiche toutes les tâches. Puis le message ChangerFiltre, qui transporte le filtre choisi, et sa branche dans update, qui remplace simplement le champ.",
+     "[geste : écrire visible] La fonction visible dit si une tâche passe le filtre. Encore un case, une branche par filtre.",
+     "[geste : coller les boutons de filtre dans la vue, filtrer la liste, compiler, recharger] Je colle les trois boutons de filtre. Chacun envoie ChangerFiltre avec sa valeur, et le bouton actif est mis en évidence. Enfin, la liste passe par List.filter avant d'être affichée. Je compile, je recharge.",
+     "[geste : cliquer sur Actives, Faites, puis Toutes] Actives, Faites, Toutes : la liste suit. Le modèle garde toutes les tâches ; le filtre ne change que l'affichage."
+    ],
+    "words": 148,
+    "clicks": 0,
+    "gestes": [
+     "écrire le type Filtre, ajouter le champ filtre au modèle, compiler",
+     "montrer l'erreur sur init",
+     "ajouter filtre = Toutes dans init, puis ChangerFiltre Filtre dans Msg et sa branche",
+     "écrire visible",
+     "coller les boutons de filtre dans la vue, filtrer la liste, compiler, recharger",
+     "cliquer sur Actives, Faites, puis Toutes"
+    ],
+    "codes": 4,
+    "d": 120,
+    "start": 275
+   },
+   {
+    "id": 5,
+    "seq": 5,
+    "kind": "ecran",
+    "title": "Ajouter Archivée",
+    "screen": "Fichier d'arrivée : `etapes/Main-4.elm`.\n\n```elm\ntype Statut\n    = Active\n    | Faite\n    | Archivee\n```\n\nLe compilateur répond par deux erreurs :\n\n```\n-- MISSING PATTERNS ----------------------------------------------- src/Main.elm\n\nThis `case` does not have branches for all possibilities:\n\n106|>    case statut of\n107|>        Active ->\n108|>            Faite\n...\nMissing possibilities include:\n\n    Archivee\n\n-- MISSING PATTERNS ----------------------------------------------- src/Main.elm\n\nThis `case` does not have branches for all possibilities:\n\n164|>    case statut of\n165|>        Active ->\n166|>            \"À faire\"\n...\nMissing possibilities include:\n\n    Archivee\n```\n\n(Les numéros de ligne peuvent varier de quelques lignes selon la mise en forme.)\n\nLes deux corrections :\n\n```elm\n        Archivee ->\n            Archivee\n```\n\n```elm\n        Archivee ->\n            \"Archivée\"\n```",
+    "voice": [
+     "[écran 5] Dernière étape, celle qu'on attendait depuis le chapitre 1. Le produit évolue : on veut pouvoir archiver une tâche. J'ajoute donc un troisième statut, Archivee.",
+     "[geste : ajouter « | Archivee » au type Statut, compiler] Une ligne. Je compile.",
+     "[geste : faire défiler les deux erreurs] Deux erreurs. La première est dans basculer : que devient une tâche archivée quand on clique dessus ? La seconde est dans libelle : quel texte afficher pour une tâche archivée ? Le compilateur a trouvé seul les deux endroits qui ne savent pas traiter ce nouveau cas.",
+     "[geste : regarder la fonction visible] Remarquez ce qu'il ne signale pas : la fonction visible. Elle compare les statuts avec un double égal, elle n'en fait pas la liste. Elle compile, et c'est voulu : une tâche archivée n'est ni active ni faite.",
+     "[geste : écrire la branche Archivee dans basculer] Je réponds aux deux questions. Une tâche archivée ne bascule pas : elle reste archivée.",
+     "[geste : écrire la branche Archivee dans libelle, compiler, recharger] Et son libellé, c'est « Archivée ». Je compile : plus aucune erreur.",
+     "Pour l'instant, aucun bouton ne permet d'archiver une tâche. Ce sera votre travail dans la partie 1 du cas pratique, en partant exactement de ce code."
+    ],
+    "words": 169,
+    "clicks": 0,
+    "gestes": [
+     "ajouter « | Archivee » au type Statut, compiler",
+     "faire défiler les deux erreurs",
+     "regarder la fonction visible",
+     "écrire la branche Archivee dans basculer",
+     "écrire la branche Archivee dans libelle, compiler, recharger"
+    ],
+    "codes": 4,
+    "d": 120,
+    "start": 395
+   },
+   {
+    "id": 6,
+    "seq": 6,
+    "kind": "slide",
+    "title": "À retenir",
+    "screen": "- On construit une application Elm message par message : le type `Msg`, puis la branche dans `update`, puis l'événement dans la vue.\n- Chaque cas ajouté à un type somme fait apparaître, à la compilation, toutes les fonctions qui ne le traitent pas.\n- Les fonctions pures (`basculer`, `visible`, `libelle`) restent courtes et se lisent seules.\n\nAu clic, bandeau charbon : « Chapitre suivant · 3.1 ReScript » et, en dessous, « Cas pratique · partie 1 : archiver et restaurer, en partant de ce code ».",
+    "voice": [
+     "[diapositive 6] À retenir. Une application Elm se construit message par message : on déclare le message, le compilateur réclame sa branche dans update, puis on le branche dans la vue. Chaque cas ajouté à un type somme fait apparaître toutes les fonctions qui ne le traitent pas, avant même d'ouvrir le navigateur. Et les fonctions pures restent courtes, et se lisent seules.",
+     "[clic] Le code de cette vidéo est le point de départ de la partie 1 du cas pratique. Dans le chapitre suivant, on retrouve la même Todo List en ReScript, avec React."
+    ],
+    "words": 92,
+    "clicks": 1,
+    "gestes": [],
+    "codes": 0,
+    "d": 45,
+    "start": 515
+   }
+  ],
+  "total": 560
+ }
+}

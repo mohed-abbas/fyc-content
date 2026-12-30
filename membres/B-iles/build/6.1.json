@@ -6,7 +6,7 @@
   "Intervenant": "Iles Asma",
   "Durée visée": "environ 9:15 (≈ 840 mots de voix, plus le temps de frappe et de compilation)",
   "Type": "Live coding, encadré par quatre diapositives",
-  "Vient après": "Le dépôt du cas pratique (la vidéo s'ouvre après la date de rendu)",
+  "Vient après": "Le dépôt du cas pratique (la vidéo s'ouvre dès que l'apprenant a envoyé son devoir)",
   "Annonce": "6.2 Corrigé du cas pratique : partie 3 (Wilson San)",
   "Objectif pour l'apprenant": "Comparer sa copie à une solution commentée, comprendre les erreurs les plus fréquentes, et voir la même logique écrite en Elm puis en ReScript."
  },

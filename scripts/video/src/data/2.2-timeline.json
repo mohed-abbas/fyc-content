@@ -1,0 +1,96 @@
+{
+ "fps": 30,
+ "source": "estimate",
+ "slides": [
+  {
+   "id": 0,
+   "kind": "slide",
+   "start": 0.0,
+   "duration": 5.0,
+   "clicks": [],
+   "audio": null
+  },
+  {
+   "id": 1,
+   "kind": "slide",
+   "start": 5.0,
+   "duration": 35.55,
+   "clicks": [
+    13.98,
+    16.8,
+    21.44,
+    24.25
+   ],
+   "audio": null
+  },
+  {
+   "id": 2,
+   "kind": "ecran",
+   "start": 40.55,
+   "duration": 84.91,
+   "clicks": [
+    10.8,
+    23.25,
+    33.89,
+    44.53,
+    66.07,
+    74.89
+   ],
+   "audio": null
+  },
+  {
+   "id": 3,
+   "kind": "ecran",
+   "start": 125.46,
+   "duration": 79.27,
+   "clicks": [
+    9.89,
+    15.98,
+    36.62,
+    55.89,
+    66.98
+   ],
+   "audio": null
+  },
+  {
+   "id": 4,
+   "kind": "ecran",
+   "start": 204.73,
+   "duration": 81.27,
+   "clicks": [
+    7.62,
+    14.16,
+    27.98,
+    41.8,
+    51.53,
+    68.98
+   ],
+   "audio": null
+  },
+  {
+   "id": 5,
+   "kind": "ecran",
+   "start": 286.0,
+   "duration": 88.82,
+   "clicks": [
+    12.16,
+    15.98,
+    39.8,
+    59.07,
+    67.89
+   ],
+   "audio": null
+  },
+  {
+   "id": 6,
+   "kind": "slide",
+   "start": 374.82,
+   "duration": 44.82,
+   "clicks": [
+    28.53
+   ],
+   "audio": null
+  }
+ ],
+ "total": 419.64
+}

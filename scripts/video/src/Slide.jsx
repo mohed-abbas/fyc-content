@@ -70,9 +70,14 @@ function Shape({ it }) {
   if (it.type === "line") {
     const x1 = it.flipH ? it.w : 0, y1 = it.flipV ? it.h : 0, x2 = it.flipH ? 0 : it.w, y2 = it.flipV ? 0 : it.h;
     const lw = (it.lineWidth || 1) / PT;
+    // arrow head as PowerPoint draws it (medium triangle, about 3 line widths), its tip on the end point
+    const len = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    const head = it.arrow ? Math.min(Math.max(3 * lw, 11), len / 2) : 0, bx = x2 - ux * head, by = y2 - uy * head, hw = head / 2;
+    const tip = [[x2, y2], [bx - uy * hw, by + ux * hw], [bx + uy * hw, by - ux * hw]].map(([x, y]) => `${x + 10},${y + 10}`).join(" ");
     return (
       <svg style={{ position: "absolute", left: it.x - 10, top: it.y - 10, overflow: "visible" }} width={it.w + 20} height={it.h + 20}>
-        <line x1={x1 + 10} y1={y1 + 10} x2={x2 + 10} y2={y2 + 10} stroke={hex(it.line)} strokeWidth={lw} strokeLinecap="round" />
+        <line x1={x1 + 10} y1={y1 + 10} x2={(head ? bx : x2) + 10} y2={(head ? by : y2) + 10} stroke={hex(it.line)} strokeWidth={lw} strokeLinecap={head ? "butt" : "round"} />
+        {head ? <polygon points={tip} fill={hex(it.line)} /> : null}
       </svg>
     );
   }

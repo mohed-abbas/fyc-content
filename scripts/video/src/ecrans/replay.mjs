@@ -16,9 +16,20 @@
 //   {click: target, then: patch}              the pointer clicks in the app, the app takes the patch
 //   {console: true|false}                     open or close the browser console
 //   {wait: 1.2}
+//
+// Screens with a prompt (screen.prompt: Elm, or `npx rescript` by hand) compile on demand, not on save:
+//   {run: "npx elm make …", tall: true}       type the command; the real output follows (sorties.mjs). tall: the
+//                                             terminal grows to show a long message, until the next edit/show/open; stay: true: the command
+//                                             keeps running (a dev server), so the prompt does not come back
+//   {term: true, row: 20}                     scroll the terminal so that this row is at the top
+//   {type: "texte"}                           type in the app's input field
+//   {enter: true, then: patch}                submit the form
+//   {browser: true}                           bring the browser in (screen.wide: the editor had the whole width)
 
 export const TYPE_CPS = 17; // characters per second when typing
-const D = { open: 0.5, show: 0.2, paste: 0.45, save: 0.6, term: 0.1, reload: 0.6, click: 1.1, console: 0.4 };
+const D = { open: 0.5, show: 0.2, paste: 0.45, save: 0.6, term: 0.1, reload: 0.6, click: 1.1, console: 0.4, run: 1.45, enter: 0.6, browser: 0.5 };
+export const RUN = { cmd: 0.6, out: 1.15 }; // the command is typed, then its output appears (seconds after the start)
+const APP_CPS = 15;
 
 const lineOf = (text, i) => text.slice(0, i).split("\n").length - 1;
 
@@ -51,6 +62,7 @@ function typeCosts(ins) {
 
 function nominal(a, op) {
   if (a.wait != null) return a.wait;
+  if (a.type) return 0.3 + a.type.length / APP_CPS;
   if (a.edit) return a.paste ? D.paste : 0.25 + typeCosts(op.ins).reduce((x, y) => x + y, 0) / TYPE_CPS;
   for (const k of Object.keys(D)) if (a[k] !== undefined) return D[k];
   return 0;
@@ -76,14 +88,18 @@ export function schedule(screen, beatTimes, duration) {
         const start = Math.max(t, a.at != null ? T0 + a.at * room : t);
         let d = nominal(a, ops[k]);
         if (a.edit && !a.paste) d /= speed;
-        t = start + d;
-        return { a, t0: start, t1: t, op: ops[k] };
+        // a short beat also hurries the pointer and the commands a little, on the screens with a prompt
+        const k1 = screen.prompt && (a.click || a.run || a.type || a.enter) ? 1 / Math.min(speed, 1.6) : 1;
+        t = start + d * k1;
+        return { a, t0: start, t1: t, op: ops[k], k: k1 };
       });
     };
     let speed = 1, ev = place(speed);
     for (let i = 0; i < 12 && ev.length && ev[ev.length - 1].t1 > T0 + room; i++) ev = place((speed *= 1.25));
     events.push(...ev);
   });
+  let n = 0; // the runs of a screen, numbered: their output is outputs["<screen.id>-<n>"]
+  for (const e of events) if (e.a.run) e.key = `${screen.id}-${++n}`;
   let from = null; // the pointer comes from the previous click
   for (const e of events) if (e.a.click) { e.from = from; from = e.a.click; }
   return events;
@@ -93,8 +109,8 @@ export function schedule(screen, beatTimes, duration) {
 export function stateAt(screen, events, t) {
   const st = {
     files: { ...screen.files }, tabs: [...screen.tabs], active: screen.active, dirty: {},
-    cursor: null, marks: [], focus: {}, terminal: { key: screen.terminal, t: -9, busy: false },
-    termFocus: -9, app: { ...screen.app }, appT: -9, reloadT: -9, pointer: null, press: -9, console: false,
+    cursor: null, marks: [], focus: {}, terminal: { key: screen.terminal, cmd: screen.cmd, t: -9, busy: false },
+    termFocus: -9, row: { from: 0, to: 0, t: -9 }, tall: { on: false, t: -9 }, browser: { on: !screen.wide, t: -9 }, input: -9, app: { ...screen.app }, appT: -9, reloadT: -9, pointer: null, press: -9, console: false,
   };
   const focus = (file, line, at) => {
     const f = (st.focus[file] = st.focus[file] || { line: 0, from: 0, t: -9 });
@@ -105,6 +121,7 @@ export function stateAt(screen, events, t) {
     if (ev.t0 > t) break;
     const { a, t0, t1, op } = ev;
     const p = t1 > t0 ? Math.min(1, (t - t0) / (t1 - t0)) : 1;
+    if ((a.edit || a.show || a.open) && st.tall.on) st.tall = { on: false, t: t0 };
     const open = f => { if (!st.tabs.includes(f)) st.tabs.push(f); st.active = f; };
     if (a.open) open(a.open);
     if (a.show) {
@@ -141,18 +158,41 @@ export function stateAt(screen, events, t) {
     if (a.save) {
       delete st.dirty[a.save];
       const ready = t0 + 0.35;
-      st.terminal = t < ready ? { ...st.terminal, busy: true } : { key: a.out ?? null, t: ready, busy: false };
+      if (!screen.prompt) st.terminal = t < ready ? { ...st.terminal, busy: true } : { key: a.out ?? null, t: ready, busy: false };
     }
-    if (a.term) st.termFocus = t0;
+    if (a.run) {
+      const typed = Math.min(1, (t - t0) / (RUN.cmd * ev.k)), ready = t0 + RUN.out * ev.k;
+      st.terminal = { cmd: a.run.slice(0, Math.round(a.run.length * typed)), typing: typed < 1, busy: typed >= 1 && t < ready, stay: a.stay, key: t < ready ? null : ev.key, t: ready };
+      st.row = { from: 0, to: 0, t: -9 };
+      if (a.tall && t >= ready - 0.3) st.tall = { on: true, t: ready - 0.3 };
+      if (!a.tall && st.tall.on) st.tall = { on: false, t: t0 };
+    }
+    if (a.term) {
+      st.termFocus = t0;
+      if (a.row != null) st.row = { from: st.row.to, to: a.row, t: t0 };
+    }
+    if (a.browser) st.browser = { on: true, t: t0 };
+    if (a.type) {
+      const k = Math.min(1, Math.max(0, (t - t0 - 0.2 * ev.k) / (t1 - t0 - 0.3 * ev.k)));
+      st.app = { ...st.app, saisie: a.type.slice(0, Math.round(a.type.length * k)) };
+      st.input = t1;
+    }
+    if (a.enter) {
+      st.input = t1;
+      if (t >= t0 + 0.3 * ev.k && a.then) { st.app = { ...st.app, ...a.then }; }
+    }
     if (a.console !== undefined && t >= t0 + 0.2) st.console = a.console;
     if (a.reload) {
       st.reloadT = t0;
       if (t >= t0 + 0.3) { st.app = { ...st.app, ...a.reload }; st.appT = t0 + 0.3; st.console = st.app.blank ? st.console : false; }
     }
     if (a.click) {
-      st.pointer = { target: a.click, t0, from: ev.from };
-      if (t >= t0 + 0.7) st.press = t0 + 0.7;
-      if (t >= t0 + 0.75 && a.then) { st.app = { ...st.app, ...a.then }; st.appT = t0 + 0.75; }
+      const k = ev.k;
+      // the pointer stays where the click was, even if the click moves or removes the button
+      const was = screen.prompt && st.pointer;
+      st.pointer = { target: a.click, t0, from: ev.from, k, ...(screen.prompt ? { app: st.app, fromApp: was && was.app } : {}) };
+      if (t >= t0 + 0.7 * k) st.press = t0 + 0.7 * k;
+      if (t >= t0 + 0.75 * k && a.then) { st.app = { ...st.app, ...a.then }; st.appT = t0 + 0.75 * k; }
     }
   }
   // pointer: where it comes from (the previous click target) is kept on the event list

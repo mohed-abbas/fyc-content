@@ -10,6 +10,18 @@ import { screens as screens32, TERMINAL as terminal32, CONSOLE as console32 } fr
 import scenes51 from "./data/5.1.json";
 import timeline51 from "./data/5.1-timeline.json";
 import { INSERTS as inserts51 } from "./ecrans/5.1.mjs";
+import scenes21 from "./data/2.1.json";
+import timeline21 from "./data/2.1-timeline.json";
+import scenes22 from "./data/2.2.json";
+import timeline22 from "./data/2.2-timeline.json";
+import fichiers22 from "./data/2.2-fichiers.json";
+import sorties22 from "./data/2.2-sorties.json";
+import { screens as screens22 } from "./ecrans/2.2.mjs";
+import scenes61 from "./data/6.1.json";
+import timeline61 from "./data/6.1-timeline.json";
+import fichiers61 from "./data/6.1-fichiers.json";
+import sorties61 from "./data/6.1-sorties.json";
+import { screens as screens61 } from "./ecrans/6.1.mjs";
 import { Trailer, total as trailerTotal } from "./trailer/Trailer";
 
 // The trailer. Music: "Soft Ambient Background Music" by HitsLab (Pixabay), one continuous take;
@@ -34,6 +46,11 @@ const TRAILER_EQUIPE = {
 
 const FPS = 30;
 const videos = [
+  { id: "FYC-2-1-architecture-elm", scenes: scenes21, timeline: timeline21, audioDir: "audio/2.1" },
+  { id: "FYC-2-2-todo-elm", scenes: scenes22, timeline: timeline22, audioDir: "audio/2.2",
+    live: { video: "2.2", screens: screens22(fichiers22), terminal: sorties22 } },
+  { id: "FYC-6-1-corrige", scenes: scenes61, timeline: timeline61, audioDir: "audio/6.1",
+    live: { video: "6.1", screens: screens61(fichiers61), terminal: sorties61 } },
   { id: "FYC-3-1-rescript", scenes: scenes31, timeline: timeline31, audioDir: "audio/3.1" },
   { id: "FYC-3-2-todo-rescript", scenes: scenes32, timeline: timeline32, audioDir: "audio/3.2",
     live: { video: "3.2", screens: screens32(fichiers32), terminal: terminal32, consoleLines: console32 } },

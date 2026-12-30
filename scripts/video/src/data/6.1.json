@@ -1,0 +1,3370 @@
+{
+ "video": "6.1",
+ "title": "Corrigé du cas pratique : parties 1 et 2",
+ "width": 1280,
+ "height": 720,
+ "slides": [
+  {
+   "background": "809AEF",
+   "hidden": false,
+   "notes": "Carton de titre · 0:00 – 0:05 · carton fixe, sans voix\n\n(pas de voix)",
+   "items": [
+    {
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "click": 0,
+     "step": 1,
+     "src": "titre-fond.png",
+     "alt": ""
+    },
+    {
+     "type": "roundRect",
+     "x": 1077,
+     "y": 56,
+     "w": 133,
+     "h": 102,
+     "click": 0,
+     "step": 1,
+     "radius": 0.1568627450980392,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "image",
+     "x": 1097,
+     "y": 72,
+     "w": 92.85,
+     "h": 70,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 150,
+     "w": 316.8,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Cas pratique · La Todo List"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.5,
+     "fill": "F5EDE1"
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 214,
+     "w": 400,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6.1"
+      }
+     ],
+     "size": 72,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 326,
+     "w": 820,
+     "h": 200,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Corrigé : parties 1 et 2"
+      }
+     ],
+     "size": 43.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 540,
+     "w": 600,
+     "h": 32,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Iles Asma · ESGI Paris"
+      }
+     ],
+     "size": 18,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 610,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 154,
+     "y": 610,
+     "w": 112,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ReScript",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F6B8A6",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 278,
+     "y": 610,
+     "w": 130,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "TypeScript",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F3D27E",
+     "line": "292521",
+     "lineWidth": 1.1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 1 · 0:05 – 0:45 · clics : les cinq règles, dans l'ordre de la voix\n\n[diapositive 1] Voici le corrigé des parties 1 et 2 du cas pratique. Si vous n'avez pas encore rendu votre travail, arrêtez la vidéo ici. Rappel des cinq règles, communes aux deux langages.\n\n[clic] Une tâche archivée ne bascule pas.\n\n[clic] Seule une tâche faite s'archive.\n\n[clic] Toutes cache les archivées.\n\n[clic] Le résumé compte les tâches actives.\n\n[clic] Et un titre vide ou déjà présent est refusé. On commence par Elm.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "LE CAS PRATIQUE"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Les règles à respecter"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1144,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1169,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 172,
+     "w": 900,
+     "h": 66,
+     "click": 1,
+     "step": 1,
+     "radius": 0.21212121212121213,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 90,
+     "y": 185,
+     "w": 40,
+     "h": 40,
+     "click": 1,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 90,
+     "y": 185,
+     "w": 40,
+     "h": 40,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 148,
+     "y": 172,
+     "w": 806,
+     "h": 66,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un clic bascule entre Active et Faite ; une tâche archivée ne bascule pas."
+      }
+     ],
+     "size": 15,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 250,
+     "w": 900,
+     "h": 66,
+     "click": 2,
+     "step": 1,
+     "radius": 0.21212121212121213,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 90,
+     "y": 263,
+     "w": 40,
+     "h": 40,
+     "click": 2,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 90,
+     "y": 263,
+     "w": 40,
+     "h": 40,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 148,
+     "y": 250,
+     "w": 806,
+     "h": 66,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Seule une tâche faite s'archive ; restaurer la remet en Active."
+      }
+     ],
+     "size": 15,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 328,
+     "w": 900,
+     "h": 66,
+     "click": 3,
+     "step": 1,
+     "radius": 0.21212121212121213,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 90,
+     "y": 341,
+     "w": 40,
+     "h": 40,
+     "click": 3,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 90,
+     "y": 341,
+     "w": 40,
+     "h": 40,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 148,
+     "y": 328,
+     "w": 806,
+     "h": 66,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "« Toutes » n'affiche pas les archivées ; « Archivées » n'affiche qu'elles."
+      }
+     ],
+     "size": 15,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 406,
+     "w": 900,
+     "h": 66,
+     "click": 4,
+     "step": 1,
+     "radius": 0.21212121212121213,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 90,
+     "y": 419,
+     "w": 40,
+     "h": 40,
+     "click": 4,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 90,
+     "y": 419,
+     "w": 40,
+     "h": 40,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 148,
+     "y": 406,
+     "w": 806,
+     "h": 66,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Résumé : « Aucune tâche restante », « 1 tâche restante », « 3 tâches restantes »."
+      }
+     ],
+     "size": 15,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 484,
+     "w": 900,
+     "h": 66,
+     "click": 5,
+     "step": 1,
+     "radius": 0.21212121212121213,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 90,
+     "y": 497,
+     "w": 40,
+     "h": 40,
+     "click": 5,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 90,
+     "y": 497,
+     "w": 40,
+     "h": 40,
+     "click": 5,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 148,
+     "y": 484,
+     "w": 806,
+     "h": 66,
+     "click": 5,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Titre vide ou déjà présent refusé ; titre enregistré sans espaces autour."
+      }
+     ],
+     "size": 15,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 1000,
+     "y": 190,
+     "w": 208,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Partie 1 · Elm · 7 pts",
+       "bold": true,
+       "size": 12.75
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 1000,
+     "y": 244,
+     "w": 208,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Partie 2 · ReScript · 6 pts",
+       "bold": true,
+       "size": 12
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F6B8A6",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6.1 · Corrigé du cas pratique : parties 1 et 2"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 2 · 0:45 – 3:20 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 2] On part du code de la vidéo 2.2 : le statut Archivée existe, mais rien ne permet d'y arriver.\n\n[geste : écrire archiver sous basculer] La règle tient dans une fonction pure. archiver prend un statut et renvoie le nouveau : une tâche active reste active, une tâche faite devient archivée, une archivée le reste.\n\n[geste : coller restaurer] restaurer fait l'inverse. Trois branches à chaque fois, et aucun tiret bas : si un quatrième statut apparaît un jour, ces fonctions refuseront de compiler.\n\n[geste : ajouter Archiver Int et Restaurer Int au type Msg, compiler] J'ajoute les deux messages, et je compile avant d'écrire leurs branches. C'était la question 5.\n\n[geste : montrer le message d'erreur] Le compilateur liste les deux messages manquants. Le tiret bas veut dire « quel que soit l'identifiant ». Dans le compte rendu, on attendait ce message et deux idées : le cas manquant, et une erreur détectée à la compilation, pas chez l'utilisateur.\n\n[geste : coller modifierStatut et les deux branches dans update] Pour les branches, je généralise basculerSi : modifierStatut applique une fonction au statut d'une tâche. Basculer, Archiver et Restaurer l'utilisent toutes les trois.\n\n[geste : coller actions et l'utiliser dans vueTache, compiler, recharger] Dans la vue, les boutons dépendent du statut, avec encore un case exhaustif. Je compile, je recharge.\n\n[geste : cliquer sur Archiver pour « Réviser Elm »] Réviser Elm est déjà faite : elle a son bouton Archiver. J'archive. Elle passe à Archivée, avec un bouton Restaurer. Elle reste visible pour l'instant : le filtre, c'est l'étape suivante.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 2 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Archiver et restaurer"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichier : cas-pratique/depart/partie1-elm"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Écrire archiver sous basculer"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Coller restaurer"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter Archiver Int et Restaurer Int au type Msg, compiler"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Montrer le message d'erreur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 462,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "5"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 466,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Coller modifierStatut et les deux branches dans update"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 522,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 526,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Coller actions et l'utiliser dans vueTache, compiler, recharger"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 582,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 582,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "7"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 586,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Cliquer sur Archiver pour « Réviser Elm »"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 3 · 3:20 – 4:40 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 3] La suite est dans le corrigé. Le filtre d'abord : un cas Archivees de plus, et Toutes veut maintenant dire « tout sauf les archivées ».\n\n[geste : surligner peutAjouter] peutAjouter nettoie le titre, le met en minuscules, et vérifie qu'il n'est ni vide ni déjà présent. La branche Ajouter enregistre le titre nettoyé.\n\n[geste : surligner resume] Le résumé compte les tâches actives, puis fait un case sur le nombre : zéro, un, ou n'importe quel autre. Le dernier cas, n, est une variable : c'est la seule façon d'écrire « tous les autres entiers ».\n\n[geste : compiler le corrigé, l'ouvrir ; ajouter « faire les courses » ; archiver « Réviser Elm » ; filtre Archivées ; Restaurer ; filtre Toutes] Vérifions. Faire les courses, en minuscules : refusé. J'archive Réviser Elm : elle quitte Toutes et apparaît dans Archivées. Je la restaure, et le résumé passe à deux tâches restantes.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 3 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le filtre, le résumé et les titres refusés"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichier : cas-pratique/corrige/partie1-elm/src/Main.elm"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Surligner peutAjouter"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Surligner resume"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Compiler le corrigé, l'ouvrir ; ajouter « faire les courses » ; archiver « Réviser Elm » ; filtre Archivées ; Restaurer ; filtre Toutes"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 4 · 4:40 – 5:20 · clics : une erreur et sa correction à la fois\n\n[diapositive 4] Quatre erreurs reviennent souvent dans la partie 1.\n\n[clic] Un tiret bas dans archiver. Le programme marche aujourd'hui, mais il perd la protection du compilateur : c'est pour cela que l'énoncé l'interdisait.\n\n[clic] Le filtre Toutes qui affiche encore les tâches archivées : la règle 3 n'est pas appliquée.\n\n[clic] Un résumé qui compte toutes les tâches, ou qui écrit « 1 tâches restantes ».\n\n[clic] Et un titre comparé avant d'être nettoyé, ou enregistré avec ses espaces.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "PARTIE 1 · ELM"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Les erreurs fréquentes"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1144,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1168,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 176,
+     "w": 552,
+     "h": 96,
+     "click": 1,
+     "step": 1,
+     "radius": 0.14583333333333334,
+     "fill": "F6D9CF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 176,
+     "w": 510,
+     "h": 96,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un "
+      },
+      {
+       "text": "_ ->",
+       "font": "Roboto Mono",
+       "size": 14.25
+      },
+      {
+       "text": " dans archiver"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "line",
+     "x": 636,
+     "y": 224,
+     "w": 32,
+     "h": 0.01,
+     "click": 1,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 680,
+     "y": 176,
+     "w": 528,
+     "h": 96,
+     "click": 1,
+     "step": 1,
+     "radius": 0.14583333333333334,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 704,
+     "y": 176,
+     "w": 486,
+     "h": 96,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Une branche par statut : le compilateur protège les évolutions"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 286,
+     "w": 552,
+     "h": 96,
+     "click": 2,
+     "step": 1,
+     "radius": 0.14583333333333334,
+     "fill": "F6D9CF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 286,
+     "w": 510,
+     "h": 96,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "« Toutes » affiche encore les archivées"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "line",
+     "x": 636,
+     "y": 334,
+     "w": 32,
+     "h": 0.01,
+     "click": 2,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 680,
+     "y": 286,
+     "w": 528,
+     "h": 96,
+     "click": 2,
+     "step": 1,
+     "radius": 0.14583333333333334,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 704,
+     "y": 286,
+     "w": 486,
+     "h": 96,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "tache.statut /= Archivee",
+       "font": "Roboto Mono",
+       "size": 13.5
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 396,
+     "w": 552,
+     "h": 96,
+     "click": 3,
+     "step": 1,
+     "radius": 0.14583333333333334,
+     "fill": "F6D9CF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 396,
+     "w": 510,
+     "h": 96,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "« 1 tâches restantes », ou toutes les tâches comptées"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "line",
+     "x": 636,
+     "y": 444,
+     "w": 32,
+     "h": 0.01,
+     "click": 3,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 680,
+     "y": 396,
+     "w": 528,
+     "h": 96,
+     "click": 3,
+     "step": 1,
+     "radius": 0.14583333333333334,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 704,
+     "y": 396,
+     "w": 486,
+     "h": 96,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un "
+      },
+      {
+       "text": "case",
+       "font": "Roboto Mono",
+       "size": 14.25
+      },
+      {
+       "text": " sur le nombre de tâches actives"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 506,
+     "w": 552,
+     "h": 96,
+     "click": 4,
+     "step": 1,
+     "radius": 0.14583333333333334,
+     "fill": "F6D9CF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 506,
+     "w": 510,
+     "h": 96,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Doublon comparé avant le nettoyage, ou titre enregistré avec ses espaces"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "line",
+     "x": 636,
+     "y": 554,
+     "w": 32,
+     "h": 0.01,
+     "click": 4,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 680,
+     "y": 506,
+     "w": 528,
+     "h": 96,
+     "click": 4,
+     "step": 1,
+     "radius": 0.14583333333333334,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 704,
+     "y": 506,
+     "w": 486,
+     "h": 96,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Nettoyer d'abord, enregistrer le titre nettoyé"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6.1 · Corrigé du cas pratique : parties 1 et 2"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 5 · 5:20 – 6:55 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 5] Partie 2 : la même logique en ReScript. Dans le projet de départ, la première compilation affiche l'avertissement 8.\n\n[geste : lancer npx rescript dans depart/partie2-rescript] Le switch de libelle oublie Archivee. Contrairement à Elm, ReScript compile quand même, et le JavaScript produit lèverait une exception le jour où une tâche archivée s'affiche.\n\n[geste : ajouter la branche Archivee, puis la ligne warnings dans rescript.json] Je corrige la branche. Puis, comme le demandait la question 3, je rends cet avertissement bloquant pour toute l'équipe : dans rescript.json, l'avertissement 8 devient une erreur.\n\n[geste : retirer la branche, recompiler, montrer l'échec, remettre la branche] Je retire la branche pour vérifier : cette fois, la compilation échoue. On a obtenu le comportement d'Elm, par un réglage du projet.\n\n[geste : ouvrir corrige/partie2-rescript/src/Taches.res] Dans le corrigé, Taches.res contient le modèle et les fonctions pures : archiver, restaurer, visible, peutAjouter. La syntaxe change, la logique est celle d'Elm, et chaque switch a une branche par cas. Aucune ligne de React ici.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 5 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Taches.res et l'avertissement 8"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichier : cas-pratique/depart/partie2-rescript"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Lancer npx rescript dans depart/partie2-rescript"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ajouter la branche Archivee, puis la ligne warnings dans rescript.json"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 342,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 346,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Retirer la branche, recompiler, montrer l'échec, remettre la branche"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 402,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "4"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 406,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Ouvrir corrige/partie2-rescript/src/Taches.res"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "292521",
+   "hidden": true,
+   "notes": "Écran 6 · 6:55 – 8:10 · ÉCRAN DE CODE · enregistré à part (OBS, QuickTime) · voix et gestes ci-dessous\n\n[écran 6] Le composant. En haut, le binding vers la fonction JavaScript existante. external déclare son nom, son fichier, et surtout son type : un entier, deux textes, et elle renvoie un texte.\n\nAttention : ReScript ne peut pas vérifier ce type, puisque la fonction est écrite en JavaScript. Il vous croit sur parole. Un binding est une promesse : écrivez-le avec soin, et gardez-le court.\n\n[geste : surligner le type action et le reducteur] Les actions forment un variant, comme Msg en Elm, et le reducer joue le rôle de update. Pour ajouter une tâche, on crée un nouveau tableau : jamais de push. useReducer relie le tout à React, et le résumé appelle pluraliser.\n\n[geste : lancer npx vite, ouvrir localhost:5173, refaire le scénario de l'écran 3] Je lance l'application. Même scénario qu'en Elm : doublon refusé, archivage, restauration, résumé. Même comportement.",
+   "items": [
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 62,
+     "w": 22,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "fill": "E5533D",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 106,
+     "y": 58,
+     "w": 900,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ÉCRAN DE CODE 6 · ENREGISTRÉ À PART"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 104,
+     "w": 1136,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "App.res"
+      }
+     ],
+     "size": 31.5,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 172,
+     "w": 1136,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Fichier : cas-pratique/corrige/partie2-rescript/src/App.res"
+      }
+     ],
+     "size": 14.25,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 222,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 226,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Surligner le type action et le reducteur"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "ellipse",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 282,
+     "w": 38,
+     "h": 38,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 12.825000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 128,
+     "y": 286,
+     "w": 1080,
+     "h": 54,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Lancer npx vite, ouvrir localhost:5173, refaire le scénario de l'écran 3"
+      }
+     ],
+     "size": 15,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 652,
+     "w": 1136,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Diapositive masquée, sautée pendant le diaporama : repère de montage. Le texte à dire est dans les notes et dans le storyboard."
+      }
+     ],
+     "size": 12,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 7 · 8:10 – 8:40 · clics : une erreur et sa correction à la fois\n\n[diapositive 7] Trois erreurs fréquentes en partie 2.\n\n[clic] Un push dans le reducer. Le tableau est modifié en place, React compare l'ancien et le nouveau, les trouve identiques, et n'affiche rien.\n\n[clic] Un binding mal typé. Le compilateur fait confiance à votre déclaration, et l'erreur n'apparaît qu'à l'exécution.\n\n[clic] Et un tiret bas dans un switch, qui rend l'avertissement 8 muet.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "PARTIE 2 · RESCRIPT"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Les erreurs fréquentes"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1144,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1168,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1192,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 186,
+     "w": 552,
+     "h": 110,
+     "click": 1,
+     "step": 1,
+     "radius": 0.12727272727272726,
+     "fill": "F6D9CF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 186,
+     "w": 510,
+     "h": 110,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Array.push",
+       "font": "Roboto Mono",
+       "size": 14.25
+      },
+      {
+       "text": " dans le reducer : React ne voit pas le changement"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "line",
+     "x": 636,
+     "y": 241,
+     "w": 32,
+     "h": 0.01,
+     "click": 1,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 680,
+     "y": 186,
+     "w": 528,
+     "h": 110,
+     "click": 1,
+     "step": 1,
+     "radius": 0.12727272727272726,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 704,
+     "y": 186,
+     "w": 486,
+     "h": 110,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Toujours renvoyer un nouveau tableau"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 310,
+     "w": 552,
+     "h": 110,
+     "click": 2,
+     "step": 1,
+     "radius": 0.12727272727272726,
+     "fill": "F6D9CF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 310,
+     "w": 510,
+     "h": 110,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un binding mal typé ("
+      },
+      {
+       "text": "float",
+       "font": "Roboto Mono",
+       "size": 14.25
+      },
+      {
+       "text": " au lieu de "
+      },
+      {
+       "text": "int",
+       "font": "Roboto Mono",
+       "size": 14.25
+      },
+      {
+       "text": ", un argument oublié)"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "line",
+     "x": 636,
+     "y": 365,
+     "w": 32,
+     "h": 0.01,
+     "click": 2,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 680,
+     "y": 310,
+     "w": 528,
+     "h": 110,
+     "click": 2,
+     "step": 1,
+     "radius": 0.12727272727272726,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 704,
+     "y": 310,
+     "w": 486,
+     "h": 110,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le compilateur le croit : l'erreur n'apparaît qu'à l'exécution"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 434,
+     "w": 552,
+     "h": 110,
+     "click": 3,
+     "step": 1,
+     "radius": 0.12727272727272726,
+     "fill": "F6D9CF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 434,
+     "w": 510,
+     "h": 110,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "| _ =>",
+       "font": "Roboto Mono",
+       "size": 14.25
+      },
+      {
+       "text": " dans un switch sur le statut"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "line",
+     "x": 636,
+     "y": 489,
+     "w": 32,
+     "h": 0.01,
+     "click": 3,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 680,
+     "y": 434,
+     "w": 528,
+     "h": 110,
+     "click": 3,
+     "step": 1,
+     "radius": 0.12727272727272726,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 704,
+     "y": 434,
+     "w": 486,
+     "h": 110,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Une branche par cas, et l'avertissement 8 en erreur ("
+      },
+      {
+       "text": "\"+8\"",
+       "font": "Roboto Mono",
+       "size": 13.5
+      },
+      {
+       "text": ")"
+      }
+     ],
+     "size": 14.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6.1 · Corrigé du cas pratique : parties 1 et 2"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 8 · 8:40 – 9:15 · clic : le bandeau de la vidéo suivante\n\n[diapositive 8] À retenir. Les règles métier s'écrivent en fonctions pures, sans branche par défaut : le compilateur protège ainsi le code quand il évolue. Elm refuse un cas oublié ; ReScript l'avertit, et un réglage le rend bloquant. Et un binding vers du JavaScript est une promesse que le compilateur ne vérifie pas.\n\n[clic] Dans la vidéo suivante, Wilson corrige la partie 3 : la même Todo List en TypeScript, et la grille de comparaison.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6.1 · À RETENIR"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Des règles, des fonctions pures"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 176,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 176,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Les règles métier s'écrivent en fonctions pures, sans branche par défaut."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 294,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 324,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 324,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 294,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm refuse le cas oublié ; ReScript l'avertit, et un réglage le rend bloquant."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 412,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 442,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 442,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 412,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un binding vers du JavaScript est une promesse de type que le compilateur ne vérifie pas."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 548,
+     "w": 1136,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "radius": 0.21052631578947367,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 548,
+     "w": 300,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Vidéo suivante"
+      }
+     ],
+     "size": 16.5,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 400,
+     "y": 548,
+     "w": 782,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6.2 · Corrigé : partie 3 (TypeScript)"
+      }
+     ],
+     "size": 18.75,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "right",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "6.1 · Corrigé du cas pratique : parties 1 et 2"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  }
+ ],
+ "script": {
+  "video": "6.1",
+  "title": "Corrigé du cas pratique : parties 1 et 2",
+  "meta": {
+   "Chapitre": "6 · Cas pratique",
+   "Intervenant": "Iles Asma",
+   "Durée visée": "environ 9:15 (≈ 840 mots de voix, plus le temps de frappe et de compilation)",
+   "Type": "Live coding, encadré par quatre diapositives",
+   "Vient après": "Le dépôt du cas pratique (la vidéo s'ouvre dès que l'apprenant a envoyé son devoir)",
+   "Annonce": "6.2 Corrigé du cas pratique : partie 3 (Wilson San)",
+   "Objectif pour l'apprenant": "Comparer sa copie à une solution commentée, comprendre les erreurs les plus fréquentes, et voir la même logique écrite en Elm puis en ReScript."
+  },
+  "seqs": [
+   {
+    "n": 1,
+    "title": "Ce qu'on corrige"
+   },
+   {
+    "n": 2,
+    "title": "Partie 1 : archiver et restaurer"
+   },
+   {
+    "n": 3,
+    "title": "Partie 1 : filtre, résumé, titres"
+   },
+   {
+    "n": 4,
+    "title": "Les erreurs fréquentes en Elm"
+   },
+   {
+    "n": 5,
+    "title": "Partie 2 : le modèle en ReScript"
+   },
+   {
+    "n": 6,
+    "title": "Partie 2 : le composant et le binding"
+   },
+   {
+    "n": 7,
+    "title": "Les erreurs fréquentes en ReScript"
+   },
+   {
+    "n": 8,
+    "title": "À retenir"
+   }
+  ],
+  "slides": [
+   {
+    "id": 0,
+    "seq": 0,
+    "kind": "slide",
+    "title": "Carton de titre",
+    "screen": "",
+    "voice": [],
+    "words": 0,
+    "clicks": 0,
+    "gestes": [],
+    "codes": 0,
+    "d": 5,
+    "start": 0
+   },
+   {
+    "id": 1,
+    "seq": 1,
+    "kind": "slide",
+    "title": "Les règles à respecter",
+    "screen": "Les cinq règles de l'énoncé, en cartes numérotées, une par clic :\n1. Un clic bascule entre Active et Faite ; une tâche archivée ne bascule pas.\n2. Seule une tâche faite s'archive ; restaurer la remet en Active.\n3. « Toutes » n'affiche pas les archivées ; « Archivées » n'affiche qu'elles.\n4. Résumé : « Aucune tâche restante », « 1 tâche restante », « 3 tâches restantes ».\n5. Titre vide ou déjà présent refusé ; titre enregistré sans espaces autour.\n\nEn bas à droite, deux chips : « Partie 1 · Elm · 7 pts » et « Partie 2 · ReScript · 6 pts ».",
+    "voice": [
+     "[diapositive 1] Voici le corrigé des parties 1 et 2 du cas pratique. Si vous n'avez pas encore rendu votre travail, arrêtez la vidéo ici. Rappel des cinq règles, communes aux deux langages.",
+     "[clic] Une tâche archivée ne bascule pas.",
+     "[clic] Seule une tâche faite s'archive.",
+     "[clic] Toutes cache les archivées.",
+     "[clic] Le résumé compte les tâches actives.",
+     "[clic] Et un titre vide ou déjà présent est refusé. On commence par Elm."
+    ],
+    "words": 65,
+    "clicks": 5,
+    "gestes": [],
+    "codes": 0,
+    "d": 40,
+    "start": 5
+   },
+   {
+    "id": 2,
+    "seq": 2,
+    "kind": "ecran",
+    "title": "Archiver et restaurer",
+    "screen": "Dossier : `cas-pratique/depart/partie1-elm`. On écrit `archiver` sous `basculer`, puis on colle `restaurer` :\n\n```elm\narchiver : Statut -> Statut\narchiver statut =\n    case statut of\n        Active ->\n            Active\n\n        Faite ->\n            Archivee\n\n        Archivee ->\n            Archivee\n\n\nrestaurer : Statut -> Statut\nrestaurer statut =\n    case statut of\n        Active ->\n            Active\n\n        Faite ->\n            Faite\n\n        Archivee ->\n            Active\n```\n\nPuis les deux messages, et la compilation (question 5) :\n\n```elm\n    | Archiver Int\n    | Restaurer Int\n```\n\n```\n-- MISSING PATTERNS ----------------------------------------------- src/Main.elm\n...\nMissing possibilities include:\n\n    Archiver _\n    Restaurer _\n```\n\nOn colle depuis le corrigé `modifierStatut` (qui remplace `basculerSi`), les deux branches, et la fonction de vue `actions` :\n\n```elm\nactions : Tache -> List (Html Msg)\nactions tache =\n    case tache.statut of\n        Active ->\n            []\n\n        Faite ->\n            [ button [ onClick (Archiver tache.id) ] [ text \"Archiver\" ] ]\n\n        Archivee ->\n            [ button [ onClick (Restaurer tache.id) ] [ text \"Restaurer\" ] ]\n```",
+    "voice": [
+     "[écran 2] On part du code de la vidéo 2.2 : le statut Archivée existe, mais rien ne permet d'y arriver.",
+     "[geste : écrire archiver sous basculer] La règle tient dans une fonction pure. archiver prend un statut et renvoie le nouveau : une tâche active reste active, une tâche faite devient archivée, une archivée le reste.",
+     "[geste : coller restaurer] restaurer fait l'inverse. Trois branches à chaque fois, et aucun tiret bas : si un quatrième statut apparaît un jour, ces fonctions refuseront de compiler.",
+     "[geste : ajouter Archiver Int et Restaurer Int au type Msg, compiler] J'ajoute les deux messages, et je compile avant d'écrire leurs branches. C'était la question 5.",
+     "[geste : montrer le message d'erreur] Le compilateur liste les deux messages manquants. Le tiret bas veut dire « quel que soit l'identifiant ». Dans le compte rendu, on attendait ce message et deux idées : le cas manquant, et une erreur détectée à la compilation, pas chez l'utilisateur.",
+     "[geste : coller modifierStatut et les deux branches dans update] Pour les branches, je généralise basculerSi : modifierStatut applique une fonction au statut d'une tâche. Basculer, Archiver et Restaurer l'utilisent toutes les trois.",
+     "[geste : coller actions et l'utiliser dans vueTache, compiler, recharger] Dans la vue, les boutons dépendent du statut, avec encore un case exhaustif. Je compile, je recharge.",
+     "[geste : cliquer sur Archiver pour « Réviser Elm »] Réviser Elm est déjà faite : elle a son bouton Archiver. J'archive. Elle passe à Archivée, avec un bouton Restaurer. Elle reste visible pour l'instant : le filtre, c'est l'étape suivante."
+    ],
+    "words": 203,
+    "clicks": 0,
+    "gestes": [
+     "écrire archiver sous basculer",
+     "coller restaurer",
+     "ajouter Archiver Int et Restaurer Int au type Msg, compiler",
+     "montrer le message d'erreur",
+     "coller modifierStatut et les deux branches dans update",
+     "coller actions et l'utiliser dans vueTache, compiler, recharger",
+     "cliquer sur Archiver pour « Réviser Elm »"
+    ],
+    "codes": 4,
+    "d": 155,
+    "start": 45
+   },
+   {
+    "id": 3,
+    "seq": 3,
+    "kind": "ecran",
+    "title": "Le filtre, le résumé et les titres refusés",
+    "screen": "Fichier : `cas-pratique/corrige/partie1-elm/src/Main.elm`.\n\n```elm\n        Toutes ->\n            tache.statut /= Archivee\n        ...\n        Archivees ->\n            tache.statut == Archivee\n```\n\n```elm\npeutAjouter : String -> List Tache -> Bool\npeutAjouter titre taches =\n    let\n        propre =\n            String.toLower (String.trim titre)\n    in\n    propre /= \"\" && not (List.any (\\tache -> String.toLower tache.titre == propre) taches)\n\n\nresume : List Tache -> String\nresume taches =\n    case List.length (List.filter (\\tache -> tache.statut == Active) taches) of\n        0 ->\n            \"Aucune tâche restante\"\n\n        1 ->\n            \"1 tâche restante\"\n\n        n ->\n            String.fromInt n ++ \" tâches restantes\"\n```",
+    "voice": [
+     "[écran 3] La suite est dans le corrigé. Le filtre d'abord : un cas Archivees de plus, et Toutes veut maintenant dire « tout sauf les archivées ».",
+     "[geste : surligner peutAjouter] peutAjouter nettoie le titre, le met en minuscules, et vérifie qu'il n'est ni vide ni déjà présent. La branche Ajouter enregistre le titre nettoyé.",
+     "[geste : surligner resume] Le résumé compte les tâches actives, puis fait un case sur le nombre : zéro, un, ou n'importe quel autre. Le dernier cas, n, est une variable : c'est la seule façon d'écrire « tous les autres entiers ».",
+     "[geste : compiler le corrigé, l'ouvrir ; ajouter « faire les courses » ; archiver « Réviser Elm » ; filtre Archivées ; Restaurer ; filtre Toutes] Vérifions. Faire les courses, en minuscules : refusé. J'archive Réviser Elm : elle quitte Toutes et apparaît dans Archivées. Je la restaure, et le résumé passe à deux tâches restantes."
+    ],
+    "words": 119,
+    "clicks": 0,
+    "gestes": [
+     "surligner peutAjouter",
+     "surligner resume",
+     "compiler le corrigé, l'ouvrir ; ajouter « faire les courses » ; archiver « Réviser Elm » ; filtre Archivées ; Restaurer ; filtre Toutes"
+    ],
+    "codes": 2,
+    "d": 80,
+    "start": 200
+   },
+   {
+    "id": 4,
+    "seq": 4,
+    "kind": "slide",
+    "title": "Partie 1 : les erreurs fréquentes",
+    "screen": "Quatre lignes, une par clic, chacune avec le petit extrait fautif à gauche et la correction à droite :\n1. `_ -> statut` dans `archiver` → une branche par statut.\n2. « Toutes » affiche encore les archivées → `tache.statut /= Archivee`.\n3. « 1 tâches restantes » ou compte de toutes les tâches → un `case` sur le nombre de tâches actives.\n4. Doublon détecté avant `String.trim`, ou titre enregistré avec ses espaces → nettoyer d'abord, enregistrer le titre nettoyé.",
+    "voice": [
+     "[diapositive 4] Quatre erreurs reviennent souvent dans la partie 1.",
+     "[clic] Un tiret bas dans archiver. Le programme marche aujourd'hui, mais il perd la protection du compilateur : c'est pour cela que l'énoncé l'interdisait.",
+     "[clic] Le filtre Toutes qui affiche encore les tâches archivées : la règle 3 n'est pas appliquée.",
+     "[clic] Un résumé qui compte toutes les tâches, ou qui écrit « 1 tâches restantes ».",
+     "[clic] Et un titre comparé avant d'être nettoyé, ou enregistré avec ses espaces."
+    ],
+    "words": 74,
+    "clicks": 4,
+    "gestes": [],
+    "codes": 0,
+    "d": 40,
+    "start": 280
+   },
+   {
+    "id": 5,
+    "seq": 5,
+    "kind": "ecran",
+    "title": "Taches.res et l'avertissement 8",
+    "screen": "Dossier : `cas-pratique/depart/partie2-rescript`, puis `cas-pratique/corrige/partie2-rescript`.\n\n```\n  Warning number 8\n  .../src/Taches.res:12:3-15:3\n  ...\n  You forgot to handle a possible case here, for example:\n  | Archivee\n```\n\nOn ajoute la branche, puis dans `rescript.json` :\n\n```json\n  \"warnings\": { \"error\": \"+8\" }\n```\n\nDans le corrigé, `Taches.res` côte à côte avec les fonctions Elm :\n\n```rescript\nlet archiver = statut =>\n  switch statut {\n  | Active => Active\n  | Faite => Archivee\n  | Archivee => Archivee\n  }\n```",
+    "voice": [
+     "[écran 5] Partie 2 : la même logique en ReScript. Dans le projet de départ, la première compilation affiche l'avertissement 8.",
+     "[geste : lancer npx rescript dans depart/partie2-rescript] Le switch de libelle oublie Archivee. Contrairement à Elm, ReScript compile quand même, et le JavaScript produit lèverait une exception le jour où une tâche archivée s'affiche.",
+     "[geste : ajouter la branche Archivee, puis la ligne warnings dans rescript.json] Je corrige la branche. Puis, comme le demandait la question 3, je rends cet avertissement bloquant pour toute l'équipe : dans rescript.json, l'avertissement 8 devient une erreur.",
+     "[geste : retirer la branche, recompiler, montrer l'échec, remettre la branche] Je retire la branche pour vérifier : cette fois, la compilation échoue. On a obtenu le comportement d'Elm, par un réglage du projet.",
+     "[geste : ouvrir corrige/partie2-rescript/src/Taches.res] Dans le corrigé, Taches.res contient le modèle et les fonctions pures : archiver, restaurer, visible, peutAjouter. La syntaxe change, la logique est celle d'Elm, et chaque switch a une branche par cas. Aucune ligne de React ici."
+    ],
+    "words": 133,
+    "clicks": 0,
+    "gestes": [
+     "lancer npx rescript dans depart/partie2-rescript",
+     "ajouter la branche Archivee, puis la ligne warnings dans rescript.json",
+     "retirer la branche, recompiler, montrer l'échec, remettre la branche",
+     "ouvrir corrige/partie2-rescript/src/Taches.res"
+    ],
+    "codes": 3,
+    "d": 95,
+    "start": 320
+   },
+   {
+    "id": 6,
+    "seq": 6,
+    "kind": "ecran",
+    "title": "App.res",
+    "screen": "Fichier : `cas-pratique/corrige/partie2-rescript/src/App.res`.\n\n```rescript\n@module(\"./outils.js\")\nexternal pluraliser: (int, string, string) => string = \"pluraliser\"\n```\n\n```rescript\ntype action =\n  | Ajouter(string)\n  | Basculer(int)\n  | Supprimer(int)\n  | Archiver(int)\n  | Restaurer(int)\n```\n\n```rescript\nlet (etat, envoyer) = React.useReducer(reducteur, initial)\n```",
+    "voice": [
+     "[écran 6] Le composant. En haut, le binding vers la fonction JavaScript existante. external déclare son nom, son fichier, et surtout son type : un entier, deux textes, et elle renvoie un texte.",
+     "Attention : ReScript ne peut pas vérifier ce type, puisque la fonction est écrite en JavaScript. Il vous croit sur parole. Un binding est une promesse : écrivez-le avec soin, et gardez-le court.",
+     "[geste : surligner le type action et le reducteur] Les actions forment un variant, comme Msg en Elm, et le reducer joue le rôle de update. Pour ajouter une tâche, on crée un nouveau tableau : jamais de push. useReducer relie le tout à React, et le résumé appelle pluraliser.",
+     "[geste : lancer npx vite, ouvrir localhost:5173, refaire le scénario de l'écran 3] Je lance l'application. Même scénario qu'en Elm : doublon refusé, archivage, restauration, résumé. Même comportement."
+    ],
+    "words": 120,
+    "clicks": 0,
+    "gestes": [
+     "surligner le type action et le reducteur",
+     "lancer npx vite, ouvrir localhost:5173, refaire le scénario de l'écran 3"
+    ],
+    "codes": 3,
+    "d": 75,
+    "start": 415
+   },
+   {
+    "id": 7,
+    "seq": 7,
+    "kind": "slide",
+    "title": "Partie 2 : les erreurs fréquentes",
+    "screen": "Trois lignes, une par clic :\n1. `Array.push` dans le reducer → React ne voit pas le changement : toujours renvoyer un nouveau tableau.\n2. Un binding mal typé (`float` au lieu de `int`, un argument oublié) → le compilateur le croit ; l'erreur n'apparaît qu'à l'exécution.\n3. `| _ =>` dans un `switch` sur le statut → une branche par cas, et l'avertissement 8 en erreur.",
+    "voice": [
+     "[diapositive 7] Trois erreurs fréquentes en partie 2.",
+     "[clic] Un push dans le reducer. Le tableau est modifié en place, React compare l'ancien et le nouveau, les trouve identiques, et n'affiche rien.",
+     "[clic] Un binding mal typé. Le compilateur fait confiance à votre déclaration, et l'erreur n'apparaît qu'à l'exécution.",
+     "[clic] Et un tiret bas dans un switch, qui rend l'avertissement 8 muet."
+    ],
+    "words": 57,
+    "clicks": 3,
+    "gestes": [],
+    "codes": 0,
+    "d": 30,
+    "start": 490
+   },
+   {
+    "id": 8,
+    "seq": 8,
+    "kind": "slide",
+    "title": "À retenir",
+    "screen": "- Les règles métier s'écrivent en fonctions pures, sans branche par défaut : le compilateur protège les évolutions.\n- Elm refuse le cas oublié ; ReScript l'avertit, et un réglage le rend bloquant.\n- Un binding vers du JavaScript est une promesse de type : le compilateur ne la vérifie pas.\n\nAu clic, bandeau charbon : « Vidéo suivante · 6.2 Corrigé : partie 3 (TypeScript) ».",
+    "voice": [
+     "[diapositive 8] À retenir. Les règles métier s'écrivent en fonctions pures, sans branche par défaut : le compilateur protège ainsi le code quand il évolue. Elm refuse un cas oublié ; ReScript l'avertit, et un réglage le rend bloquant. Et un binding vers du JavaScript est une promesse que le compilateur ne vérifie pas.",
+     "[clic] Dans la vidéo suivante, Wilson corrige la partie 3 : la même Todo List en TypeScript, et la grille de comparaison."
+    ],
+    "words": 73,
+    "clicks": 1,
+    "gestes": [],
+    "codes": 0,
+    "d": 35,
+    "start": 520
+   }
+  ],
+  "total": 555
+ }
+}

@@ -1,0 +1,4648 @@
+{
+ "video": "2.1",
+ "title": "L'architecture Elm : Model, Update, View",
+ "width": 1280,
+ "height": 720,
+ "slides": [
+  {
+   "background": "809AEF",
+   "hidden": false,
+   "notes": "Carton de titre · 0:00 – 0:05 · carton fixe, sans voix\n\n(pas de voix)",
+   "items": [
+    {
+     "type": "image",
+     "x": 0,
+     "y": 0,
+     "w": 1280,
+     "h": 720,
+     "click": 0,
+     "step": 1,
+     "src": "titre-fond.png",
+     "alt": ""
+    },
+    {
+     "type": "roundRect",
+     "x": 1077,
+     "y": 56,
+     "w": 133,
+     "h": 102,
+     "click": 0,
+     "step": 1,
+     "radius": 0.1568627450980392,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "image",
+     "x": 1097,
+     "y": 72,
+     "w": 92.85,
+     "h": 70,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 150,
+     "w": 202.4,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Chapitre 2 · Elm"
+      }
+     ],
+     "size": 13.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.5,
+     "fill": "F5EDE1"
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 214,
+     "w": 400,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1"
+      }
+     ],
+     "size": 72,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 326,
+     "w": 820,
+     "h": 200,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 39,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 540,
+     "w": 600,
+     "h": 32,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Iles Asma · ESGI Paris"
+      }
+     ],
+     "size": 18,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 610,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 154,
+     "y": 610,
+     "w": 112,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ReScript",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F6B8A6",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 278,
+     "y": 610,
+     "w": 130,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "TypeScript",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "F3D27E",
+     "line": "292521",
+     "lineWidth": 1.1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 1 · 0:05 – 0:50 · clics : pur, compilé en JavaScript, une seule architecture\n\n[diapositive 1] Au chapitre 1, vous avez vu les idées. Dans ce chapitre, on les applique avec le plus strict des trois langages : Elm.\n\n[clic] Elm est un langage purement fonctionnel. Il n'a ni mutation, ni null, et toutes ses fonctions sont pures.\n\n[clic] Il est conçu pour une seule chose, les interfaces web. Le compilateur produit du JavaScript, que le navigateur exécute.\n\n[clic] Et toutes les applications Elm ont la même structure, imposée par le langage : The Elm Architecture. Quatre pièces, toujours les mêmes. C'est le sujet de cette vidéo.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ELM, EN UNE PHRASE"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un langage, une architecture"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1048,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1073,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1097,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1121,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1145,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1169,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 196,
+     "w": 364,
+     "h": 330,
+     "click": 1,
+     "step": 1,
+     "radius": 0.05454545454545454,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 100,
+     "y": 226,
+     "w": 48,
+     "h": 48,
+     "click": 1,
+     "step": 1,
+     "fill": "A9DCC4",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 100,
+     "y": 226,
+     "w": 48,
+     "h": 48,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 16.200000000000003,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 100,
+     "y": 296,
+     "w": 310,
+     "h": 80,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Purement fonctionnel"
+      }
+     ],
+     "size": 20.25,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "text",
+     "x": 100,
+     "y": 390,
+     "w": 310,
+     "h": 120,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Pas de mutation, pas de null. Toutes les fonctions sont pures."
+      }
+     ],
+     "size": 15,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "roundRect",
+     "x": 458,
+     "y": 196,
+     "w": 364,
+     "h": 330,
+     "click": 2,
+     "step": 1,
+     "radius": 0.05454545454545454,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 486,
+     "y": 226,
+     "w": 48,
+     "h": 48,
+     "click": 2,
+     "step": 1,
+     "fill": "A9DCC4",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 486,
+     "y": 226,
+     "w": 48,
+     "h": 48,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 16.200000000000003,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 486,
+     "y": 296,
+     "w": 310,
+     "h": 80,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Compilé en JavaScript"
+      }
+     ],
+     "size": 20.25,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "text",
+     "x": 486,
+     "y": 390,
+     "w": 310,
+     "h": 120,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le navigateur exécute du JavaScript produit par le compilateur."
+      }
+     ],
+     "size": 15,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "roundRect",
+     "x": 844,
+     "y": 196,
+     "w": 364,
+     "h": 330,
+     "click": 3,
+     "step": 1,
+     "radius": 0.05454545454545454,
+     "fill": "DCE3FB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 872,
+     "y": 226,
+     "w": 48,
+     "h": 48,
+     "click": 3,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 872,
+     "y": 226,
+     "w": 48,
+     "h": 48,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 16.200000000000003,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 872,
+     "y": 296,
+     "w": 310,
+     "h": 80,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Une seule architecture"
+      }
+     ],
+     "size": 20.25,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "text",
+     "x": 872,
+     "y": 390,
+     "w": 310,
+     "h": 120,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "The Elm Architecture : la même structure dans toutes les applications."
+      }
+     ],
+     "size": 15,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 2 · 0:50 – 2:00 · clic 1 : Model · clic 2 : view, la page et le runtime · clic 3 : Msg · clic 4 : update et le retour au modèle\n\n[diapositive 2] Voici le cycle d'une application Elm. Il tient en quatre pièces.\n\n[clic] Tout part du modèle. C'est l'état complet de l'application à un instant donné : ici, la liste des tâches et le texte en cours de saisie.\n\n[clic] La fonction view reçoit ce modèle et décrit la page à afficher. Elle ne touche pas au DOM : elle renvoie une description, et c'est le runtime Elm qui met la page à jour.\n\n[clic] Quand l'utilisateur clique ou tape, la page produit un message. Un message ne fait rien par lui-même : il dit seulement ce qui s'est passé.\n\n[clic] La fonction update reçoit ce message et le modèle actuel, et renvoie le nouveau modèle. Le runtime rappelle alors view, et le cycle recommence.\n\nview et update sont deux fonctions pures. Tout ce qui change l'état passe par un message, et par un seul endroit : update.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "LE CYCLE"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le cycle d'une application Elm"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1048,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1072,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1097,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1121,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1145,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1169,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 80,
+     "y": 330,
+     "w": 240,
+     "h": 116,
+     "click": 1,
+     "step": 1,
+     "radius": 0.13793103448275862,
+     "fill": "DCE3FB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 80,
+     "y": 346,
+     "w": 240,
+     "h": 36,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Model"
+      }
+     ],
+     "size": 21,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 92,
+     "y": 386,
+     "w": 216,
+     "h": 54,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "l'état de l'application, à un instant donné"
+      }
+     ],
+     "size": 12,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 320,
+     "y": 250,
+     "w": 100,
+     "h": 110,
+     "click": 2,
+     "step": 1,
+     "fill": null,
+     "line": "292521",
+     "lineWidth": 2.5,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": true
+    },
+    {
+     "type": "roundRect",
+     "x": 420,
+     "y": 184,
+     "w": 270,
+     "h": 110,
+     "click": 2,
+     "step": 1,
+     "radius": 0.14545454545454545,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 420,
+     "y": 200,
+     "w": 270,
+     "h": 36,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "view"
+      }
+     ],
+     "size": 21,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 432,
+     "y": 240,
+     "w": 246,
+     "h": 48,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Model → Html Msg"
+      }
+     ],
+     "size": 12,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 690,
+     "y": 238,
+     "w": 122,
+     "h": 0.01,
+     "click": 2,
+     "step": 1,
+     "fill": null,
+     "line": "292521",
+     "lineWidth": 2.5,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 820,
+     "y": 174,
+     "w": 360,
+     "h": 170,
+     "click": 2,
+     "step": 1,
+     "radius": 0.08235294117647059,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": "292521",
+     "lineWidth": 1.2,
+     "dash": "solid"
+    },
+    {
+     "type": "roundRect",
+     "x": 820,
+     "y": 174,
+     "w": 360,
+     "h": 34,
+     "click": 2,
+     "step": 1,
+     "radius": 0.4117647058823529,
+     "fill": "E3D9CA",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 836,
+     "y": 185,
+     "w": 12,
+     "h": 12,
+     "click": 2,
+     "step": 1,
+     "fill": "B4492F",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 856,
+     "y": 185,
+     "w": 12,
+     "h": 12,
+     "click": 2,
+     "step": 1,
+     "fill": "F3D27E",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 876,
+     "y": 185,
+     "w": 12,
+     "h": 12,
+     "click": 2,
+     "step": 1,
+     "fill": "2F7A5B",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 820,
+     "y": 214,
+     "w": 360,
+     "h": 40,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "la page"
+      }
+     ],
+     "size": 18,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 840,
+     "y": 262,
+     "w": 320,
+     "h": 60,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Mes tâches · ☐ Faire les courses"
+      }
+     ],
+     "size": 12.75,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 478,
+     "y": 330,
+     "w": 150,
+     "h": 150,
+     "click": 2,
+     "step": 1,
+     "fill": "292521",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 478,
+     "y": 368,
+     "w": 150,
+     "h": 34,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "runtime Elm"
+      }
+     ],
+     "size": 14.25,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 486,
+     "y": 404,
+     "w": 134,
+     "h": 44,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "met à jour le DOM"
+      }
+     ],
+     "size": 10.5,
+     "color": "BDB1A0",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 1000,
+     "y": 344,
+     "w": 0.01,
+     "h": 144,
+     "click": 3,
+     "step": 1,
+     "fill": null,
+     "line": "292521",
+     "lineWidth": 2.5,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "text",
+     "x": 1012,
+     "y": 400,
+     "w": 180,
+     "h": 30,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "clic, saisie…"
+      }
+     ],
+     "size": 12.75,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 870,
+     "y": 496,
+     "w": 260,
+     "h": 110,
+     "click": 3,
+     "step": 1,
+     "radius": 0.14545454545454545,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 870,
+     "y": 512,
+     "w": 260,
+     "h": 36,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Msg"
+      }
+     ],
+     "size": 21,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 882,
+     "y": 552,
+     "w": 236,
+     "h": 48,
+     "click": 3,
+     "step": 1,
+     "runs": [
+      {
+       "text": "ce qui s'est passé"
+      }
+     ],
+     "size": 12,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 698,
+     "y": 550,
+     "w": 172,
+     "h": 0.01,
+     "click": 4,
+     "step": 1,
+     "fill": null,
+     "line": "292521",
+     "lineWidth": 2.5,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": true,
+     "flipV": false
+    },
+    {
+     "type": "roundRect",
+     "x": 420,
+     "y": 496,
+     "w": 270,
+     "h": 110,
+     "click": 4,
+     "step": 1,
+     "radius": 0.14545454545454545,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 420,
+     "y": 512,
+     "w": 270,
+     "h": 36,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "update"
+      }
+     ],
+     "size": 21,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 432,
+     "y": 552,
+     "w": 246,
+     "h": 48,
+     "click": 4,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Msg → Model → Model"
+      }
+     ],
+     "size": 12,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 300,
+     "y": 450,
+     "w": 120,
+     "h": 90,
+     "click": 4,
+     "step": 1,
+     "fill": null,
+     "line": "292521",
+     "lineWidth": 2.5,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": true,
+     "flipV": true
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 3 · 2:00 – 2:55 · clic : le type Tache et le bandeau\n\n[diapositive 3] Commençons par le modèle. C'est un enregistrement Elm, déclaré avec type alias. Il contient tout ce dont l'interface a besoin : la liste des tâches, et le texte du champ de saisie.\n\nLa valeur init donne l'état de départ : une liste vide et un champ vide.\n\n[clic] Une tâche, c'est le type produit du chapitre 1 : un identifiant, un titre et un statut. On garde exactement ces noms pour tout le cours.\n\nUn point important : le modèle ne contient que des données. Pas de fonctions, pas de références au DOM. Si une information est à l'écran, elle vient du modèle.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "LE MODÈLE"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Model : l'état, et seulement l'état"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1048,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1072,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1096,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1121,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1145,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1169,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 196,
+     "w": 600,
+     "h": 348,
+     "click": 0,
+     "step": 1,
+     "radius": 0.04597701149425287,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 234,
+     "w": 548,
+     "h": 300,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "type",
+       "color": "A9BBF5",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "alias",
+       "color": "A9BBF5",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Model",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " =",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "    { taches : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "List",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Tache",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    , saisie : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "String",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    }",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": " ",
+       "breakLine": true
+      },
+      {
+       "text": "init : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Model",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "init =",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "    { taches = []",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "    , saisie = ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "\"\"",
+       "color": "F3D27E",
+       "breakLine": true
+      },
+      {
+       "text": "    }",
+       "color": "F5EDE1",
+       "breakLine": false
+      }
+     ],
+     "size": 15,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.2
+    },
+    {
+     "type": "text",
+     "x": 92,
+     "y": 176,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4"
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 176,
+     "w": 504,
+     "h": 330,
+     "click": 1,
+     "step": 1,
+     "radius": 0.05454545454545454,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 732,
+     "y": 198,
+     "w": 450,
+     "h": 30,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le type produit du chapitre 1"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 732,
+     "y": 246,
+     "w": 448,
+     "h": 230,
+     "click": 1,
+     "step": 1,
+     "radius": 0.05217391304347826,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 758,
+     "y": 272,
+     "w": 396,
+     "h": 194,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "type",
+       "color": "A9BBF5",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "alias",
+       "color": "A9BBF5",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Tache",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " =",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "    { id : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Int",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    , titre : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "String",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    , statut : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Statut",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    }",
+       "color": "F5EDE1",
+       "breakLine": false
+      }
+     ],
+     "size": 16.5,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.3
+    },
+    {
+     "type": "roundRect",
+     "x": 704,
+     "y": 526,
+     "w": 504,
+     "h": 104,
+     "click": 1,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "DCE3FB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 728,
+     "y": 526,
+     "w": 460,
+     "h": 104,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Pas de fonctions, pas de DOM : si une information est à l'écran, elle vient du modèle."
+      }
+     ],
+     "size": 15.75,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 4 · 2:55 – 3:30 · clic 1 : ce que porte chaque message · clic 2 : le rappel du type somme\n\n[diapositive 4] Deuxième pièce : les messages. Le type Msg liste tout ce qui peut arriver dans l'application.\n\n[clic] Ici, deux choses. L'utilisateur tape dans le champ : le message SaisieModifiee transporte le nouveau texte. L'utilisateur valide le formulaire : c'est le message Ajouter.\n\n[clic] Vous avez reconnu un type somme, comme le statut au chapitre 1. Un message est l'un de ces cas, et rien d'autre.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "LES MESSAGES"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Msg : tout ce qui peut arriver"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1048,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1072,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1096,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1120,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1145,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1169,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 210,
+     "w": 620,
+     "h": 190,
+     "click": 0,
+     "step": 1,
+     "radius": 0.08421052631578947,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 248,
+     "w": 568,
+     "h": 142,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "type",
+       "color": "A9BBF5",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Msg",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    = ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "SaisieModifiee",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "String",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    | ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Ajouter",
+       "color": "A9DCC4",
+       "breakLine": false
+      }
+     ],
+     "size": 21,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.3
+    },
+    {
+     "type": "text",
+     "x": 92,
+     "y": 190,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4"
+    },
+    {
+     "type": "line",
+     "x": 700,
+     "y": 286,
+     "w": 44,
+     "h": 0.01,
+     "click": 1,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "text",
+     "x": 756,
+     "y": 268,
+     "w": 452,
+     "h": 44,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "l'utilisateur tape : le message transporte le nouveau texte"
+      }
+     ],
+     "size": 14.25,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 700,
+     "y": 336,
+     "w": 44,
+     "h": 0.01,
+     "click": 1,
+     "step": 1,
+     "fill": null,
+     "line": "6B645B",
+     "lineWidth": 2,
+     "dash": "solid",
+     "arrow": "triangle",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "text",
+     "x": 756,
+     "y": 318,
+     "w": 452,
+     "h": 44,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "l'utilisateur valide le formulaire"
+      }
+     ],
+     "size": 14.25,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 452,
+     "w": 1136,
+     "h": 110,
+     "click": 2,
+     "step": 1,
+     "radius": 0.16363636363636364,
+     "fill": "DCE3FB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 104,
+     "y": 452,
+     "w": 1080,
+     "h": 110,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un type somme, comme "
+      },
+      {
+       "text": "Statut",
+       "font": "Roboto Mono",
+       "size": 18
+      },
+      {
+       "text": " au chapitre 1 : un message est l'un de ces cas, et rien d'autre."
+      }
+     ],
+     "size": 18,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 5 · 3:30 – 4:30 · clic 1 : la mise à jour d'enregistrement · clic 2 : l'exhaustivité\n\n[diapositive 5] Troisième pièce : update. Sa signature dit tout : elle prend un message et le modèle actuel, et renvoie un nouveau modèle. Son corps est un case sur le message, avec une branche par cas.\n\n[clic] Regardez la syntaxe avec la barre verticale. Elle ne modifie pas le modèle : elle crée un nouvel enregistrement, identique sauf pour le champ saisie. L'immuabilité du chapitre 1 n'est pas ici une bonne pratique, c'est la seule façon d'écrire.\n\n[clic] Et comme Msg est un type somme, le compilateur vérifie l'exhaustivité. Si vous ajoutez un message sans écrire sa branche dans update, il refuse de compiler et vous montre le cas manquant. Vous le verrez en direct dans la vidéo suivante.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "UPDATE"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "update : un message, un nouveau modèle"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1048,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1072,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1096,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1120,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1145,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1169,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 190,
+     "w": 800,
+     "h": 433,
+     "click": 0,
+     "step": 1,
+     "radius": 0.03695150115473441,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 228,
+     "w": 748,
+     "h": 385,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "update : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Msg",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " -> ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Model",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " -> ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Model",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "update msg model =",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "    ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "case",
+       "color": "A9BBF5",
+       "breakLine": false
+      },
+      {
+       "text": " msg ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "of",
+       "color": "A9BBF5",
+       "breakLine": true
+      },
+      {
+       "text": "        ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "SaisieModifiee",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " texte ->",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "            { model | saisie = texte }",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": " ",
+       "breakLine": true
+      },
+      {
+       "text": "        ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Ajouter",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " ->",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "            { model",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "                | taches = model.taches ++ [ nouvelleTache model ]",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "                , saisie = ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "\"\"",
+       "color": "F3D27E",
+       "breakLine": true
+      },
+      {
+       "text": "            }",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": " ",
+       "breakLine": true
+      },
+      {
+       "text": "nouvelleTache : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Model",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " -> ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Tache",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "nouvelleTache model =",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "    ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Tache",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " (",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "List",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": ".length model.taches + ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "1",
+       "color": "F3D27E",
+       "breakLine": false
+      },
+      {
+       "text": ") model.saisie ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Active",
+       "color": "A9DCC4",
+       "breakLine": false
+      }
+     ],
+     "size": 13.5,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "text",
+     "x": 92,
+     "y": 170,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4"
+    },
+    {
+     "type": "roundRect",
+     "x": 80,
+     "y": 325.36,
+     "w": 784,
+     "h": 26.84,
+     "click": 1,
+     "step": 1,
+     "radius": 0.2235469448584203,
+     "fill": "2F7A5B",
+     "alpha": 55,
+     "line": null
+    },
+    {
+     "type": "roundRect",
+     "x": 896,
+     "y": 190,
+     "w": 312,
+     "h": 190,
+     "click": 1,
+     "step": 1,
+     "radius": 0.08421052631578947,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 920,
+     "y": 206,
+     "w": 268,
+     "h": 160,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "{ model | … }",
+       "font": "Roboto Mono",
+       "size": 14.25
+      },
+      {
+       "text": " crée un nouvel enregistrement. L'ancien ne change pas."
+      }
+     ],
+     "size": 15,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "roundRect",
+     "x": 896,
+     "y": 400,
+     "w": 312,
+     "h": 210,
+     "click": 2,
+     "step": 1,
+     "radius": 0.0761904761904762,
+     "fill": "FBEFCB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 920,
+     "y": 418,
+     "w": 268,
+     "h": 30,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Un message sans branche ?"
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 920,
+     "y": 456,
+     "w": 268,
+     "h": 140,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le compilateur refuse : "
+      },
+      {
+       "text": "MISSING PATTERNS",
+       "font": "Roboto Mono",
+       "size": 13.5
+      },
+      {
+       "text": ", avec le cas manquant."
+      }
+     ],
+     "size": 14.25,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 6 · 4:30 – 5:35 · clic 1 : Html Msg · clic 2 : le lien entre les événements et le type Msg\n\n[diapositive 6] Quatrième pièce : view. Elle reçoit le modèle et renvoie du HTML. Chaque balise est une fonction Elm, qui prend une liste d'attributs et une liste d'enfants. Il n'y a pas de syntaxe de gabarit à apprendre : c'est du code Elm ordinaire.\n\n[clic] Regardez le type de retour : Html Msg. Il dit que cette page ne peut produire que des messages de type Msg. Si vous branchez un événement sur un message qui n'existe pas, ou qui attend une donnée d'un autre type, le code ne compile pas.\n\n[clic] Les événements font le lien avec update. onInput envoie SaisieModifiee avec le texte tapé. onSubmit envoie Ajouter quand on valide le formulaire. La vue ne change rien elle-même : elle déclare quel message envoyer, et quand.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "VIEW ET HTML MSG"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "view : décrire la page"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1048,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1072,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1096,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1120,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1144,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1169,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 196,
+     "w": 840,
+     "h": 354,
+     "click": 0,
+     "step": 1,
+     "radius": 0.04519774011299435,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 234,
+     "w": 788,
+     "h": 306,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "view : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Model",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " -> ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Html",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Msg",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "view model =",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "    div []",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "        [ h1 [] [ text ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "\"Mes tâches\"",
+       "color": "F3D27E",
+       "breakLine": false
+      },
+      {
+       "text": " ]",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "        , ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Html",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": ".form [ onSubmit ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Ajouter",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " ]",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "            [ input [ value model.saisie, onInput ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "SaisieModifiee",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " ] []",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "            , button [] [ text ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "\"Ajouter\"",
+       "color": "F3D27E",
+       "breakLine": false
+      },
+      {
+       "text": " ]",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "            ]",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "        , ul [] (",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "List",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": ".map vueTache model.taches)",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "        ]",
+       "color": "F5EDE1",
+       "breakLine": false
+      }
+     ],
+     "size": 14.105011933174225,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.3
+    },
+    {
+     "type": "text",
+     "x": 92,
+     "y": 176,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4"
+    },
+    {
+     "type": "roundRect",
+     "x": 940,
+     "y": 196,
+     "w": 268,
+     "h": 170,
+     "click": 1,
+     "step": 1,
+     "radius": 0.09411764705882353,
+     "fill": "DCE3FB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 962,
+     "y": 212,
+     "w": 230,
+     "h": 30,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Html Msg",
+       "font": "Roboto Mono",
+       "size": 15
+      }
+     ],
+     "size": 15,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 962,
+     "y": 250,
+     "w": 230,
+     "h": 110,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Cette page ne peut produire que des messages de type Msg."
+      }
+     ],
+     "size": 14.25,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "roundRect",
+     "x": 940,
+     "y": 396,
+     "w": 268,
+     "h": 130,
+     "click": 2,
+     "step": 1,
+     "radius": 0.09230769230769231,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 956,
+     "y": 416,
+     "w": 236,
+     "h": 100,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "type",
+       "color": "A9BBF5",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Msg",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    = ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "SaisieModifiee",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "String",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "    | ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Ajouter",
+       "color": "A9DCC4",
+       "breakLine": false
+      }
+     ],
+     "size": 10.598802395209582,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.3
+    },
+    {
+     "type": "text",
+     "x": 940,
+     "y": 540,
+     "w": 268,
+     "h": 90,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "onSubmit",
+       "font": "Roboto Mono",
+       "size": 13.5
+      },
+      {
+       "text": " et "
+      },
+      {
+       "text": "onInput",
+       "font": "Roboto Mono",
+       "size": 13.5
+      },
+      {
+       "text": " déclarent quel message envoyer, et quand."
+      }
+     ],
+     "size": 12.75,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 7 · 5:35 – 6:30 · clic : les trois garanties\n\n[diapositive 7] Il reste à brancher les pièces. Browser.sandbox reçoit init, update et view. Le runtime Elm s'occupe du reste : afficher la page, écouter les événements, faire tourner le cycle.\n\n[clic] Et les effets de bord ? Comme au chapitre 1, ils sont isolés. Une requête réseau ou la lecture de l'heure ne s'écrivent pas dans update : update renvoie une commande, une simple description, et c'est le runtime qui l'exécute. Le noyau pur, la coquille fine : Elm l'impose. Le résultat le plus connu, c'est qu'une application Elm n'a pratiquement aucune exception à l'exécution. Pas de null, pas de cas oublié, pas de type incompatible : le compilateur a déjà tout vérifié.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "CE QUE LE RUNTIME GARANTIT"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Brancher les pièces"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1048,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1072,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1096,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1120,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1144,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1168,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 190,
+     "w": 1136,
+     "h": 150,
+     "click": 0,
+     "step": 1,
+     "radius": 0.10666666666666667,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 228,
+     "w": 1084,
+     "h": 102,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "main : ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Program",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " () ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Model",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": " ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Msg",
+       "color": "A9DCC4",
+       "breakLine": true
+      },
+      {
+       "text": "main =",
+       "color": "F5EDE1",
+       "breakLine": true
+      },
+      {
+       "text": "    ",
+       "color": "F5EDE1",
+       "breakLine": false
+      },
+      {
+       "text": "Browser",
+       "color": "A9DCC4",
+       "breakLine": false
+      },
+      {
+       "text": ".sandbox { init = init, update = update, view = view }",
+       "color": "F5EDE1",
+       "breakLine": false
+      }
+     ],
+     "size": 16.5,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.3
+    },
+    {
+     "type": "text",
+     "x": 92,
+     "y": 170,
+     "w": 62,
+     "h": 40,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4"
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 372,
+     "w": 364,
+     "h": 250,
+     "click": 1,
+     "step": 1,
+     "radius": 0.064,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 392,
+     "w": 316,
+     "h": 64,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Les effets passent par le runtime"
+      }
+     ],
+     "size": 15.75,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "text",
+     "x": 96,
+     "y": 466,
+     "w": 316,
+     "h": 140,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "HTTP, heure, aléatoire : avec "
+      },
+      {
+       "text": "Browser.element",
+       "font": "Roboto Mono",
+       "size": 12.75
+      },
+      {
+       "text": ", update renvoie une commande ("
+      },
+      {
+       "text": "Cmd Msg",
+       "font": "Roboto Mono",
+       "size": 12.75
+      },
+      {
+       "text": ") que le runtime exécute."
+      }
+     ],
+     "size": 13.5,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "roundRect",
+     "x": 458,
+     "y": 372,
+     "w": 364,
+     "h": 250,
+     "click": 1,
+     "step": 1,
+     "radius": 0.064,
+     "fill": "DDEFE4",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 482,
+     "y": 392,
+     "w": 316,
+     "h": 64,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Pratiquement aucune exception à l'exécution"
+      }
+     ],
+     "size": 15.75,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "text",
+     "x": 482,
+     "y": 466,
+     "w": 316,
+     "h": 140,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Pas de null, pas de cas oublié, pas de type incompatible : tout est vérifié avant."
+      }
+     ],
+     "size": 13.5,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "roundRect",
+     "x": 844,
+     "y": 372,
+     "w": 364,
+     "h": 250,
+     "click": 1,
+     "step": 1,
+     "radius": 0.064,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 868,
+     "y": 392,
+     "w": 316,
+     "h": 64,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Une application facile à suivre"
+      }
+     ],
+     "size": 15.75,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "text",
+     "x": 868,
+     "y": 466,
+     "w": 316,
+     "h": 140,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Chaque changement d'état est un message, traité à un seul endroit."
+      }
+     ],
+     "size": 13.5,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 8 · 6:30 – 7:00 · clic 1 : la correspondance · clic 2 : l'inspiration et la différence\n\n[diapositive 8] Si vous avez utilisé Redux avec React, ce cycle vous dit quelque chose.\n\n[clic] Le modèle, c'est le store. Un message, c'est une action. update, c'est le reducer. Et view, ce sont vos composants.\n\n[clic] Ce n'est pas un hasard : Redux s'est inspiré d'Elm. La différence, c'est qu'en Redux ces règles sont des conventions. En Elm, le compilateur les fait respecter.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "CE QUE LE RUNTIME GARANTIT"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Et Redux ?"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "ellipse",
+     "x": 1048,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1072,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1096,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1120,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1144,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "BCCBF3",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1168,
+     "y": 52,
+     "w": 16,
+     "h": 16,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 1193,
+     "y": 53,
+     "w": 14,
+     "h": 14,
+     "click": 0,
+     "step": 1,
+     "fill": null,
+     "line": "809AEF",
+     "lineWidth": 1.5
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 176,
+     "w": 760,
+     "h": 380,
+     "click": 1,
+     "step": 1,
+     "radius": 0.04736842105263158,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 104,
+     "y": 198,
+     "w": 62,
+     "h": 40,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Elm",
+       "bold": true,
+       "size": 14.25
+      }
+     ],
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1,
+     "shape": "roundRect",
+     "radius": 0.22,
+     "fill": "A9DCC4",
+     "line": "292521",
+     "lineWidth": 1.1
+    },
+    {
+     "type": "text",
+     "x": 470,
+     "y": 198,
+     "w": 200,
+     "h": 40,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Redux"
+      }
+     ],
+     "size": 16.5,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 104,
+     "y": 254,
+     "w": 696,
+     "h": 0.01,
+     "click": 1,
+     "step": 1,
+     "fill": null,
+     "line": "E3D9CA",
+     "lineWidth": 1,
+     "dash": "solid",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "text",
+     "x": 104,
+     "y": 262,
+     "w": 300,
+     "h": 52,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Model"
+      }
+     ],
+     "size": 18.75,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 470,
+     "y": 262,
+     "w": 330,
+     "h": 52,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "le store"
+      }
+     ],
+     "size": 18,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 104,
+     "y": 324,
+     "w": 696,
+     "h": 0.01,
+     "click": 1,
+     "step": 1,
+     "fill": null,
+     "line": "E3D9CA",
+     "lineWidth": 1,
+     "dash": "solid",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "text",
+     "x": 104,
+     "y": 332,
+     "w": 300,
+     "h": 52,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Msg"
+      }
+     ],
+     "size": 18.75,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 470,
+     "y": 332,
+     "w": 330,
+     "h": 52,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "une action"
+      }
+     ],
+     "size": 18,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 104,
+     "y": 394,
+     "w": 696,
+     "h": 0.01,
+     "click": 1,
+     "step": 1,
+     "fill": null,
+     "line": "E3D9CA",
+     "lineWidth": 1,
+     "dash": "solid",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "text",
+     "x": 104,
+     "y": 402,
+     "w": 300,
+     "h": 52,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "update"
+      }
+     ],
+     "size": 18.75,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 470,
+     "y": 402,
+     "w": 330,
+     "h": 52,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "un reducer"
+      }
+     ],
+     "size": 18,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "line",
+     "x": 104,
+     "y": 464,
+     "w": 696,
+     "h": 0.01,
+     "click": 1,
+     "step": 1,
+     "fill": null,
+     "line": "E3D9CA",
+     "lineWidth": 1,
+     "dash": "solid",
+     "flipH": false,
+     "flipV": false
+    },
+    {
+     "type": "text",
+     "x": 104,
+     "y": 472,
+     "w": 300,
+     "h": 52,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "view"
+      }
+     ],
+     "size": 18.75,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto Mono",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 470,
+     "y": 472,
+     "w": 330,
+     "h": 52,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "les composants React"
+      }
+     ],
+     "size": 18,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 860,
+     "y": 176,
+     "w": 348,
+     "h": 380,
+     "click": 2,
+     "step": 1,
+     "radius": 0.05172413793103448,
+     "fill": "DCE3FB",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 888,
+     "y": 210,
+     "w": 300,
+     "h": 90,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Redux s'inspire d'Elm."
+      }
+     ],
+     "size": 20.25,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.05
+    },
+    {
+     "type": "text",
+     "x": 888,
+     "y": 320,
+     "w": 296,
+     "h": 210,
+     "click": 2,
+     "step": 1,
+     "runs": [
+      {
+       "text": "En Redux, ces règles sont des conventions. En Elm, le compilateur les fait respecter."
+      }
+     ],
+     "size": 15.75,
+     "color": "3B3530",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1.15
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  },
+  {
+   "background": "F5EDE1",
+   "hidden": false,
+   "notes": "Diapositive 9 · 7:00 – 7:40 · clic : le bandeau de la vidéo suivante\n\n[diapositive 9] À retenir. Une application Elm, c'est quatre pièces : le modèle, les messages, update et view. update et view sont des fonctions pures, et tout changement d'état passe par un message. Le compilateur vérifie que chaque message est traité, et que la vue ne produit que des messages connus.\n\n[clic] Dans la vidéo suivante, on passe au clavier : on construit la Todo List complète, étape par étape, et on ajoute le statut Archivée pour voir comment le compilateur réagit.",
+   "items": [
+    {
+     "type": "text",
+     "x": 72,
+     "y": 50,
+     "w": 900,
+     "h": 24,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · À RETENIR"
+      }
+     ],
+     "size": 12.75,
+     "bold": true,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1,
+     "charSpacing": 1.5
+    },
+    {
+     "type": "text",
+     "x": 72,
+     "y": 82,
+     "w": 1000,
+     "h": 64,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Quatre pièces, un cycle"
+      }
+     ],
+     "size": 34.5,
+     "bold": true,
+     "color": "017AA4",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 176,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 206,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "1"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 176,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Une application Elm, c'est quatre pièces : Model, Msg, update, view."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 294,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 324,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 324,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 294,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "update et view sont pures ; tout changement d'état passe par un message."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 412,
+     "w": 1136,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "radius": 0.15384615384615385,
+     "fill": "FFFFFF",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "ellipse",
+     "x": 102,
+     "y": 442,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "fill": "809AEF",
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 102,
+     "y": 442,
+     "w": 44,
+     "h": 44,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "3"
+      }
+     ],
+     "size": 14.850000000000001,
+     "bold": true,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "center",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 170,
+     "y": 412,
+     "w": 1010,
+     "h": 104,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Le compilateur vérifie que chaque message est traité et que la vue ne produit que des Msg."
+      }
+     ],
+     "size": 20.25,
+     "color": "292521",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1.1
+    },
+    {
+     "type": "roundRect",
+     "x": 72,
+     "y": 548,
+     "w": 1136,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "radius": 0.21052631578947367,
+     "fill": "292521",
+     "alpha": 0,
+     "line": null
+    },
+    {
+     "type": "text",
+     "x": 98,
+     "y": 548,
+     "w": 300,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "Vidéo suivante"
+      }
+     ],
+     "size": 16.5,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "text",
+     "x": 400,
+     "y": 548,
+     "w": 782,
+     "h": 76,
+     "click": 1,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.2 · La Todo List en Elm"
+      }
+     ],
+     "size": 18.75,
+     "bold": true,
+     "color": "F5EDE1",
+     "font": "Roboto",
+     "align": "right",
+     "valign": "middle",
+     "lineSpacing": 1
+    },
+    {
+     "type": "image",
+     "x": 72,
+     "y": 660,
+     "w": 39.79,
+     "h": 30,
+     "click": 0,
+     "step": 1,
+     "src": "esgi-logo.png",
+     "alt": "Logo ESGI"
+    },
+    {
+     "type": "text",
+     "x": 126,
+     "y": 666,
+     "w": 800,
+     "h": 22,
+     "click": 0,
+     "step": 1,
+     "runs": [
+      {
+       "text": "2.1 · L'architecture Elm : Model, Update, View"
+      }
+     ],
+     "size": 11.25,
+     "color": "6B645B",
+     "font": "Roboto",
+     "align": "left",
+     "valign": "top",
+     "lineSpacing": 1
+    }
+   ]
+  }
+ ],
+ "script": {
+  "video": "2.1",
+  "title": "L'architecture Elm : Model, Update, View",
+  "meta": {
+   "Chapitre": "2 · Elm",
+   "Intervenant": "Iles Asma",
+   "Durée visée": "environ 7:40 (≈ 890 mots de voix à 130 mots par minute, plus les pauses sur le code et les clics)",
+   "Type": "Diapositives animées + code Elm",
+   "Vient après": "1.3 Types somme et pattern matching",
+   "Annonce": "2.2 La Todo List en Elm",
+   "Objectif pour l'apprenant": "Connaître les quatre pièces d'une application Elm (Model, Msg, update, view), savoir ce que fait chacune, et comprendre ce que le langage garantit grâce à elles."
+  },
+  "seqs": [
+   {
+    "n": 1,
+    "title": "Elm, en une phrase"
+   },
+   {
+    "n": 2,
+    "title": "Le cycle"
+   },
+   {
+    "n": 3,
+    "title": "Le modèle"
+   },
+   {
+    "n": 4,
+    "title": "Les messages et update"
+   },
+   {
+    "n": 5,
+    "title": "view et Html Msg"
+   },
+   {
+    "n": 6,
+    "title": "Ce que le runtime garantit"
+   },
+   {
+    "n": 7,
+    "title": "À retenir"
+   }
+  ],
+  "slides": [
+   {
+    "id": 0,
+    "seq": 0,
+    "kind": "slide",
+    "title": "Carton de titre",
+    "screen": "",
+    "voice": [],
+    "words": 0,
+    "clicks": 0,
+    "gestes": [],
+    "codes": 0,
+    "d": 5,
+    "start": 0
+   },
+   {
+    "id": 1,
+    "seq": 1,
+    "kind": "slide",
+    "title": "Un langage, une architecture",
+    "screen": "Trois cartes, une par clic :\n- **Purement fonctionnel** : pas de mutation, pas de `null`, toutes les fonctions sont pures.\n- **Compilé en JavaScript** : le navigateur exécute du JavaScript produit par le compilateur.\n- **Une seule architecture** : The Elm Architecture, la même dans toutes les applications.",
+    "voice": [
+     "[diapositive 1] Au chapitre 1, vous avez vu les idées. Dans ce chapitre, on les applique avec le plus strict des trois langages : Elm.",
+     "[clic] Elm est un langage purement fonctionnel. Il n'a ni mutation, ni null, et toutes ses fonctions sont pures.",
+     "[clic] Il est conçu pour une seule chose, les interfaces web. Le compilateur produit du JavaScript, que le navigateur exécute.",
+     "[clic] Et toutes les applications Elm ont la même structure, imposée par le langage : The Elm Architecture. Quatre pièces, toujours les mêmes. C'est le sujet de cette vidéo."
+    ],
+    "words": 88,
+    "clicks": 3,
+    "gestes": [],
+    "codes": 0,
+    "d": 45,
+    "start": 5
+   },
+   {
+    "id": 2,
+    "seq": 2,
+    "kind": "slide",
+    "title": "Le cycle d'une application Elm",
+    "screen": "Un schéma circulaire qui se construit au clic :\n1. Une carte **Model** (« l'état de l'application, à un instant donné »).\n2. Une flèche vers **view** (« Model → Html Msg »), puis la page affichée dans un cadre de navigateur.\n3. Une flèche de la page vers **Msg** (« l'utilisateur clique ou tape »).\n4. Une flèche vers **update** (« Msg → Model → Model »), qui revient sur **Model**.\n\nAu centre, un rond charbon : « runtime Elm », avec la légende « applique les changements au DOM ».",
+    "voice": [
+     "[diapositive 2] Voici le cycle d'une application Elm. Il tient en quatre pièces.",
+     "[clic] Tout part du modèle. C'est l'état complet de l'application à un instant donné : ici, la liste des tâches et le texte en cours de saisie.",
+     "[clic] La fonction view reçoit ce modèle et décrit la page à afficher. Elle ne touche pas au DOM : elle renvoie une description, et c'est le runtime Elm qui met la page à jour.",
+     "[clic] Quand l'utilisateur clique ou tape, la page produit un message. Un message ne fait rien par lui-même : il dit seulement ce qui s'est passé.",
+     "[clic] La fonction update reçoit ce message et le modèle actuel, et renvoie le nouveau modèle. Le runtime rappelle alors view, et le cycle recommence.",
+     "view et update sont deux fonctions pures. Tout ce qui change l'état passe par un message, et par un seul endroit : update."
+    ],
+    "words": 143,
+    "clicks": 4,
+    "gestes": [],
+    "codes": 0,
+    "d": 70,
+    "start": 50
+   },
+   {
+    "id": 3,
+    "seq": 3,
+    "kind": "slide",
+    "title": "Model : l'état, et seulement l'état",
+    "screen": "```elm\ntype alias Model =\n    { taches : List Tache\n    , saisie : String\n    }\n\ninit : Model\ninit =\n    { taches = []\n    , saisie = \"\"\n    }\n```\n\nAu clic, à droite, le type `Tache` du chapitre 1 dans une carte blanche :\n\n```elm\ntype alias Tache =\n    { id : Int\n    , titre : String\n    , statut : Statut\n    }\n```",
+    "voice": [
+     "[diapositive 3] Commençons par le modèle. C'est un enregistrement Elm, déclaré avec type alias. Il contient tout ce dont l'interface a besoin : la liste des tâches, et le texte du champ de saisie.",
+     "La valeur init donne l'état de départ : une liste vide et un champ vide.",
+     "[clic] Une tâche, c'est le type produit du chapitre 1 : un identifiant, un titre et un statut. On garde exactement ces noms pour tout le cours.",
+     "Un point important : le modèle ne contient que des données. Pas de fonctions, pas de références au DOM. Si une information est à l'écran, elle vient du modèle."
+    ],
+    "words": 102,
+    "clicks": 1,
+    "gestes": [],
+    "codes": 2,
+    "d": 55,
+    "start": 120
+   },
+   {
+    "id": 4,
+    "seq": 4,
+    "kind": "slide",
+    "title": "Msg : tout ce qui peut arriver",
+    "screen": "```elm\ntype Msg\n    = SaisieModifiee String\n    | Ajouter\n```\n\nAu clic, deux étiquettes reliées à chaque ligne : « l'utilisateur tape : le nouveau texte » et « l'utilisateur valide le formulaire ».\nAu clic suivant, en bas : « Un type somme, comme Statut au chapitre 1. »",
+    "voice": [
+     "[diapositive 4] Deuxième pièce : les messages. Le type Msg liste tout ce qui peut arriver dans l'application.",
+     "[clic] Ici, deux choses. L'utilisateur tape dans le champ : le message SaisieModifiee transporte le nouveau texte. L'utilisateur valide le formulaire : c'est le message Ajouter.",
+     "[clic] Vous avez reconnu un type somme, comme le statut au chapitre 1. Un message est l'un de ces cas, et rien d'autre."
+    ],
+    "words": 63,
+    "clicks": 2,
+    "gestes": [],
+    "codes": 1,
+    "d": 35,
+    "start": 175
+   },
+   {
+    "id": 5,
+    "seq": 4,
+    "kind": "slide",
+    "title": "update : un message, un nouveau modèle",
+    "screen": "```elm\nupdate : Msg -> Model -> Model\nupdate msg model =\n    case msg of\n        SaisieModifiee texte ->\n            { model | saisie = texte }\n\n        Ajouter ->\n            { model\n                | taches = model.taches ++ [ nouvelleTache model ]\n                , saisie = \"\"\n            }\n\n\nnouvelleTache : Model -> Tache\nnouvelleTache model =\n    Tache (List.length model.taches + 1) model.saisie Active\n```\n\nAu clic, la ligne `{ model | saisie = texte }` est surlignée, avec la note « crée un nouvel enregistrement ; l'ancien ne change pas ».\nAu clic suivant, encadré : « Un message sans branche ? Le compilateur refuse : MISSING PATTERNS. »",
+    "voice": [
+     "[diapositive 5] Troisième pièce : update. Sa signature dit tout : elle prend un message et le modèle actuel, et renvoie un nouveau modèle. Son corps est un case sur le message, avec une branche par cas.",
+     "[clic] Regardez la syntaxe avec la barre verticale. Elle ne modifie pas le modèle : elle crée un nouvel enregistrement, identique sauf pour le champ saisie. L'immuabilité du chapitre 1 n'est pas ici une bonne pratique, c'est la seule façon d'écrire.",
+     "[clic] Et comme Msg est un type somme, le compilateur vérifie l'exhaustivité. Si vous ajoutez un message sans écrire sa branche dans update, il refuse de compiler et vous montre le cas manquant. Vous le verrez en direct dans la vidéo suivante."
+    ],
+    "words": 116,
+    "clicks": 2,
+    "gestes": [],
+    "codes": 1,
+    "d": 60,
+    "start": 210
+   },
+   {
+    "id": 6,
+    "seq": 5,
+    "kind": "slide",
+    "title": "view : décrire la page",
+    "screen": "```elm\nview : Model -> Html Msg\nview model =\n    div []\n        [ h1 [] [ text \"Mes tâches\" ]\n        , Html.form [ onSubmit Ajouter ]\n            [ input [ value model.saisie, onInput SaisieModifiee ] []\n            , button [] [ text \"Ajouter\" ]\n            ]\n        , ul [] (List.map vueTache model.taches)\n        ]\n```\n\nAu clic, `Html Msg` est entouré, avec la note « cette page ne peut produire que des Msg ».\nAu clic suivant, `onSubmit Ajouter` et `onInput SaisieModifiee` sont surlignés et reliés aux deux lignes du type Msg (petite copie à droite).",
+    "voice": [
+     "[diapositive 6] Quatrième pièce : view. Elle reçoit le modèle et renvoie du HTML. Chaque balise est une fonction Elm, qui prend une liste d'attributs et une liste d'enfants. Il n'y a pas de syntaxe de gabarit à apprendre : c'est du code Elm ordinaire.",
+     "[clic] Regardez le type de retour : Html Msg. Il dit que cette page ne peut produire que des messages de type Msg. Si vous branchez un événement sur un message qui n'existe pas, ou qui attend une donnée d'un autre type, le code ne compile pas.",
+     "[clic] Les événements font le lien avec update. onInput envoie SaisieModifiee avec le texte tapé. onSubmit envoie Ajouter quand on valide le formulaire. La vue ne change rien elle-même : elle déclare quel message envoyer, et quand."
+    ],
+    "words": 125,
+    "clicks": 2,
+    "gestes": [],
+    "codes": 1,
+    "d": 65,
+    "start": 270
+   },
+   {
+    "id": 7,
+    "seq": 6,
+    "kind": "slide",
+    "title": "Brancher les pièces",
+    "screen": "```elm\nmain : Program () Model Msg\nmain =\n    Browser.sandbox { init = init, update = update, view = view }\n```\n\nAu clic, trois cartes en dessous :\n- **Les effets passent par le runtime** : requêtes HTTP, heure, aléatoire. Avec `Browser.element`, `update` renvoie une commande (`Cmd Msg`) et le runtime l'exécute.\n- **Pratiquement aucune exception à l'exécution** : pas de `null`, pas de cas oublié, pas de type incompatible.\n- **Une application facile à suivre** : chaque changement d'état est un message, traité à un seul endroit.",
+    "voice": [
+     "[diapositive 7] Il reste à brancher les pièces. Browser.sandbox reçoit init, update et view. Le runtime Elm s'occupe du reste : afficher la page, écouter les événements, faire tourner le cycle.",
+     "[clic] Et les effets de bord ? Comme au chapitre 1, ils sont isolés. Une requête réseau ou la lecture de l'heure ne s'écrivent pas dans update : update renvoie une commande, une simple description, et c'est le runtime qui l'exécute. Le noyau pur, la coquille fine : Elm l'impose. Le résultat le plus connu, c'est qu'une application Elm n'a pratiquement aucune exception à l'exécution. Pas de null, pas de cas oublié, pas de type incompatible : le compilateur a déjà tout vérifié."
+    ],
+    "words": 111,
+    "clicks": 1,
+    "gestes": [],
+    "codes": 1,
+    "d": 55,
+    "start": 335
+   },
+   {
+    "id": 8,
+    "seq": 6,
+    "kind": "slide",
+    "title": "Et Redux ?",
+    "screen": "Un tableau à deux colonnes qui se remplit au clic :\n\n| Elm | Redux |\n|---|---|\n| `Model` | le store |\n| `Msg` | une action |\n| `update` | un reducer |\n| `view` | les composants React |\n\nAu clic suivant, sous le tableau : « Redux s'inspire d'Elm. Elm impose ce que Redux recommande. »",
+    "voice": [
+     "[diapositive 8] Si vous avez utilisé Redux avec React, ce cycle vous dit quelque chose.",
+     "[clic] Le modèle, c'est le store. Un message, c'est une action. update, c'est le reducer. Et view, ce sont vos composants.",
+     "[clic] Ce n'est pas un hasard : Redux s'est inspiré d'Elm. La différence, c'est qu'en Redux ces règles sont des conventions. En Elm, le compilateur les fait respecter."
+    ],
+    "words": 60,
+    "clicks": 2,
+    "gestes": [],
+    "codes": 0,
+    "d": 30,
+    "start": 390
+   },
+   {
+    "id": 9,
+    "seq": 7,
+    "kind": "slide",
+    "title": "À retenir",
+    "screen": "- Une application Elm, c'est quatre pièces : Model, Msg, update, view.\n- `update` et `view` sont pures ; tout changement d'état passe par un message.\n- Le compilateur vérifie que chaque message est traité et que la vue ne produit que des messages connus.\n\nAu clic, bandeau charbon : « Vidéo suivante · 2.2 La Todo List en Elm ».",
+    "voice": [
+     "[diapositive 9] À retenir. Une application Elm, c'est quatre pièces : le modèle, les messages, update et view. update et view sont des fonctions pures, et tout changement d'état passe par un message. Le compilateur vérifie que chaque message est traité, et que la vue ne produit que des messages connus.",
+     "[clic] Dans la vidéo suivante, on passe au clavier : on construit la Todo List complète, étape par étape, et on ajoute le statut Archivée pour voir comment le compilateur réagit."
+    ],
+    "words": 79,
+    "clicks": 1,
+    "gestes": [],
+    "codes": 0,
+    "d": 40,
+    "start": 420
+   }
+  ],
+  "total": 460
+ }
+}

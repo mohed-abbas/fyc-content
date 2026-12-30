@@ -17,6 +17,21 @@ src/ (Remotion) : scènes + timeline (+ voix) ──► .mp4
   - avec la voix : `sync.py` (voir plus bas) écrit le même fichier à partir des enregistrements.
 - `src/Slide.jsx` dessine une diapositive ; `src/Video.jsx` les enchaîne (fondu de 8 images entre deux diapositives, apparition de chaque élément en fondu, comme les animations du deck).
 
+## Sur un autre ordinateur
+
+Il faut git, Git LFS (les vidéos et les voix y sont stockées), Node 24, ffmpeg, Google Chrome et Python 3.13.
+
+```bash
+git lfs install
+git clone https://github.com/mohed-abbas/fyc-content.git
+cd fyc-content/scripts/video
+npm install
+python3.13 -m venv .venv
+.venv/bin/pip install faster-whisper numpy
+```
+
+Le chemin de Chrome dépend du système : `--browser-executable=/usr/bin/google-chrome` sous Linux, `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"` sur Mac. Le modèle de faster-whisper se télécharge au premier lancement de `sync.py`. Un seul fichier n'est pas dans le dépôt : la musique de la bande-annonce (voir plus bas), utile seulement pour refaire la bande-annonce.
+
 ## Commandes
 
 Node 24 (`~/.nvm/versions/node/v24.15.0/bin`), depuis ce dossier :
@@ -45,6 +60,20 @@ npx remotion render FYC-5-1-comparaison ../../membres/C-mohed/videos/5.1-apercu-
 Les deux écrans réels du script (`[écran A]`, le Playground TypeScript ; `[écran B]`, les trois compilateurs) sont dessinés par `src/Insert.jsx` à partir de `src/ecrans/5.1.mjs`, comme les écrans de la 3.2 : rien à filmer. Les fichiers sont ceux de `../5.1-demos`, et les messages des compilateurs ont été relevés tels quels (Elm 0.19.3, ReScript 12.3.1, TypeScript 7.1.2). Chaque action entre crochets de la voix (`[Run]`, `[elm make]`, `[npx tsc]`…) déclenche l'étape suivante de l'écran.
 
 Une voix par passage, dans `public/audio/5.1/` : `5.1-01` … `5.1-12` pour les diapositives, `5.1-A` et `5.1-B` pour les deux écrans, `5.1-03bis` et `5.1-07bis` pour la fin des diapositives 3 et 7, après l'écran (à partir de `[retour diapositive N]`). Soit 16 fichiers.
+
+### Vidéos 2.1, 2.2 et 6.1 (Iles)
+
+Même chaîne, avec `../deck/chapitre2.js` et `../../membres/B-iles/build/<v>.json`. La 2.1 n'a que des diapositives. Les écrans de la 2.2 (2 à 5) et de la 6.1 (2, 3, 5 et 6) sont décrits dans `src/ecrans/2.2.mjs` et `src/ecrans/6.1.mjs` : une étape par `[geste]` du script.
+
+`sorties.mjs` relit ces écrans, écrit chaque version du code dans une copie des projets, lance les vrais compilateurs et relève leurs messages (`src/data/<v>-fichiers.json` et `<v>-sorties.json`). Il vérifie aussi que chaque écran se termine sur le fichier attendu et que chaque geste tient dans le temps disponible. À relancer après toute modification du code ou de la durée (donc après `sync.py`) :
+
+```bash
+node sorties.mjs 2.2 /tmp/ecrans-iles
+node sorties.mjs 6.1 /tmp/ecrans-iles
+npx remotion render FYC-2-1-architecture-elm ../../membres/B-iles/videos/2.1-apercu-sans-voix.mp4
+```
+
+Voix : une par diapositive ou écran, dans `public/audio/<v>/` : `2.1-01` … `2.1-09`, `2.2-01` … `2.2-06`, `6.1-01` … `6.1-08`, soit 23 fichiers.
 
 ## Les voix
 

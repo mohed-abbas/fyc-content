@@ -77,7 +77,13 @@ PROMPTS = {"3.2": PROMPT + " Taches.res, App.res, reducteur, useReducer, useStat
            "Array.map, Array.filter, Match_failure, rescript.json, Pastille.jsx, binding, Vite.",
            "5.1": PROMPT + " Elm, ReScript, TypeScript, Maybe, option, Result, null, any, NaN, parseInt, String.toInt, "
            "Int.fromString, Playground, TypeError, Archivée, elm make, npx rescript, npx tsc, TS2366, strict, "
-           "immuabilité, interopérabilité, écosystème, React, npm, bindings, OCaml, JSX."}
+           "immuabilité, interopérabilité, écosystème, React, npm, bindings, OCaml, JSX.",
+           "2.1": "Euh, alors... Elm, The Elm Architecture, Model, Msg, update, view, Html Msg, SaisieModifiee, Ajouter, "
+           "runtime, Browser.sandbox, Browser.element, Cmd, DOM, onInput, onSubmit, Redux, store, reducer, React, MISSING PATTERNS.",
+           "2.2": "Euh, alors... Elm, Main.elm, Model, Msg, update, view, elm make, Basculer, Supprimer, ChangerFiltre, Filtre, "
+           "Archivee, basculerSi, visible, libelle, List.map, List.filter, onClick, case, MISSING PATTERNS.",
+           "6.1": "Euh, alors... Elm, ReScript, Main.elm, Taches.res, App.res, outils.js, Archiver, Restaurer, modifierStatut, "
+           "peutAjouter, String.trim, resume, pluraliser, binding, external, rescript.json, npx rescript, Vite, reducteur, Array.push."}
 def words(path):
     global _model
     from faster_whisper import WhisperModel
