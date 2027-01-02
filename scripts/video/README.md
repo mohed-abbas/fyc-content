@@ -75,6 +75,18 @@ npx remotion render FYC-2-1-architecture-elm ../../membres/B-iles/videos/2.1-ape
 
 Voix : une par diapositive ou écran, dans `public/audio/<v>/` : `2.1-01` … `2.1-09`, `2.2-01` … `2.2-06`, `6.1-01` … `6.1-08`, soit 23 fichiers.
 
+Iles a enregistré 21 fichiers (`../../membres/B-iles/voices/audio-iles-asma/`), certains pour deux diapositives. `decoupe_iles.py` les découpe et écrit `../../membres/B-iles/build/<v>-dit.json` : le script avec les mots réellement prononcés, à donner à `sync.py` et `subtitles.py` à la place de `<v>.json`.
+
+```bash
+.venv/bin/python decoupe_iles.py
+.venv/bin/python sync.py 2.2 ../../membres/B-iles/build/2.2-dit.json
+node sorties.mjs 2.2 /tmp/ecrans-iles
+npx remotion render FYC-2-2-todo-elm ../../membres/B-iles/videos/FYC-2.2-todo-elm.mp4
+.venv/bin/python subtitles.py 2.2 ../../membres/B-iles/build/2.2-dit.json ../../membres/B-iles/videos/FYC-2.2-todo-elm
+```
+
+Sur Moodle, ces vidéos sont réencodées sous 10 Mo (limite de dépôt) ; les fichiers versionnés sont les originaux.
+
 ## Les voix
 
 Un fichier par diapositive dans `public/audio/3.1/` : `3.1-01.m4a` … `3.1-08.m4a` (le carton de titre n'a pas de voix). Enregistrement avec Dictaphone (Mémos vocaux), qualité « Sans perte ». Lire le texte du script tel quel, sans pause particulière aux `[clic]`.

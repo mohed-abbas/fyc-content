@@ -1,0 +1,492 @@
+1
+00:00:05,000 --> 00:00:09,260
+Dans la vidéo précédente, on a vu
+les quatre pièces d'une application Elm.
+
+2
+00:00:09,500 --> 00:00:11,040
+Maintenant, on les assemble :
+
+3
+00:00:11,560 --> 00:00:14,440
+on construit la Todo List
+du cours, de bout en bout.
+
+4
+00:00:16,040 --> 00:00:17,020
+D'abord,
+
+5
+00:00:17,100 --> 00:00:18,400
+ajouter une tâche.
+
+6
+00:00:19,100 --> 00:00:20,100
+Ensuite,
+
+7
+00:00:20,620 --> 00:00:23,680
+la marquer comme faite, et la supprimer.
+
+8
+00:00:24,520 --> 00:00:26,180
+Puis filtrer la liste.
+
+9
+00:00:27,020 --> 00:00:31,080
+Et pour finir, on ajoute le statut
+Archivée, celui du chapitre 1,
+
+10
+00:00:31,160 --> 00:00:33,360
+pour voir ce que le compilateur en pense.
+
+11
+00:00:33,750 --> 00:00:35,870
+Voici le point de départ.
+
+12
+00:00:36,190 --> 00:00:39,950
+Le modèle contient les tâches,
+le texte saisi et le prochain identifiant,
+
+13
+00:00:40,030 --> 00:00:41,290
+avec deux tâches de départ.
+
+14
+00:00:42,350 --> 00:00:47,610
+Un seul message pour l'instant,
+SaisieModifiee, et la vue affiche le formulaire
+
+15
+00:00:47,690 --> 00:00:48,690
+et la liste.
+
+16
+00:00:48,870 --> 00:00:50,930
+On peut taper, mais
+rien ne s'ajoute encore.
+
+17
+00:00:51,810 --> 00:00:54,630
+Première étape : ajouter une tâche.
+
+18
+00:00:54,850 --> 00:00:56,410
+Je commence par le message.
+
+19
+00:00:56,790 --> 00:01:00,010
+J'ajoute Ajouter au type
+Msg, et je compile.
+
+20
+00:01:00,950 --> 00:01:06,590
+Le compilateur refuse : dans le case
+de update, il manque une possibilité, Ajouter.
+
+21
+00:01:07,150 --> 00:01:09,170
+C'est l'exhaustivité du chapitre 1.
+
+22
+00:01:10,930 --> 00:01:12,230
+J'écris donc la branche.
+
+23
+00:01:12,710 --> 00:01:17,890
+Si la saisie est vide, une fois les espaces
+retirés, je renvoie le modèle tel quel.
+
+24
+00:01:18,190 --> 00:01:20,490
+Sinon, je renvoie un nouveau modèle :
+
+25
+00:01:20,950 --> 00:01:23,330
+la liste avec une tâche de plus à la fin,
+
+26
+00:01:23,890 --> 00:01:24,990
+la saisie
+
+27
+00:01:25,490 --> 00:01:27,470
+vidée, et l'identifiant suivant.
+
+28
+00:01:28,650 --> 00:01:30,570
+Il reste à envoyer le message.
+
+29
+00:01:30,950 --> 00:01:33,670
+Sur le formulaire, onSubmit Ajouter.
+
+30
+00:01:33,750 --> 00:01:34,830
+Je compile,
+
+31
+00:01:35,610 --> 00:01:36,610
+je recharge.
+
+32
+00:01:38,150 --> 00:01:39,750
+Je tape une tâche,
+
+33
+00:01:40,590 --> 00:01:43,790
+j'appuie sur Entrée :
+elle s'ajoute, et le champ se vide.
+
+34
+00:01:44,270 --> 00:01:45,830
+Deuxième étape :
+
+35
+00:01:46,290 --> 00:01:48,810
+marquer une tâche comme
+faite, et la supprimer.
+
+36
+00:01:48,890 --> 00:01:51,730
+Toujours dans le même ordre :
+d'abord les messages.
+
+37
+00:01:53,390 --> 00:01:56,990
+Basculer et Supprimer transportent
+l'identifiant de la tâche concernée.
+
+38
+00:01:57,890 --> 00:02:01,390
+Pour basculer, je transforme
+la liste avec List.map :
+
+39
+00:02:02,190 --> 00:02:05,130
+chaque tâche passe
+dans la fonction basculerSi.
+
+40
+00:02:05,770 --> 00:02:08,650
+Pour supprimer, je garde avec List.filter
+
+41
+00:02:09,370 --> 00:02:11,830
+toutes les tâches dont
+l'identifiant est différent.
+
+42
+00:02:12,230 --> 00:02:16,790
+Aucune liste n'est modifiée :
+map et filter en renvoient une nouvelle.
+
+43
+00:02:17,950 --> 00:02:21,230
+basculerSi change le statut
+de la tâche qui a le bon identifiant,
+
+44
+00:02:21,310 --> 00:02:24,070
+et laisse les autres intactes.
+
+45
+00:02:24,710 --> 00:02:26,690
+basculer est un case sur le statut :
+
+46
+00:02:27,890 --> 00:02:29,370
+Active devient Faite,
+
+47
+00:02:29,850 --> 00:02:31,130
+Faite redevient Active.
+
+48
+00:02:31,410 --> 00:02:34,490
+Deux fonctions pures,
+de trois lignes chacune.
+
+49
+00:02:35,190 --> 00:02:36,210
+Dans la vue,
+
+50
+00:02:36,950 --> 00:02:42,030
+un clic sur le titre envoie Basculer,
+et un petit bouton envoie Supprimer.
+
+51
+00:02:42,210 --> 00:02:43,210
+Je compile,
+
+52
+00:02:43,510 --> 00:02:44,510
+je recharge.
+
+53
+00:02:45,370 --> 00:02:46,510
+Un clic,
+
+54
+00:02:47,410 --> 00:02:50,030
+la tâche est barrée et passe à Terminée.
+
+55
+00:02:50,210 --> 00:02:51,410
+Un autre clic, elle revient.
+
+56
+00:02:51,490 --> 00:02:53,050
+Et la croix la supprime.
+
+57
+00:02:53,470 --> 00:02:55,970
+Pour la troisième étape, filtrer.
+
+58
+00:02:56,110 --> 00:02:57,970
+Un filtre a trois valeurs possibles :
+
+59
+00:02:58,690 --> 00:02:59,690
+c'est un type somme.
+
+60
+00:03:00,390 --> 00:03:03,690
+Je l'ajoute au modèle,
+et je compile tout de suite.
+
+61
+00:03:04,690 --> 00:03:09,410
+Nouvelle erreur, différente :
+init ne correspond plus au type Model,
+
+62
+00:03:09,610 --> 00:03:10,970
+il lui manque le champ filtre.
+
+63
+00:03:11,310 --> 00:03:14,210
+Le compilateur ne laisse
+pas un état incomplet passer.
+
+64
+00:03:15,270 --> 00:03:17,750
+Au départ, on affiche toutes les tâches.
+
+65
+00:03:17,850 --> 00:03:19,690
+Puis le message ChangerFiltre,
+
+66
+00:03:20,130 --> 00:03:23,650
+qui transporte le filtre choisi,
+et sa branche dans update,
+
+67
+00:03:23,730 --> 00:03:25,830
+qui remplace simplement le champ.
+
+68
+00:03:27,170 --> 00:03:29,970
+La fonction visible dit si
+une tâche passe le filtre.
+
+69
+00:03:30,290 --> 00:03:32,330
+Encore un case,
+
+70
+00:03:32,770 --> 00:03:33,990
+une branche par filtre.
+
+71
+00:03:35,850 --> 00:03:38,210
+Je colle les trois boutons de filtre.
+
+72
+00:03:38,690 --> 00:03:44,770
+Chacun envoie ChangerFiltre avec sa valeur,
+et le bouton actif est mis en évidence.
+
+73
+00:03:45,390 --> 00:03:47,890
+Enfin, la liste passe par List.filter
+
+74
+00:03:48,830 --> 00:03:50,210
+avant d'être affichée.
+
+75
+00:03:50,650 --> 00:03:52,530
+Je compile, je recharge.
+
+76
+00:03:55,390 --> 00:03:56,490
+Actives,
+
+77
+00:03:58,290 --> 00:04:03,570
+Faites, Toutes : la liste suit.
+
+78
+00:04:03,650 --> 00:04:07,410
+Le modèle garde toutes les tâches ;
+le filtre ne change que l'affichage.
+
+79
+00:04:08,070 --> 00:04:10,270
+Ici, nous allons gérer le statut
+
+80
+00:04:11,050 --> 00:04:12,050
+d'archive.
+
+81
+00:04:14,190 --> 00:04:15,490
+Dernière étape,
+
+82
+00:04:15,930 --> 00:04:17,890
+celle qu'on attendait
+depuis le chapitre 1.
+
+83
+00:04:18,590 --> 00:04:21,510
+Le produit évolue : on veut
+pouvoir archiver une tâche.
+
+84
+00:04:22,390 --> 00:04:24,990
+J'ajoute donc une troisième,
+un troisième statut, Archivee.
+
+85
+00:04:26,450 --> 00:04:28,930
+Une ligne, et je compile.
+
+86
+00:04:30,330 --> 00:04:31,730
+Deux erreurs arrivent.
+
+87
+00:04:31,810 --> 00:04:33,550
+La première est dans basculer :
+
+88
+00:04:33,970 --> 00:04:36,270
+que devient une tâche archivée
+quand on clique dessus ?
+
+89
+00:04:36,770 --> 00:04:39,010
+La seconde est dans libelle :
+
+90
+00:04:40,430 --> 00:04:43,270
+quel texte afficher
+pour une tâche archivée ?
+
+91
+00:04:43,450 --> 00:04:46,710
+Le compilateur a trouvé seul les deux
+endroits qui ne savent pas traiter ce nouveau
+
+92
+00:04:46,790 --> 00:04:47,790
+cas.
+
+93
+00:04:48,790 --> 00:04:51,910
+Remarquez ce qu'il ne signale
+pas : la fonction visible.
+
+94
+00:04:52,450 --> 00:04:54,610
+Elle compare les statuts
+avec un double égal,
+
+95
+00:04:55,250 --> 00:04:57,050
+elle n'en fait pas la liste.
+
+96
+00:04:57,970 --> 00:05:03,290
+Elle compile, et c'est voulu :
+une tâche archivée n'est ni active ni faite.
+
+97
+00:05:04,390 --> 00:05:06,210
+Je réponds aux deux questions.
+
+98
+00:05:06,290 --> 00:05:09,390
+Une tâche archivée ne bascule
+pas : elle reste archivée.
+
+99
+00:05:11,670 --> 00:05:13,270
+Et son libellé, c'est « Archivée ».
+
+100
+00:05:13,350 --> 00:05:15,210
+Je compile, et plus aucune erreur.
+
+101
+00:05:16,190 --> 00:05:18,850
+Pour l'instant, aucun bouton ne permet
+
+102
+00:05:19,310 --> 00:05:20,770
+d'archiver une tâche.
+
+103
+00:05:21,110 --> 00:05:24,250
+Ce sera votre travail
+dans la partie 1 du cas pratique,
+
+104
+00:05:24,770 --> 00:05:26,850
+en partant exactement de ce code.
+
+105
+00:05:27,520 --> 00:05:32,740
+Ce que nous pouvons retenir : une application
+Elm se construit message par message :
+
+106
+00:05:33,100 --> 00:05:37,340
+on déclare le message, le compilateur
+réclame sa branche dans update,
+
+107
+00:05:38,160 --> 00:05:39,880
+puis on le branche dans la vue.
+
+108
+00:05:40,120 --> 00:05:43,240
+Chaque cas ajouté à un type somme
+fait apparaître toutes les fonctions
+
+109
+00:05:43,320 --> 00:05:46,980
+qui ne le traitent pas, avant
+même d'ouvrir le navigateur.
+
+110
+00:05:47,640 --> 00:05:50,880
+Et les fonctions pures restent
+courtes, et se lisent seules.
+
+111
+00:05:51,480 --> 00:05:55,240
+Le code de cette vidéo est le point
+de départ de la partie 1 du cas pratique.
+
+112
+00:05:55,320 --> 00:06:01,500
+Dans le chapitre suivant, on retrouve
+la même Todo List en ReScript, avec React.

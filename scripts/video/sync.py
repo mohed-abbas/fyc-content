@@ -36,6 +36,37 @@ def noise_floor(path):
     return lv[len(lv) // 20] if lv else -80.0   # 5th percentile
 
 
+# videos recorded with a low hum (fan, under 300 Hz) as loud as a soft vowel: the ordinary gate takes it for voice
+HUM = {"2.1", "2.2", "6.1"}
+
+
+def hum_gate(src):
+    """gate that listens only above 400 Hz, where there is voice but no hum: the pauses drop by 24 dB.
+    The sound is delayed by 30 ms behind the signal that opens the gate, so no first consonant is clipped."""
+    key = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", src, "-af", "highpass=f=400,highpass=f=400", "-ac", "1", "-ar", "16000",
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(key, np.float32)
+    n = len(x) // 800
+    db = 20 * np.log10(np.sqrt(np.mean(x[:n * 800].reshape(n, 800) ** 2, axis=1)) + 1e-7)
+    quiet, voice = np.percentile(db, 15), np.percentile(db, 80)
+    level = 10 ** ((quiet + 0.35 * (voice - quiet)) / 20)
+    return (f"asplit[s][k];[k]highpass=f=400,highpass=f=400[k];[s]adelay=30[s];"
+            f"[s][k]sidechaingate=threshold={level:.6f}:ratio=6:range=0.06:attack=4:release=280:knee=2:detection=rms,")
+
+
+def tighten(path, before=0.5, after=0.9):
+    """keep 0.5 s before the first sustained sound and 0.9 s after the last one (a breath or a mouse click,
+    under 0.15 s or 17 dB below the voice, does not count: silenceremove stops at them)"""
+    x = load16k(path)
+    n = len(x) // 800
+    loud = np.where(20 * np.log10(np.sqrt(np.mean(x[:n * 800].reshape(n, 800) ** 2, axis=1)) + 1e-9) > -32)[0]
+    runs = [r for r in np.split(loud, np.where(np.diff(loud) > 6)[0] + 1) if len(r) >= 3]
+    a, b = max(0.0, runs[0][0] * 0.05 - before), min(len(x) / 16000, (runs[-1][-1] + 1) * 0.05 + after)
+    tmp = path + ".tmp.wav"
+    run("ffmpeg", "-nostdin", "-v", "error", "-y", "-i", path, "-af", f"atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS", tmp)
+    os.replace(tmp, path)
+
+
 def clean(src, dst):
     """denoise, lower the pauses, trim, then a fixed gain to -16 LUFS (no dynamic levelling:
     it would lift the room noise in every pause)"""
@@ -45,6 +76,7 @@ def clean(src, dst):
     gate = 10 ** ((floor + 14) / 20)                            # pauses: below about 14 dB over the room noise
     trim = f"silenceremove=start_periods=1:start_threshold={max(-60, round(floor + 10))}dB:start_silence=0.05"
     pre = (f"highpass=f=80,afftdn=nr=25:nf={nf},"
+           f"{hum_gate(src) if os.path.basename(dst)[:3] in HUM else ''}"
            f"agate=threshold={gate:.6f}:ratio=3:range=0.12:attack=8:release=250:knee=3,"
            f"{trim},areverse,{trim},areverse")
     tmp = dst + ".tmp.wav"
@@ -53,6 +85,8 @@ def clean(src, dst):
     post = f"volume={gain:.2f}dB,alimiter=limit=0.84:level=false,adelay={int(LEAD * 1000)},apad=pad_dur={TAIL}"
     run("ffmpeg", "-nostdin", "-v", "error", "-y", "-i", tmp, "-af", post, "-ar", "48000", "-ac", "1", dst)
     os.remove(tmp)
+    if os.path.basename(dst)[:3] in HUM:
+        tighten(dst)
     return float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dst).stdout)
 
 
@@ -93,6 +127,22 @@ def words(path):
     segs, _ = _model.transcribe(audio, language="fr", word_timestamps=True, beam_size=5, condition_on_previous_text=False,
                                 initial_prompt=PROMPT)
     return [{"w": w.word.strip(), "s": round(w.start, 2), "e": round(w.end, 2)} for s in segs for w in s.words]
+
+
+def best_words(path, toks):
+    """two passes, with and without the expected names: keep the one that matches the script best
+    (now and then a pass loses a few words, and the click after them lands too early). A word that
+    seems to last over 1.2 s hides a pause, so its timing is not reliable either."""
+    global PROMPT
+    full, best = PROMPT, None
+    for prompt in (full, None):
+        PROMPT = prompt
+        ws = words(path)
+        score = len(align(toks, [norm(w["w"]) for w in ws])) / max(1, len(toks)) - 0.02 * sum(w["e"] - w["s"] > 1.2 for w in ws)
+        if best is None or score > best[0]:
+            best = (score, ws)
+    PROMPT = full
+    return best[1]
 
 
 def norm(w):
@@ -252,7 +302,7 @@ def main(video, script_path):
             run("ffmpeg", "-nostdin", "-v", "error", "-y", *sum((["-i", q] for q in pieces), []), "-filter_complex",
                 "".join(f"[{i}:a]" for i in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1", "-ar", "48000", "-ac", "1", dst)
             dur = float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", dst).stdout)
-        ws = words(dst)
+        ws = best_words(dst, script_words(slide["voice"])[0])
         sil = silences(dst, db=min(-30, round(noise_floor(dst) + 10)))
         json.dump(ws, open(dst.replace(".wav", ".words.json"), "w", encoding="utf-8"), ensure_ascii=False)
         clicks = [None if j is None else round(max(0.0, snap(ws[j]["s"], sil) - CLICK_EARLY), 2)

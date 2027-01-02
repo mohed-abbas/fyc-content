@@ -49,10 +49,10 @@ PAGE = f"""
 <li>lire les messages du compilateur Elm et corriger un cas oublié ;</li>
 <li>expliquer où passent les effets de bord (commandes, ports) et ce que Redux a repris d'Elm.</li>
 </ul>
-<b>Durée :</b> environ 1 h 15, dont 17 minutes de vidéo. <b>Prérequis :</b> le chapitre 1, en particulier les types somme et le pattern matching.''')}
+<b>Durée :</b> environ 1 h 10, dont 12 minutes de vidéo. <b>Prérequis :</b> le chapitre 1, en particulier les types somme et le pattern matching.''')}
 
 {h(1, "Elm en une phrase")}
-{vlink("49655", "Vidéo 2.1 · L'architecture Elm : Model, Update, View", "vidéo à venir · environ 7 min 40", "Les parties 1 à 6 de cette fiche couvrent le même contenu.")}
+{vlink("49655", "Vidéo 2.1 · L'architecture Elm : Model, Update, View", "6 min 09 · sous-titres en français", "Les parties 1 à 6 de cette fiche reprennent la vidéo à votre rythme, avec le code à copier.")}
 <p>{chip("elm")} est un langage <b>purement fonctionnel</b>, conçu uniquement pour les interfaces web, et <b>compilé en JavaScript</b> : le navigateur exécute le code que produit le compilateur. Trois choix le distinguent des deux autres langages du cours :</p>
 <ul>
 <li><b>Tout est pur.</b> Aucune fonction ne peut modifier une donnée, lire l'heure ou appeler le réseau directement. Il n'y a ni {c("null")}, ni {c("undefined")}, ni exceptions à lever.</li>
@@ -155,7 +155,7 @@ app.ports.sauvegarder.subscribe((titres) =>
 <p>La différence tient en une phrase : en Redux, « le reducer est pur », « l'état n'est jamais modifié », « chaque action est traitée » sont des <b>conventions</b> ; en Elm, le compilateur les <b>fait respecter</b>. Le chapitre 3 retrouvera ce schéma en ReScript, avec le hook React {c("useReducer")}.</p>
 
 {h(7, "La Todo List pas à pas")}
-{vlink("49654", "Vidéo 2.2 · La Todo List en Elm", "vidéo à venir · environ 9 min 20", "La partie 7 de cette fiche couvre le même contenu.")}
+{vlink("49654", "Vidéo 2.2 · La Todo List en Elm", "6 min 02 · sous-titres en français", "La partie 7 de cette fiche reprend la vidéo à votre rythme, avec le code à copier.")}
 <p>La vidéo construit la Todo List en quatre étapes. Chaque étape suit le même ordre : <b>le type {c("Msg")}, puis la branche dans {c("update")}, puis l'événement dans {c("view")}</b>. Et à chaque étape, le compilateur indique ce qui manque.</p>
 {table(["Étape", "Ce qu'on ajoute", "Ce que dit le compilateur"], [
  ["1 · Ajouter", f"Le message {c('Ajouter')} ; un titre vide (après {c('String.trim')}) est refusé ; {c('prochainId')} dans le modèle donne un identifiant unique", f"{c('MISSING PATTERNS')} : {c('update')} ne traite pas {c('Ajouter')}"],

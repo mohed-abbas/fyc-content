@@ -18,3 +18,7 @@ elm-stuff/
 # Télécharger le morceau (lien dans scripts/video/README.md) puis lancer trailer_music.py.
 scripts/video/public/audio/trailer/hitslab-soft-ambient-background-music-454933.mp3
 scripts/video/public/audio/trailer/musique-bande-annonce.wav
+
+# Voix reçues : copie zippée en double et métadonnées macOS
+__MACOSX/
+membres/*/voices/*.zip

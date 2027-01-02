@@ -1,0 +1,521 @@
+1
+00:00:05,000 --> 00:00:07,800
+Au chapitre 1, vous avez vu les idées.
+
+2
+00:00:08,120 --> 00:00:12,400
+Dans ce chapitre, on les applique
+avec le plus strict des trois langages : Elm.
+
+3
+00:00:13,560 --> 00:00:15,900
+Elm est un langage purement fonctionnel.
+
+4
+00:00:16,160 --> 00:00:17,240
+Il n'a ni mutation,
+
+5
+00:00:17,660 --> 00:00:20,280
+ni null, et toutes
+ses fonctions sont pures.
+
+6
+00:00:21,500 --> 00:00:25,040
+Il est conçu pour une seule
+chose, les interfaces web.
+
+7
+00:00:25,540 --> 00:00:29,580
+Le compilateur produit du JavaScript,
+que le navigateur exécute.
+
+8
+00:00:30,760 --> 00:00:36,260
+Et toutes les applications Elm ont la même
+structure, imposée par le langage :
+
+9
+00:00:36,920 --> 00:00:38,660
+The Elm Architecture.
+
+10
+00:00:39,100 --> 00:00:41,080
+Quatre pièces, toujours les mêmes.
+
+11
+00:00:41,780 --> 00:00:43,140
+C'est le sujet de cette vidéo.
+
+12
+00:00:43,610 --> 00:00:46,230
+Voici le cycle d'une application Elm.
+
+13
+00:00:46,430 --> 00:00:47,870
+Il tient en quatre pièces.
+
+14
+00:00:49,030 --> 00:00:50,410
+Tout part du modèle.
+
+15
+00:00:50,690 --> 00:00:54,650
+C'est l'état complet de l'application
+à un instant donné : ici,
+
+16
+00:00:54,970 --> 00:00:57,370
+la liste des tâches et le
+texte en cours de saisie.
+
+17
+00:00:58,390 --> 00:01:02,350
+La fonction view reçoit ce modèle
+et décrit la page à afficher.
+
+18
+00:01:03,190 --> 00:01:05,750
+Elle ne touche pas au DOM :
+elle renvoie une description,
+
+19
+00:01:05,830 --> 00:01:09,250
+et c'est le runtime Elm
+qui met la page à jour.
+
+20
+00:01:10,510 --> 00:01:14,150
+Quand l'utilisateur clique ou tape,
+la page produit un message.
+
+21
+00:01:14,950 --> 00:01:18,250
+Un message ne fait rien par lui-même :
+il dit seulement ce qui s'est passé.
+
+22
+00:01:19,430 --> 00:01:20,630
+La fonction update
+
+23
+00:01:21,070 --> 00:01:23,070
+reçoit ce message et le modèle actuel,
+
+24
+00:01:23,570 --> 00:01:24,790
+et renvoie le nouveau modèle.
+
+25
+00:01:24,870 --> 00:01:25,870
+Le runtime
+
+26
+00:01:25,970 --> 00:01:28,450
+rappelle alors view,
+et le cycle recommence.
+
+27
+00:01:29,210 --> 00:01:31,510
+view et update sont deux fonctions pures.
+
+28
+00:01:31,590 --> 00:01:32,990
+Tout ce qui change
+
+29
+00:01:33,490 --> 00:01:37,010
+l'état passe par un message,
+et passe par un seul endroit : update.
+
+30
+00:01:37,560 --> 00:01:39,280
+Commençons par le modèle.
+
+31
+00:01:39,640 --> 00:01:42,920
+C'est un enregistrement Elm,
+déclaré avec type alias.
+
+32
+00:01:43,360 --> 00:01:46,420
+Il contient tout ce dont l'interface
+a besoin : la liste des tâches,
+
+33
+00:01:46,500 --> 00:01:48,640
+et le texte du champ de saisie.
+
+34
+00:01:49,020 --> 00:01:51,340
+La valeur init donne l'état de départ :
+
+35
+00:01:51,800 --> 00:01:53,700
+une liste vide et un champ vide.
+
+36
+00:01:54,860 --> 00:01:57,780
+Une tâche, c'est le type
+produit du chapitre 1 :
+
+37
+00:01:58,300 --> 00:02:01,360
+un identifiant, un titre et un statut.
+
+38
+00:02:01,720 --> 00:02:04,000
+On garde exactement ces
+noms pour tout le cours.
+
+39
+00:02:04,920 --> 00:02:08,080
+Un point important : le modèle
+ne contient que des données.
+
+40
+00:02:08,160 --> 00:02:09,160
+Pas de fonctions,
+
+41
+00:02:09,460 --> 00:02:10,840
+pas de références au DOM.
+
+42
+00:02:11,380 --> 00:02:15,280
+Si une information est à l'écran,
+elle vient du modèle.
+
+43
+00:02:16,310 --> 00:02:18,570
+Deuxième pièce : les messages.
+
+44
+00:02:19,230 --> 00:02:22,510
+Le type Msg liste tout ce qui peut
+arriver dans l'application.
+
+45
+00:02:23,250 --> 00:02:24,650
+Ici, deux choses.
+
+46
+00:02:24,850 --> 00:02:26,350
+L'utilisateur tape dans le champ :
+
+47
+00:02:26,810 --> 00:02:27,810
+le message
+
+48
+00:02:28,390 --> 00:02:31,570
+SaisieModifiee transporte
+le nouveau texte.
+
+49
+00:02:32,070 --> 00:02:33,910
+L'utilisateur valide le formulaire :
+
+50
+00:02:34,330 --> 00:02:35,510
+c'est le message Ajouter.
+
+51
+00:02:36,330 --> 00:02:38,170
+Vous avez reconnu un type somme,
+
+52
+00:02:38,590 --> 00:02:40,750
+comme le statut au chapitre 1.
+
+53
+00:02:41,350 --> 00:02:44,150
+Un message est l'un de ces
+cas, et rien d'autre.
+
+54
+00:02:44,460 --> 00:02:45,800
+Troisième pièce :
+
+55
+00:02:46,260 --> 00:02:51,600
+update. Sa signature dit tout :
+elle prend un message et le modèle actuel,
+
+56
+00:02:51,760 --> 00:02:53,200
+et renvoie un nouveau modèle.
+
+57
+00:02:53,740 --> 00:02:57,500
+Son corps est un case sur le message,
+avec une branche par cas.
+
+58
+00:02:58,580 --> 00:03:01,760
+Regardez la syntaxe
+avec la barre verticale.
+
+59
+00:03:01,840 --> 00:03:03,520
+Elle ne modifie pas le modèle :
+
+60
+00:03:03,960 --> 00:03:05,480
+elle crée un nouvel enregistrement,
+
+61
+00:03:05,940 --> 00:03:07,960
+identique sauf pour le champ saisie.
+
+62
+00:03:09,060 --> 00:03:12,480
+L'immuabilité du chapitre 1
+n'est pas ici une bonne pratique,
+
+63
+00:03:12,560 --> 00:03:13,900
+c'est la seule façon d'écrire.
+
+64
+00:03:16,140 --> 00:03:20,800
+Et comme Msg est un type somme,
+le compilateur vérifie l'exhaustivité.
+
+65
+00:03:21,260 --> 00:03:24,200
+Si vous ajoutez un message
+sans écrire sa branche
+
+66
+00:03:24,640 --> 00:03:28,500
+dans update, il refuse de compiler
+et vous montre le cas manquant.
+
+67
+00:03:28,920 --> 00:03:31,300
+Vous le verrez en direct
+dans la vidéo suivante.
+
+68
+00:03:31,690 --> 00:03:34,230
+Quatrième pièce : view.
+
+69
+00:03:34,730 --> 00:03:36,930
+Elle reçoit le modèle et renvoie du HTML.
+
+70
+00:03:37,270 --> 00:03:41,470
+Chaque balise est une fonction Elm,
+qui prend une liste d'attributs et une liste
+
+71
+00:03:41,550 --> 00:03:42,550
+d'enfants.
+
+72
+00:03:42,630 --> 00:03:47,050
+Il n'y a pas de syntaxe de gabarit
+à apprendre : c'est du code Elm ordinaire.
+
+73
+00:03:48,190 --> 00:03:49,770
+Regardez le type de retour :
+
+74
+00:03:50,570 --> 00:03:51,870
+Html Msg.
+
+75
+00:03:52,350 --> 00:03:56,250
+Il dit que cette page ne peut
+produire que des messages de type Msg.
+
+76
+00:03:56,750 --> 00:03:59,850
+Si vous branchez un événement
+sur un message qui n'existe pas,
+
+77
+00:03:59,930 --> 00:04:03,990
+ou qui attend une donnée d'un
+autre type, le code ne compile pas.
+
+78
+00:04:06,110 --> 00:04:08,250
+Les événements font le lien avec update.
+
+79
+00:04:09,130 --> 00:04:13,370
+onInput envoie SaisieModifiee
+avec le texte tapé.
+
+80
+00:04:14,310 --> 00:04:17,710
+onSubmit envoie Ajouter quand
+on valide le formulaire.
+
+81
+00:04:18,150 --> 00:04:19,730
+La vue ne change rien elle-même :
+
+82
+00:04:20,490 --> 00:04:22,870
+elle déclare quel message
+envoyer, et quand.
+
+83
+00:04:23,310 --> 00:04:25,390
+Il reste à brancher les pièces.
+
+84
+00:04:25,650 --> 00:04:29,270
+Browser.sandbox reçoit
+init, update et view.
+
+85
+00:04:29,590 --> 00:04:31,670
+Le runtime Elm s'occupe du reste :
+
+86
+00:04:32,150 --> 00:04:34,670
+afficher la page, écouter les événements,
+
+87
+00:04:35,210 --> 00:04:36,410
+faire tourner le cycle.
+
+88
+00:04:37,050 --> 00:04:38,410
+Et les effets de bord ?
+
+89
+00:04:39,270 --> 00:04:41,550
+Comme au chapitre 1, ils sont isolés.
+
+90
+00:04:41,870 --> 00:04:46,510
+Une requête réseau ou la lecture
+de l'heure ne s'écrivent pas dans update :
+
+91
+00:04:47,330 --> 00:04:50,150
+update renvoie une commande,
+une simple description,
+
+92
+00:04:50,470 --> 00:04:51,830
+et c'est le runtime qui l'exécute.
+
+93
+00:04:51,910 --> 00:04:55,170
+Le noyau pur, la coquille fine :
+
+94
+00:04:56,090 --> 00:04:56,970
+Elm l'impose.
+
+95
+00:04:57,050 --> 00:05:00,430
+Le résultat le plus connu, c'est qu'une
+application Elm n'a pratiquement aucune
+
+96
+00:05:00,510 --> 00:05:02,110
+exception à l'exécution.
+
+97
+00:05:02,570 --> 00:05:06,490
+Pas de null, pas de cas oublié,
+pas de type incompatible :
+
+98
+00:05:06,890 --> 00:05:08,990
+le compilateur a déjà tout vérifié.
+
+99
+00:05:09,390 --> 00:05:14,010
+Si vous utilisez Redux avec React,
+ce cycle vous dit quelque chose.
+
+100
+00:05:14,630 --> 00:05:16,290
+Le modèle, c'est le store.
+
+101
+00:05:16,830 --> 00:05:18,470
+Un message, c'est une action.
+
+102
+00:05:18,890 --> 00:05:19,830
+update,
+
+103
+00:05:19,910 --> 00:05:20,930
+c'est le reducer.
+
+104
+00:05:21,590 --> 00:05:23,070
+Et view, ce sont vos composants.
+
+105
+00:05:25,730 --> 00:05:28,910
+Ce n'est pas un hasard :
+Redux est inspiré d'Elm.
+
+106
+00:05:29,210 --> 00:05:32,590
+La différence, c'est qu'en Redux
+ces règles sont des conventions.
+
+107
+00:05:33,030 --> 00:05:35,410
+En Elm, le compilateur les fait respecter.
+
+108
+00:05:36,040 --> 00:05:37,720
+Ce qu'on peut retenir,
+
+109
+00:05:38,340 --> 00:05:42,440
+c'est qu'une application Elm, c'est
+quatre pièces : le modèle, les messages,
+
+110
+00:05:42,760 --> 00:05:43,760
+update et view.
+
+111
+00:05:44,400 --> 00:05:48,380
+update et view sont des fonctions pures,
+et tout changement d'état passe
+
+112
+00:05:48,460 --> 00:05:49,460
+par un message.
+
+113
+00:05:50,100 --> 00:05:52,800
+Le compilateur vérifie
+que chaque message est traité,
+
+114
+00:05:53,520 --> 00:05:56,200
+et que la vue ne produit
+que des messages connus.
+
+115
+00:05:57,040 --> 00:05:59,780
+Dans la vidéo suivante,
+on passe au clavier :
+
+116
+00:06:00,380 --> 00:06:03,400
+on construit la Todo List
+complète, étape par étape,
+
+117
+00:06:03,480 --> 00:06:08,500
+et on ajoute le statut Archivée
+pour voir comment le compilateur réagit.

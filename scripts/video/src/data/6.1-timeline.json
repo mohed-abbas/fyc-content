@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "source": "estimate",
+ "source": "audio",
  "slides": [
   {
    "id": 0,
@@ -14,103 +14,103 @@
    "id": 1,
    "kind": "slide",
    "start": 5.0,
-   "duration": 36.55,
+   "duration": 27.55,
    "clicks": [
-    14.89,
-    18.62,
-    21.89,
-    24.71,
-    28.44
+    8.91,
+    12.03,
+    15.75,
+    18.59,
+    21.15
    ],
-   "audio": null
+   "audio": "prep/6.1-01.wav"
   },
   {
    "id": 2,
    "kind": "ecran",
-   "start": 41.55,
-   "duration": 108.27,
+   "start": 32.55,
+   "duration": 100.65,
    "clicks": [
-    9.44,
-    25.07,
-    38.44,
-    47.25,
-    68.8,
-    81.25,
-    90.98
+    9.65,
+    24.03,
+    35.95,
+    43.97,
+    62.49,
+    74.61,
+    85.87
    ],
-   "audio": null
+   "audio": "prep/6.1-02.wav"
   },
   {
    "id": 3,
    "kind": "ecran",
-   "start": 149.82,
-   "duration": 62.09,
+   "start": 133.2,
+   "duration": 61.75,
    "clicks": [
-    12.62,
-    25.53,
-    45.25
+    16.65,
+    28.47,
+    43.69
    ],
-   "audio": null
+   "audio": "prep/6.1-03.wav"
   },
   {
    "id": 4,
    "kind": "slide",
-   "start": 211.91,
-   "duration": 39.64,
+   "start": 194.95,
+   "duration": 30.25,
    "clicks": [
-    4.44,
-    15.89,
-    24.16,
-    31.98
+    3.29,
+    13.03,
+    19.83,
+    24.81
    ],
-   "audio": null
+   "audio": "prep/6.1-04.wav"
   },
   {
    "id": 5,
    "kind": "ecran",
-   "start": 251.55,
-   "duration": 70.45,
+   "start": 225.2,
+   "duration": 66.75,
    "clicks": [
-    9.44,
-    23.71,
-    37.98,
-    50.44
+    10.99,
+    25.53,
+    38.13,
+    47.81
    ],
-   "audio": null
+   "audio": "prep/6.1-05.wav"
   },
   {
    "id": 6,
    "kind": "ecran",
-   "start": 322.0,
-   "duration": 60.55,
+   "start": 291.95,
+   "duration": 62.79,
    "clicks": [
-    29.89,
-    50.53
+    31.91,
+    51.65
    ],
-   "audio": null
+   "audio": "prep/6.1-06.wav"
   },
   {
    "id": 7,
    "kind": "slide",
-   "start": 382.55,
-   "duration": 30.91,
+   "start": 354.74,
+   "duration": 29.94,
    "clicks": [
-    3.53,
-    14.98,
-    23.25
+    8.37,
+    17.27,
+    25.83
    ],
-   "audio": null
+   "audio": "prep/6.1-07.wav"
   },
   {
    "id": 8,
    "kind": "slide",
-   "start": 413.46,
-   "duration": 36.18,
+   "start": 384.68,
+   "duration": 30.2,
    "clicks": [
-    24.44
+    21.05
    ],
-   "audio": null
+   "audio": "prep/6.1-08.wav"
   }
  ],
- "total": 449.64
+ "total": 414.88
 }
